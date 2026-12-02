@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quy trình Bán hàng 12 bước · Tip tuần 1: Bước 10–12</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Tip tuần 1: bắt đầu từ Bước 10–12 – trao hợp đồng, đánh giá định kỳ, chăm sóc khách hàng.">
+<meta name="theme-color" content="#8E1B24">
+<meta property="og:title" content="Quy trình Bán hàng 12 bước · Tip tuần 1">
+<meta property="og:description" content="Bắt đầu từ Bước 10–12: khách hàng đã có sẵn trong tay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2044%2044%22%3E%3Crect%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%2212%22%20fill%3D%22%238E1B24%22%2F%3E%3Ctext%20x%3D%2222%22%20y%3D%2229%22%20font-size%3D%2218%22%20text-anchor%3D%22middle%22%20fill%3D%22%23fff%22%20font-family%3D%22Arial%22%20font-weight%3D%22bold%22%3E12%3C%2Ftext%3E%3C%2Fsvg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+<style>
+:root{
+  --bg:#FBF6EF; --surface:#FFFFFF; --soft:#F7EFE6; --line:#E6DCD0;
+  --ink:#2B2B2B; --muted:#6B6B6B;
+  --red:#C8102E; --dred:#8E1B24; --gold:#B8892A; --pink:#FDE8EA;
+  --shadow:0 1px 2px rgba(40,20,10,.05),0 10px 28px -14px rgba(40,20,10,.22);
+  --f:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,input{font-family:inherit;font-size:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+.gate{position:fixed;inset:0;z-index:50;background:linear-gradient(135deg,var(--red),var(--dred));display:flex;align-items:center;justify-content:center;padding:20px}
+.gate-card{background:var(--surface);border-radius:18px;max-width:430px;width:100%;padding:28px 24px;box-shadow:0 20px 60px -20px rgba(0,0,0,.45)}
+.gate-kick{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.gate h1{font-size:23px;line-height:1.3;margin:8px 0 6px}
+.gate p{color:var(--muted);font-size:14px;margin:0 0 18px}
+.field{display:block;margin-bottom:14px}
+.field span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
+.field input:focus{border-color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}
+.btn:hover{background:var(--dred)}
+.btn.full{width:100%}
+.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.ghost:hover{background:var(--pink)}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:-4px 0 8px}
+.privacy{font-size:12px!important;margin:14px 0 0!important}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(251,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:14px;color:var(--dred);margin-right:auto}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.steps{display:flex;gap:4px}
+.steps button{border:0;background:var(--soft);color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 12px 8px 16px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%)}
+.steps button:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);padding-left:12px;border-radius:6px 0 0 6px}
+.steps button.on{background:var(--red);color:#fff}
+.who{font-size:12.5px;color:var(--muted)}
+.who b{color:var(--ink)}
+
+section.part{padding:28px 0 40px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.22;margin:6px 0 22px}
+h3{margin:0}
+.grid{display:grid;gap:16px}
+.g-why{grid-template-columns:minmax(260px,1fr) 2.6fr}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.redpanel{background:var(--red);color:#fff;border-radius:14px;padding:22px}
+.redpanel h3{font-size:19px;margin-bottom:16px}
+.why{display:flex;gap:12px;margin-bottom:18px}
+.why .n{font-size:30px;font-weight:800;color:#FFE3B0;line-height:1}
+.why b{display:block;font-size:16px}
+.why p{margin:3px 0 0;font-size:14.5px;opacity:.95}
+.step{padding:0 0 14px;overflow:hidden;display:flex;flex-direction:column}
+.step .bar{height:6px}
+.step .hd{display:flex;gap:12px;align-items:center;padding:16px 16px 6px}
+.ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px}
+.step .tag{font-size:11.5px;font-weight:700;letter-spacing:.1em}
+.step h3{font-size:18px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin:10px 16px 4px}
+.step p{margin:0 16px;font-size:14.5px}
+.apply{background:var(--pink);border-radius:10px;margin:14px 12px 0;padding:12px;font-size:14.5px;flex:1}
+.apply .lbl{margin:0 0 4px;color:var(--red)}
+.loop{margin-top:16px;background:var(--dred);color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:15px}
+.loop .i{font-size:22px}
+.next{display:flex;justify-content:flex-end;margin-top:22px}
+
+.g-roll{grid-template-columns:minmax(260px,1fr) 2fr}
+.quote{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px;margin-bottom:12px}
+.quote .lbl{margin:0 0 4px;color:#FFE3B0}
+.quote q{font-style:italic;font-size:15px}
+.tac{display:flex;gap:0;padding:0;overflow:hidden;margin-bottom:12px}
+.tac .side{width:8px;flex:none}
+.tac .num{font-size:28px;font-weight:800;width:54px;flex:none;display:grid;place-items:center}
+.tac .nm{width:190px;flex:none;padding:14px 8px 14px 0}
+.tac .nm b{display:block;font-size:16px}
+.tac .nm small{color:var(--muted);font-size:12.5px}
+.tac .ds{padding:14px 16px 14px 0;font-size:14.5px}
+.tools{font-size:14px;margin-top:6px}
+.tools b{color:var(--dred)}
+
+.g-calc{grid-template-columns:minmax(260px,1fr) 2.4fr;align-items:start}
+.box{padding:16px}
+.box h3{font-size:13px;letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--red);color:#fff;font-weight:700;padding:9px 8px;text-align:center;font-size:13px}
+th:first-child{text-align:left}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+td.k{font-weight:700;background:var(--soft)}
+.box:first-child td.k{white-space:nowrap}
+td.ex{color:var(--muted);font-style:italic;font-size:13px}
+td.tot{font-weight:800;text-align:center;color:var(--dred);font-size:16px}
+tr.fin td.k{color:var(--red)}
+.inp{width:100%;min-width:56px;padding:8px;border:1.5px solid var(--line);border-radius:8px;text-align:center;background:#fff}
+.inp:focus{outline:none;border-color:var(--red)}
+.pct{position:relative}
+.pct .inp{padding-right:20px}
+.pct::after{content:"%";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.howto{background:var(--pink);border-radius:12px;padding:14px 16px;font-size:14px;margin-top:16px}
+.howto b{color:var(--red)}
+.howto ol{margin:6px 0 4px;padding-left:20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.note{font-size:13px;color:var(--muted);font-style:italic;margin-top:10px}
+.note b{color:var(--red)}
+.toast{font-size:13.5px;font-weight:600;color:#136B52}
+.tblwrap{overflow-x:auto}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .g-why,.g-roll,.g-calc,.g-3{grid-template-columns:1fr}
+  .tac{flex-wrap:wrap}
+  .tac .nm{width:auto;flex:1}
+  .tac .ds{width:100%;padding:0 16px 14px 62px}
+  .steps button{font-size:11.5px;padding:7px 9px 7px 14px}
+  .who{width:100%}
+}
+@media print{
+  .top,.gate,.next,.actions,footer{display:none!important}
+  section.part{display:block!important;break-after:page}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm" novalidate>
+    <div class="gate-kick">Quy trình Bán hàng 12 bước · Tip tuần 1</div>
+    <h1>Bắt đầu từ Bước 10–12: khách hàng đã có sẵn trong tay</h1>
+    <p>Anh/chị vui lòng nhập tên để vào xem nội dung.</p>
+    <label class="field"><span>Tên GAD</span><input id="inGad" autocomplete="name" placeholder="VD: Nguyễn Văn A" maxlength="80" required></label>
+    <label class="field"><span>Tên GA</span><input id="inGa" autocomplete="organization" placeholder="VD: GA Sài Gòn 1" maxlength="80" required></label>
+    <div class="err" id="gateErr"></div>
+    <button class="btn full" type="submit">Vào xem nội dung →</button>
+    <p class="privacy">Tên GAD và tên GA được ghi nhận để đội đào tạo biết ai đã xem và hỗ trợ kịp thời.</p>
+  </form>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Quy trình Bán hàng 12 bước<small>Tip tuần 1 · Bước 10–12</small></div>
+    <nav class="steps" aria-label="Các phần">
+      <button data-go="1" class="on">1. Hiểu</button>
+      <button data-go="2">2. Triển khai</button>
+      <button data-go="3">3. Đặt số &amp; push</button>
+    </nav>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<section class="part" id="p1">
+  <div class="kick">Phần 1 / 3 · Hiểu</div>
+  <h2>Bắt đầu từ Bước 10–12: khách hàng đã có sẵn trong tay</h2>
+  <div class="grid g-why">
+    <div class="redpanel">
+      <h3>💡 Vì sao bắt đầu từ đây?</h3>
+      <div class="why"><div class="n">1</div><div><b>Không cần tìm khách mới</b><p>MOA/TVV đã có sẵn khách hàng hiện hữu: vừa ký, chờ trao hợp đồng, đến kỳ đánh giá.</p></div></div>
+      <div class="why"><div class="n">2</div><div><b>Đúng thời điểm tháng 12</b><p>Giáng sinh, năm mới là lý do tự nhiên để gặp lại, chúc mừng và rà soát cùng khách hàng.</p></div></div>
+      <div class="why"><div class="n">3</div><div><b>Ra kết quả ngay</b><p>Khách hàng hài lòng = mua thêm và giới thiệu. Có khách để tư vấn ngay trong tháng 12.</p></div></div>
+    </div>
+    <div class="grid g-3">
+      <article class="card step"><div class="bar" style="background:var(--red)"></div>
+        <div class="hd"><div class="ico" style="background:var(--red)">📝</div><div><div class="tag" style="color:var(--red)">BƯỚC 10</div><h3>Trao hợp đồng</h3></div></div>
+        <div class="lbl">LÀM GÌ</div>
+        <p>Trao tận tay, kể cả khi khách đã nhận qua email: Chúc mừng → Nhắc lại “Vì sao” → Nhấn mạnh điểm chính → Xin giới thiệu.</p>
+        <div class="apply"><div class="lbl">ÁP DỤNG NGAY THÁNG 12</div>Rà soát hợp đồng phát hành gần đây chưa trao tận tay → hẹn trao trong tháng 12.</div>
+      </article>
+      <article class="card step"><div class="bar" style="background:var(--dred)"></div>
+        <div class="hd"><div class="ico" style="background:var(--dred)">📅</div><div><div class="tag" style="color:var(--dred)">BƯỚC 11</div><h3>Đánh giá định kỳ</h3></div></div>
+        <div class="lbl">LÀM GÌ</div>
+        <p>Hẹn lịch đánh giá trước 12 tháng; đánh giá khi hoàn cảnh thay đổi (đổi việc, thêm thành viên). Nhắc lịch 2 tuần trước ngày hẹn.</p>
+        <div class="apply"><div class="lbl">ÁP DỤNG NGAY THÁNG 12</div>Chọn khách hàng đủ 1 năm hoặc có thay đổi → hẹn đánh giá cuối năm, cập nhật Fact Find.</div>
+      </article>
+      <article class="card step"><div class="bar" style="background:var(--gold)"></div>
+        <div class="hd"><div class="ico" style="background:var(--gold)">❤</div><div><div class="tag" style="color:var(--gold)">BƯỚC 12</div><h3>Chăm sóc khách hàng</h3></div></div>
+        <div class="lbl">LÀM GÌ</div>
+        <p>Chuẩn phản hồi 2 giờ – 24 giờ – 48 giờ. Phân loại khách hàng A/B/C và quyết định dịch vụ cho từng nhóm.</p>
+        <div class="apply"><div class="lbl">ÁP DỤNG NGAY THÁNG 12</div>Phân loại A/B/C → gửi lời chúc Giáng sinh, năm mới; gặp gỡ khách hàng nhóm A.</div>
+      </article>
+    </div>
+  </div>
+  <div class="loop"><span class="i">🔁</span><div><b>Bước 10–12 đều kết thúc bằng Xin giới thiệu (VIPS)</b> → người được giới thiệu quay lại Bước 1: nguồn khách mới cho tháng 1.</div></div>
+  <div class="next"><button class="btn" data-go="2">Tiếp theo: GAD triển khai tại GA →</button></div>
+</section>
+
+<section class="part" id="p2" hidden>
+  <div class="kick">Phần 2 / 3 · Triển khai</div>
+  <h2>GAD “bán” cách làm Bước 10–12 cho MOA/TVV thế nào?</h2>
+  <div class="grid g-roll">
+    <div class="redpanel">
+      <h3>📣 Thông điệp GAD truyền thông</h3>
+      <div class="quote"><div class="lbl">VÌ SAO</div><q>Tháng 12 không cần tìm khách mới – khách hàng của mình đang chờ mình quay lại.</q></div>
+      <div class="quote"><div class="lbl">LỢI ÍCH</div><q>Mỗi lần trao hợp đồng, đánh giá, chúc Tết là một cơ hội mua thêm và xin giới thiệu.</q></div>
+      <div class="quote"><div class="lbl">KÊU GỌI</div><q>Tuần này mỗi người chọn 5 khách hàng hiện hữu và hẹn gặp ít nhất 2 người.</q></div>
+    </div>
+    <div>
+      <div class="kick" style="margin-bottom:10px">Chiêu thức triển khai tại GA</div>
+      <div class="card tac"><div class="side" style="background:var(--red)"></div><div class="num" style="color:var(--red)">1</div><div class="nm"><b>Kick-off</b><small>Họp đầu tuần 07–08/12</small></div><div class="ds">GAD nêu lý do (phần 1) · Mời 1 MOA/TVV kể câu chuyện trao hợp đồng tận tay · Đóng vai VIPS 5 phút theo cặp · Mỗi người ghi cam kết 5 khách hàng hiện hữu.</div></div>
+      <div class="card tac"><div class="side" style="background:var(--dred)"></div><div class="num" style="color:var(--dred)">2</div><div class="nm"><b>Họp nhóm MOA</b><small>Hàng tuần</small></div><div class="ds">MOA cùng TVV rà soát danh sách: hợp đồng chưa trao, khách hàng đủ 1 năm, phân loại A/B/C · Chốt mục tiêu tuần theo bảng số của GA (phần 3).</div></div>
+      <div class="card tac"><div class="side" style="background:var(--gold)"></div><div class="num" style="color:var(--gold)">3</div><div class="nm"><b>Thi đua</b><small>“Tháng 12 tri ân khách hàng”</small></div><div class="ds">Đếm số hợp đồng trao tận tay, lịch đánh giá, lời giới thiệu · Cập nhật bảng xếp hạng trên nhóm Zalo GA.</div></div>
+      <div class="card tac"><div class="side" style="background:var(--ink)"></div><div class="num">4</div><div class="nm"><b>Vinh danh &amp; lan toả</b><small>Cuối tuần / họp tháng</small></div><div class="ds">Chia sẻ ảnh trao hợp đồng, câu chuyện hay trên Zalo GA · Vinh danh MOA/TVV có nhiều lời giới thiệu nhất.</div></div>
+      <div class="tools"><b>Công cụ đi kèm:</b> kịch bản VIPS · kịch bản đánh giá định kỳ · thiệp/quà chúc Tết cho khách hàng nhóm A.</div>
+    </div>
+  </div>
+  <div class="next"><button class="btn" data-go="3">Tiếp theo: GA đặt số &amp; push trong tháng →</button></div>
+</section>
+
+<section class="part" id="p3" hidden>
+  <div class="kick">Phần 3 / 3 · Đặt số &amp; push</div>
+  <h2>Đặt số trước – thấy trước kết quả – push suốt tháng 12</h2>
+  <div class="grid g-calc">
+    <div>
+      <div class="card box">
+        <h3>Nguồn lực tham gia</h3>
+        <table>
+          <thead><tr><th>Bước</th><th>MOA</th><th>TVV</th></tr></thead>
+          <tbody>
+            <tr><td class="k">10 · Trao HĐ</td><td><input class="inp n" data-k="m10" inputmode="numeric"></td><td><input class="inp n" data-k="t10" inputmode="numeric"></td></tr>
+            <tr><td class="k">11 · Đánh giá</td><td><input class="inp n" data-k="m11" inputmode="numeric"></td><td><input class="inp n" data-k="t11" inputmode="numeric"></td></tr>
+            <tr><td class="k">12 · Chăm sóc</td><td><input class="inp n" data-k="m12" inputmode="numeric"></td><td><input class="inp n" data-k="t12" inputmode="numeric"></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="howto"><b>Cách dùng</b>
+        <ol>
+          <li>Điền số người tham gia.</li>
+          <li>Nhập số khách hàng rà soát (A) và tỉ lệ GA mong muốn → mục tiêu tự tính.</li>
+          <li>Push hàng tuần: mở bảng trong họp nhóm MOA, so mục tiêu với thực tế.</li>
+          <li>31/12 điền thực tế, rút kinh nghiệm cho tháng 1.</li>
+        </ol>
+        <i>Tỉ lệ = chỉ số sau ÷ chỉ số trước.</i>
+      </div>
+    </div>
+    <div class="card box">
+      <h3>Phễu chuyển đổi</h3>
+      <div class="tblwrap">
+      <table>
+        <thead><tr><th>Chỉ số</th><th>Ví dụ minh hoạ</th><th>Tỉ lệ GA</th><th>Mục tiêu</th><th>Thực tế 31/12</th></tr></thead>
+        <tbody>
+          <tr><td class="k">A. KH hiện hữu được rà soát</td><td class="ex">20 TVV × 10 KH = 200</td><td><input class="inp n" data-k="A" inputmode="numeric" placeholder="số KH"></td><td class="tot" id="oA">–</td><td><input class="inp n" data-k="aA" inputmode="numeric"></td></tr>
+          <tr><td class="k">B. Hẹn được (trao HĐ / đánh giá / chúc Tết)</td><td class="ex">50% của A → 100</td><td class="pct"><input class="inp n" data-k="rB" inputmode="decimal" placeholder="50"></td><td class="tot" id="oB">–</td><td><input class="inp n" data-k="aB" inputmode="numeric"></td></tr>
+          <tr><td class="k">C. Gặp thực tế</td><td class="ex">80% của B → 80</td><td class="pct"><input class="inp n" data-k="rC" inputmode="decimal" placeholder="80"></td><td class="tot" id="oC">–</td><td><input class="inp n" data-k="aC" inputmode="numeric"></td></tr>
+          <tr><td class="k">D. KH đồng ý giới thiệu</td><td class="ex">50% của C → 40 KH</td><td class="pct"><input class="inp n" data-k="rD" inputmode="decimal" placeholder="50"></td><td class="tot" id="oD">–</td><td><input class="inp n" data-k="aD" inputmode="numeric"></td></tr>
+          <tr><td class="k">&nbsp;&nbsp;Số tên mỗi KH giới thiệu</td><td class="ex">2 tên/KH → 80 tên</td><td><input class="inp n" data-k="npk" inputmode="decimal" placeholder="2"></td><td class="tot" id="oN">–</td><td></td></tr>
+          <tr><td class="k">E. Hẹn được người được giới thiệu</td><td class="ex">30% số tên → 24 cuộc hẹn</td><td class="pct"><input class="inp n" data-k="rE" inputmode="decimal" placeholder="30"></td><td class="tot" id="oE">–</td><td></td></tr>
+          <tr class="fin"><td class="k">F. Hợp đồng · mua thêm (của C)</td><td class="ex">10% của C → 8</td><td class="pct"><input class="inp n" data-k="rF1" inputmode="decimal" placeholder="10"></td><td class="tot" rowspan="2" id="oF">–</td><td rowspan="2"><input class="inp n" data-k="aF" inputmode="numeric"></td></tr>
+          <tr class="fin"><td class="k">&nbsp;&nbsp;+ KH mới (của E)</td><td class="ex">20% của E → 5 · Tổng F = 13</td><td class="pct"><input class="inp n" data-k="rF2" inputmode="decimal" placeholder="20"></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="btnEx">Dùng số ví dụ</button>
+        <button class="btn" type="button" id="btnSend">Gửi số của GA cho đội đào tạo</button>
+        <span class="toast" id="toast"></span>
+      </div>
+      <div class="note">Ví dụ chỉ mang tính minh hoạ – GA tự đặt tỉ lệ phù hợp. Số đã nhập được lưu trên máy này. <b>Gửi số là không bắt buộc – không phải bài tập nộp.</b></div>
+    </div>
+  </div>
+  <div class="next"><button class="btn ghost" data-go="1">← Xem lại từ phần 1</button></div>
+</section>
+</main>
+
+<footer><div class="wrap">Ghi chép từ chương trình huấn luyện của Thầy Jim · Cần hỗ trợ: Zalo 0945 789 292</div></footer>
+
+<script>
+(function(){
+  /* Dán URL ứng dụng web Apps Script (kết thúc bằng /exec) vào đây */
+  var ENDPOINT = "";
+  var PAGE = "sales-12-buoc/tuan-1";
+  var KEY_USER = "s12_user", KEY_PLAN = "s12_t1_plan";
+
+  function store(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function load(k){ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } }
+
+  var user = load(KEY_USER);
+
+  function send(event, extra){
+    if(!ENDPOINT || !user) return Promise.resolve(false);
+    var body = new URLSearchParams(Object.assign({
+      event:event, gad:user.gad, ga:user.ga, page:PAGE, ua:navigator.userAgent.slice(0,150)
+    }, extra||{}));
+    return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body}).then(function(){return true;}).catch(function(){return false;});
+  }
+
+  var gate = document.getElementById("gate");
+  function enter(isReturn){
+    gate.hidden = true;
+    document.getElementById("who").innerHTML = "GAD: <b></b> · GA: <b></b>";
+    var bs = document.querySelectorAll("#who b"); bs[0].textContent = user.gad; bs[1].textContent = user.ga;
+    send("view",{note:isReturn?"quay lại":"lần đầu"});
+  }
+  if(user && user.gad && user.ga){ enter(true); }
+  else {
+    document.getElementById("gateForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      var gad = document.getElementById("inGad").value.trim(), ga = document.getElementById("inGa").value.trim();
+      if(gad.length<2 || ga.length<2){ document.getElementById("gateErr").textContent = "Vui lòng nhập đầy đủ Tên GAD và Tên GA."; return; }
+      user = {gad:gad, ga:ga}; store(KEY_USER,user); enter(false);
+    });
+  }
+
+  var doneSent = false;
+  function go(n){
+    for(var i=1;i<=3;i++){ document.getElementById("p"+i).hidden = (i!==n); }
+    document.querySelectorAll(".steps button").forEach(function(b){ b.classList.toggle("on", +b.dataset.go===n); });
+    window.scrollTo({top:0,behavior:"smooth"});
+    if(n===3 && !doneSent){ doneSent = true; send("done",{note:"xem đến phần 3"}); }
+  }
+  document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click", function(){ go(+b.dataset.go); }); });
+
+  var inputs = document.querySelectorAll("input.n");
+  var EX = {A:200,rB:50,rC:80,rD:50,npk:2,rE:30,rF1:10,rF2:20};
+  function num(s){ var v=parseFloat(String(s).replace(",", ".")); return isFinite(v)?v:null; }
+  function val(k){ return num(document.querySelector('[data-k="'+k+'"]').value); }
+  function fmt(v){ return v==null ? "–" : Math.round(v).toLocaleString("vi-VN"); }
+  function calc(){
+    var A=val("A"), B=null,C=null,D=null,N=null,E=null,F=null;
+    if(A!=null && val("rB")!=null) B=A*val("rB")/100;
+    if(B!=null && val("rC")!=null) C=B*val("rC")/100;
+    if(C!=null && val("rD")!=null) D=C*val("rD")/100;
+    if(D!=null && val("npk")!=null) N=D*val("npk");
+    if(N!=null && val("rE")!=null) E=N*val("rE")/100;
+    if(C!=null && val("rF1")!=null){ F=C*val("rF1")/100 + ((E!=null && val("rF2")!=null) ? E*val("rF2")/100 : 0); }
+    document.getElementById("oA").textContent=fmt(A); document.getElementById("oB").textContent=fmt(B);
+    document.getElementById("oC").textContent=fmt(C); document.getElementById("oD").textContent=fmt(D);
+    document.getElementById("oN").textContent=N==null?"–":fmt(N)+" tên"; document.getElementById("oE").textContent=fmt(E);
+    document.getElementById("oF").textContent=fmt(F);
+    return {B:B,C:C,D:D,N:N,E:E,F:F};
+  }
+  function snapshot(){
+    var d={}; inputs.forEach(function(el){ var v=num(el.value); if(v!=null) d[el.dataset.k]=v; });
+    var o=calc(); ["B","C","D","E","F"].forEach(function(k){ if(o[k]!=null) d[k]=Math.round(o[k]); }); if(o.N!=null) d.names=Math.round(o.N);
+    return d;
+  }
+  var saved = load(KEY_PLAN)||{};
+  inputs.forEach(function(el){
+    if(saved[el.dataset.k]!=null) el.value=saved[el.dataset.k];
+    el.addEventListener("input", function(){ calc(); var s={}; inputs.forEach(function(i){ if(i.value!=="") s[i.dataset.k]=i.value; }); store(KEY_PLAN,s); });
+  });
+  calc();
+  document.getElementById("btnEx").addEventListener("click", function(){
+    Object.keys(EX).forEach(function(k){ document.querySelector('[data-k="'+k+'"]').value=EX[k]; });
+    inputs[0].dispatchEvent(new Event("input"));
+  });
+  document.getElementById("btnSend").addEventListener("click", function(){
+    var t=document.getElementById("toast"), d=snapshot();
+    if(!Object.keys(d).length){ t.style.color="var(--red)"; t.textContent="Anh/chị chưa nhập số nào."; return; }
+    if(!ENDPOINT){ t.style.color="var(--red)"; t.textContent="Kênh gửi chưa được bật – số vẫn được lưu trên máy này."; return; }
+    t.style.color=""; t.textContent="Đang gửi…";
+    send("plan",{data:JSON.stringify(d), note:"gửi số liệu"}).then(function(ok){ t.textContent = ok ? "✓ Đã gửi. Cảm ơn anh/chị!" : "Chưa gửi được, anh/chị thử lại giúp."; });
+  });
+})();
+</script>
+</body>
+</html>
