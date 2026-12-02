@@ -28,22 +28,33 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-si
 button,input{font-family:inherit;font-size:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 
-.gate{position:fixed;inset:0;z-index:50;background:linear-gradient(135deg,var(--red),var(--dred));display:flex;align-items:center;justify-content:center;padding:20px}
-.gate-card{background:var(--surface);border-radius:18px;max-width:430px;width:100%;padding:28px 24px;box-shadow:0 20px 60px -20px rgba(0,0,0,.45)}
-.gate-kick{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
-.gate h1{font-size:23px;line-height:1.3;margin:8px 0 6px}
-.gate p{color:var(--muted);font-size:14px;margin:0 0 18px}
-.field{display:block;margin-bottom:14px}
+.gate{position:fixed;inset:0;z-index:50;background:radial-gradient(1200px 600px at 10% -10%,#E2304A 0%,transparent 60%),linear-gradient(135deg,var(--red),#5E0F18);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.gate::before,.gate::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,227,176,.18);pointer-events:none}
+.gate::before{width:520px;height:520px;right:-160px;top:-160px}
+.gate::after{width:340px;height:340px;left:-120px;bottom:-120px}
+.gate-card{position:relative;background:var(--surface);border-radius:22px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 30px 80px -24px rgba(0,0,0,.55);animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.gate-hero{position:relative;background:linear-gradient(135deg,var(--red),var(--dred));color:#fff;padding:26px 24px 22px;text-align:center}
+.gate-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:var(--surface);border-radius:22px 22px 0 0}
+.emblem{width:84px;height:84px;margin:0 auto 12px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.welcome{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#FFE3B0;text-transform:uppercase;margin-bottom:6px}
+.gate-hero h1{font-size:22px;line-height:1.3;margin:0 0 8px}
+.gate-hero p{margin:0 auto 6px;max-width:360px;font-size:14px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chips span{font-size:12px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px}
+.gate-body{padding:16px 24px 22px}
+.gate-body .lead{color:var(--muted);font-size:14px;margin:0 0 14px;text-align:center}
+.field{display:block;margin-bottom:12px}
 .field span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-.field input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none}
-.field input:focus{border-color:var(--red)}
+.field input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.12)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}
 .btn:hover{background:var(--dred)}
-.btn.full{width:100%}
+.btn.full{width:100%;padding:14px 18px;font-size:16px;box-shadow:0 10px 20px -10px rgba(200,16,46,.7)}
 .btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
 .btn.ghost:hover{background:var(--pink)}
-.err{color:var(--red);font-size:13px;min-height:18px;margin:-4px 0 8px}
-.privacy{font-size:12px!important;margin:14px 0 0!important}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:-2px 0 8px}
+.privacy{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center;display:flex;gap:6px;justify-content:center;align-items:flex-start}
 
 .top{position:sticky;top:0;z-index:10;background:rgba(251,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
@@ -96,6 +107,7 @@ h3{margin:0}
 .tac .nm small{color:var(--muted);font-size:12.5px}
 .tac .ds{padding:14px 16px 14px 0;font-size:14.5px}
 .tools{font-size:14px;margin-top:6px}
+.intro{margin:-10px 0 20px;color:var(--muted);font-size:15px;max-width:760px}
 .tools b{color:var(--dred)}
 
 .g-calc{grid-template-columns:minmax(260px,1fr) 2.4fr;align-items:start}
@@ -106,6 +118,16 @@ th{background:var(--red);color:#fff;font-weight:700;padding:9px 8px;text-align:c
 th:first-child{text-align:left}
 td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
 td.k{font-weight:700;background:var(--soft)}
+.kk{display:flex;align-items:center;gap:10px}
+.kk small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.L{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--red);color:#fff;font-weight:800;font-size:16px;box-shadow:0 4px 10px -4px rgba(200,16,46,.6)}
+td.ex .L,.howto .L{width:20px;height:20px;font-size:11.5px;border-radius:5px;font-style:normal;vertical-align:-3px;box-shadow:none}
+.kk.sub{padding-left:8px}
+.arr{flex:none;width:22px;text-align:center;color:var(--red);font-size:18px;font-weight:800}
+tr.fin .arr{color:var(--gold)}
+.L.s{width:22px;height:22px;font-size:12px;background:var(--pink);color:var(--red);box-shadow:none}
+tr.fin .L{background:var(--gold)}
+tr.fin .L.s{background:#F6EBD3;color:var(--gold)}
 .box:first-child td.k{white-space:nowrap}
 td.ex{color:var(--muted);font-style:italic;font-size:13px}
 td.tot{font-weight:800;text-align:center;color:var(--dred);font-size:16px}
@@ -145,14 +167,28 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 
 <div class="gate" id="gate">
   <form class="gate-card" id="gateForm" novalidate>
-    <div class="gate-kick">Quy trình Bán hàng 12 bước · Tip tuần 1</div>
-    <h1>Bắt đầu từ Bước 10–12: khách hàng đã có sẵn trong tay</h1>
-    <p>Anh/chị vui lòng nhập tên để vào xem nội dung.</p>
-    <label class="field"><span>Tên GAD/AD/EXCO</span><input id="inGad" autocomplete="name" placeholder="VD: Nguyễn Văn A" maxlength="80" required></label>
+    <div class="gate-hero">
+      <svg class="emblem" viewBox="0 0 84 84" aria-hidden="true">
+        <circle cx="42" cy="42" r="40" fill="#fff"/>
+        <circle cx="42" cy="42" r="33" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="4 4.64"/>
+        <text x="42" y="47" text-anchor="middle" font-family="Be Vietnam Pro,Arial" font-weight="800" font-size="26" fill="#C8102E">12</text>
+        <text x="42" y="60" text-anchor="middle" font-family="Be Vietnam Pro,Arial" font-weight="700" font-size="7.5" letter-spacing="1.2" fill="#8E1B24">BƯỚC</text>
+        <path d="M66 12l2.2 4.6 4.8.6-3.6 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.6-3.3 4.8-.6z" fill="#E8B04A"/>
+        <circle cx="14" cy="22" r="2.4" fill="#E8B04A"/><circle cx="72" cy="64" r="1.8" fill="#E8B04A"/>
+      </svg>
+      <div class="welcome">👋 Chào mừng anh chị</div>
+      <h1>Quy trình Bán hàng 12 bước<br>cùng Thầy Jim</h1>
+      <p>Mỗi tuần một tip ngắn, đúc kết điều hay nhất của quy trình để GA áp dụng ngay – và cuối tháng 12, ghép lại thành Hệ thống Bán hàng của chính GA mình.</p>
+      <div class="chips"><span>🔥 Tip tuần 1 · Bước 10–12</span><span>⏱ 5 phút đọc</span><span>✅ Áp dụng ngay tháng 12</span></div>
+    </div>
+    <div class="gate-body">
+      <p class="lead">Anh chị vui lòng cho biết tên để bắt đầu.</p>
+      <label class="field"><span>Tên GAD/AD/EXCO</span><input id="inGad" autocomplete="name" placeholder="VD: Nguyễn Văn A" maxlength="80" required></label>
     <label class="field"><span>Tên GA</span><input id="inGa" autocomplete="organization" placeholder="VD: GA Sài Gòn 1" maxlength="80" required></label>
-    <div class="err" id="gateErr"></div>
-    <button class="btn full" type="submit">Vào xem nội dung →</button>
-    <p class="privacy">Tên GAD và tên GA được ghi nhận để đội đào tạo biết ai đã xem và hỗ trợ kịp thời.</p>
+      <div class="err" id="gateErr"></div>
+      <button class="btn full" type="submit">Bắt đầu xem →</button>
+      <p class="privacy"><span>🔒</span><span>Tên và GA được ghi nhận để đội đào tạo đồng hành, hỗ trợ GA kịp thời.</span></p>
+    </div>
   </form>
 </div>
 
@@ -207,21 +243,22 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
 
 <section class="part" id="p2" hidden>
   <div class="kick">Phần 2 / 3 · Triển khai</div>
-  <h2>GAD “bán” cách làm Bước 10–12 cho MOA/TVV thế nào?</h2>
+  <h2>Gợi ý cho GAD: “bán” cách làm Bước 10–12 cho MOA/TVV</h2>
+  <p class="intro">Dưới đây là những gợi ý để anh chị tham khảo. GAD chọn và điều chỉnh cho phù hợp với nhịp họp, văn hoá và đội ngũ của GA mình.</p>
   <div class="grid g-roll">
     <div class="redpanel">
-      <h3>📣 Thông điệp GAD truyền thông</h3>
-      <div class="quote"><div class="lbl">VÌ SAO</div><q>Tháng 12 không cần tìm khách mới – khách hàng của mình đang chờ mình quay lại.</q></div>
-      <div class="quote"><div class="lbl">LỢI ÍCH</div><q>Mỗi lần trao hợp đồng, đánh giá, chúc Tết là một cơ hội mua thêm và xin giới thiệu.</q></div>
+      <h3>📣 Gợi ý thông điệp cho buổi họp</h3>
+      <div class="quote"><div class="lbl">VÌ SAO</div><q>Tháng 12 không cần tìm khách mới – khách hàng của mình đang chờ mình quay lại, nhân dịp Giáng sinh và cuối năm.</q></div>
+      <div class="quote"><div class="lbl">LỢI ÍCH</div><q>Mỗi lần trao hợp đồng, đánh giá hay tri ân khách hàng dịp Giáng sinh là một cơ hội mua thêm và xin giới thiệu.</q></div>
       <div class="quote"><div class="lbl">KÊU GỌI</div><q>Tuần này mỗi người chọn 5 khách hàng hiện hữu và hẹn gặp ít nhất 2 người.</q></div>
     </div>
     <div>
-      <div class="kick" style="margin-bottom:10px">Chiêu thức triển khai tại GA</div>
+      <div class="kick" style="margin-bottom:10px">Gợi ý chiêu thức triển khai tại GA</div>
       <div class="card tac"><div class="side" style="background:var(--red)"></div><div class="num" style="color:var(--red)">1</div><div class="nm"><b>Kick-off</b><small>Họp đầu tuần 07–08/12</small></div><div class="ds">GAD nêu lý do (phần 1) · Mời 1 MOA/TVV kể câu chuyện trao hợp đồng tận tay · Đóng vai VIPS 5 phút theo cặp · Mỗi người ghi cam kết 5 khách hàng hiện hữu.</div></div>
       <div class="card tac"><div class="side" style="background:var(--dred)"></div><div class="num" style="color:var(--dred)">2</div><div class="nm"><b>Họp nhóm MOA</b><small>Hàng tuần</small></div><div class="ds">MOA cùng TVV rà soát danh sách: hợp đồng chưa trao, khách hàng đủ 1 năm, phân loại A/B/C · Chốt mục tiêu tuần theo bảng số của GA (phần 3).</div></div>
-      <div class="card tac"><div class="side" style="background:var(--gold)"></div><div class="num" style="color:var(--gold)">3</div><div class="nm"><b>Thi đua</b><small>“Tháng 12 tri ân khách hàng”</small></div><div class="ds">Đếm số hợp đồng trao tận tay, lịch đánh giá, lời giới thiệu · Cập nhật bảng xếp hạng trên nhóm Zalo GA.</div></div>
+      <div class="card tac"><div class="side" style="background:var(--gold)"></div><div class="num" style="color:var(--gold)">3</div><div class="nm"><b>Thi đua</b><small>“Giáng sinh tri ân khách hàng”</small></div><div class="ds">Đếm số hợp đồng trao tận tay, lịch đánh giá, khách hàng được tri ân, lời giới thiệu · Cập nhật bảng xếp hạng trên nhóm Zalo GA.</div></div>
       <div class="card tac"><div class="side" style="background:var(--ink)"></div><div class="num">4</div><div class="nm"><b>Vinh danh &amp; lan toả</b><small>Cuối tuần / họp tháng</small></div><div class="ds">Chia sẻ ảnh trao hợp đồng, câu chuyện hay trên Zalo GA · Vinh danh MOA/TVV có nhiều lời giới thiệu nhất.</div></div>
-      <div class="tools"><b>Công cụ đi kèm:</b> kịch bản VIPS · kịch bản đánh giá định kỳ · thiệp/quà chúc Tết cho khách hàng nhóm A.</div>
+      <div class="tools"><b>Công cụ gợi ý:</b> kịch bản VIPS · kịch bản đánh giá định kỳ · thiệp Giáng sinh, quà tri ân cuối năm cho khách hàng nhóm A.</div>
     </div>
   </div>
   <div class="next"><button class="btn" data-go="3">Tiếp theo: GA đặt số &amp; push trong tháng →</button></div>
@@ -246,7 +283,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
       <div class="howto"><b>Cách dùng</b>
         <ol>
           <li>Điền số người tham gia.</li>
-          <li>Nhập số khách hàng rà soát (A) và tỉ lệ GA mong muốn → mục tiêu tự tính.</li>
+          <li>Nhập số khách hàng rà soát (<span class="L">A</span>) và tỉ lệ GA mong muốn → mục tiêu tự tính.</li>
           <li>Push hàng tuần: mở bảng trong họp nhóm MOA, so mục tiêu với thực tế.</li>
           <li>31/12 điền thực tế, rút kinh nghiệm cho tháng 1.</li>
         </ol>
@@ -259,14 +296,14 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);f
       <table>
         <thead><tr><th>Chỉ số</th><th>Ví dụ minh hoạ</th><th>Tỉ lệ GA</th><th>Mục tiêu</th><th>Thực tế 31/12</th></tr></thead>
         <tbody>
-          <tr><td class="k">A. KH hiện hữu được rà soát</td><td class="ex">20 TVV × 10 KH = 200</td><td><input class="inp n" data-k="A" inputmode="numeric" placeholder="số KH"></td><td class="tot" id="oA">–</td><td><input class="inp n" data-k="aA" inputmode="numeric"></td></tr>
-          <tr><td class="k">B. Hẹn được (trao HĐ / đánh giá / chúc Tết)</td><td class="ex">50% của A → 100</td><td class="pct"><input class="inp n" data-k="rB" inputmode="decimal" placeholder="50"></td><td class="tot" id="oB">–</td><td><input class="inp n" data-k="aB" inputmode="numeric"></td></tr>
-          <tr><td class="k">C. Gặp thực tế</td><td class="ex">80% của B → 80</td><td class="pct"><input class="inp n" data-k="rC" inputmode="decimal" placeholder="80"></td><td class="tot" id="oC">–</td><td><input class="inp n" data-k="aC" inputmode="numeric"></td></tr>
-          <tr><td class="k">D. KH đồng ý giới thiệu</td><td class="ex">50% của C → 40 KH</td><td class="pct"><input class="inp n" data-k="rD" inputmode="decimal" placeholder="50"></td><td class="tot" id="oD">–</td><td><input class="inp n" data-k="aD" inputmode="numeric"></td></tr>
-          <tr><td class="k">&nbsp;&nbsp;Số tên mỗi KH giới thiệu</td><td class="ex">2 tên/KH → 80 tên</td><td><input class="inp n" data-k="npk" inputmode="decimal" placeholder="2"></td><td class="tot" id="oN">–</td><td></td></tr>
-          <tr><td class="k">E. Hẹn được người được giới thiệu</td><td class="ex">30% số tên → 24 cuộc hẹn</td><td class="pct"><input class="inp n" data-k="rE" inputmode="decimal" placeholder="30"></td><td class="tot" id="oE">–</td><td></td></tr>
-          <tr class="fin"><td class="k">F. Hợp đồng · mua thêm (của C)</td><td class="ex">10% của C → 8</td><td class="pct"><input class="inp n" data-k="rF1" inputmode="decimal" placeholder="10"></td><td class="tot" rowspan="2" id="oF">–</td><td rowspan="2"><input class="inp n" data-k="aF" inputmode="numeric"></td></tr>
-          <tr class="fin"><td class="k">&nbsp;&nbsp;+ KH mới (của E)</td><td class="ex">20% của E → 5 · Tổng F = 13</td><td class="pct"><input class="inp n" data-k="rF2" inputmode="decimal" placeholder="20"></td></tr>
+          <tr><td class="k"><div class="kk"><span class="L">A</span><span>KH hiện hữu được rà soát</span></div></td><td class="ex">20 TVV × 10 KH = 200</td><td><input class="inp n" data-k="A" inputmode="numeric" placeholder="số KH"></td><td class="tot" id="oA">–</td><td><input class="inp n" data-k="aA" inputmode="numeric"></td></tr>
+          <tr><td class="k"><div class="kk"><span class="L">B</span><span>Hẹn được <small>(trao HĐ / đánh giá / tri ân Giáng sinh, năm mới)</small></span></div></td><td class="ex">50% của <span class="L">A</span> → 100</td><td class="pct"><input class="inp n" data-k="rB" inputmode="decimal" placeholder="50"></td><td class="tot" id="oB">–</td><td><input class="inp n" data-k="aB" inputmode="numeric"></td></tr>
+          <tr><td class="k"><div class="kk"><span class="L">C</span><span>Gặp thực tế</span></div></td><td class="ex">80% của <span class="L">B</span> → 80</td><td class="pct"><input class="inp n" data-k="rC" inputmode="decimal" placeholder="80"></td><td class="tot" id="oC">–</td><td><input class="inp n" data-k="aC" inputmode="numeric"></td></tr>
+          <tr><td class="k"><div class="kk"><span class="L">D</span><span>KH đồng ý giới thiệu</span></div></td><td class="ex">50% của <span class="L">C</span> → 40 KH</td><td class="pct"><input class="inp n" data-k="rD" inputmode="decimal" placeholder="50"></td><td class="tot" id="oD">–</td><td><input class="inp n" data-k="aD" inputmode="numeric"></td></tr>
+          <tr><td class="k"><div class="kk sub"><span class="arr">↳</span><span>Số tên mỗi KH giới thiệu</span></div></td><td class="ex">2 tên/KH → 80 tên</td><td><input class="inp n" data-k="npk" inputmode="decimal" placeholder="2"></td><td class="tot" id="oN">–</td><td></td></tr>
+          <tr><td class="k"><div class="kk"><span class="L">E</span><span>Hẹn được người được giới thiệu</span></div></td><td class="ex">30% số tên → 24 cuộc hẹn</td><td class="pct"><input class="inp n" data-k="rE" inputmode="decimal" placeholder="30"></td><td class="tot" id="oE">–</td><td></td></tr>
+          <tr class="fin"><td class="k"><div class="kk"><span class="L">F</span><span>Hợp đồng · mua thêm <small>(từ C)</small></span></div></td><td class="ex">10% của <span class="L">C</span> → 8</td><td class="pct"><input class="inp n" data-k="rF1" inputmode="decimal" placeholder="10"></td><td class="tot" rowspan="2" id="oF">–</td><td rowspan="2"><input class="inp n" data-k="aF" inputmode="numeric"></td></tr>
+          <tr class="fin"><td class="k"><div class="kk sub"><span class="arr">↳</span><span>+ KH mới <small>(từ E)</small></span></div></td><td class="ex">20% của <span class="L">E</span> → 5 · Tổng <span class="L">F</span> = 13</td><td class="pct"><input class="inp n" data-k="rF2" inputmode="decimal" placeholder="20"></td></tr>
         </tbody>
       </table>
       </div>
