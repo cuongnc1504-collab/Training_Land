@@ -319,6 +319,71 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 .gx-team a{font-size:13.5px;font-weight:700;color:#C8102E;text-decoration:none}
 @media (max-width:820px){.gx{grid-template-columns:1fr}.gate{align-items:flex-start}.gx-l{padding:22px 20px}.gx-r{padding:22px 20px}}
 @media (prefers-reduced-motion:reduce){.wheel .spin,.wheel .nd,.slogan.s3::after{animation:none}}
+
+/* ===== mobile-first tuning ===== */
+.swipe{display:none}
+@media (max-width:640px){
+ body{font-size:15px;padding-bottom:74px}
+ .wrap{padding:0 14px}
+ section.part{padding:18px 0 26px}
+ /* header: compact, steps become bottom tab bar */
+ .top .wrap{padding-top:8px;padding-bottom:8px;gap:6px}
+ .brand{font-size:13px}.brand small{display:none}
+ .who{width:auto;font-size:11.5px;margin-left:auto}
+ .steps{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 20px -12px rgba(0,0,0,.25);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px;display:grid;grid-template-columns:repeat(3,1fr)}
+ .steps button,.steps button:first-child{clip-path:none;border-radius:12px;padding:10px 4px;font-size:12px;line-height:1.2}
+ h2.hero{font-size:27px;margin:4px 0 10px}
+ .kick{font-size:11px}
+ .slogans{gap:6px;margin-bottom:16px}
+ .slogan{font-size:13.5px;padding:7px 12px}
+ .slogan i{font-size:15px}
+ .stripwrap{margin-bottom:14px}
+ .goal .g{font-size:14px;padding:7px 8px}
+ .strip div{font-size:9.5px;padding:6px 1px}.strip div b{font-size:13px}
+ /* FHC cards horizontal */
+ .flow{grid-template-columns:1fr;gap:8px}
+ .fcard{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:start;padding:12px 14px;border-top:0;border-left:5px solid var(--c)}
+ .fcard .ic{grid-row:1 / span 2;width:40px;height:40px;font-size:19px;margin:0}
+ .fcard .no{font-size:22px;top:6px;right:10px}
+ .fcard b{font-size:15px;padding-right:22px}
+ .fcard span{font-size:13px}
+ .whysm{order:2}
+ .g-hieu{display:flex;flex-direction:column;gap:14px}
+ .outs{padding:12px;gap:8px}
+ .punch{font-size:16px;padding:12px 14px}
+ /* part 2 */
+ .targets{grid-template-columns:repeat(3,1fr);gap:6px}
+ .tg{flex-direction:column;align-items:flex-start;gap:4px;padding:10px 10px;border-radius:12px}
+ .tg .v{font-size:26px}
+ .tg .l{font-size:11.5px}.tg .l small{display:none}
+ .panel{padding:12px 14px}
+ .dloop b{font-size:14px}.dloop em{font-size:12px}
+ .role span{width:92px;font-size:10.5px;padding:8px 2px}
+ .role p{font-size:13px}
+ .daily .hd small{display:block;margin:4px 0 0}
+ .nums{grid-template-columns:repeat(4,1fr);gap:6px;padding:10px}
+ .nums b{font-size:18px}.nums small{font-size:10.5px}
+ /* part 3 */
+ .tool-hero{padding:14px;gap:12px}
+ .dl .btn.big{width:100%}
+ .feat{grid-template-columns:1fr;gap:8px}
+ .swipe{display:block;text-align:center;font-size:12px;color:var(--muted);margin:6px 0}
+ .next .btn{width:100%}
+ footer{padding-bottom:20px}
+ /* login */
+ .gate{padding:12px}
+ .gx{border-radius:20px}
+ .gx-l{padding:18px 18px 16px}
+ .gx-h{font-size:22px;margin:8px 0 0}
+ .gx-wheelwrap{width:190px;margin:4px auto 0}
+ .gx-ring{right:-28px;bottom:4px;padding:6px 9px}.gx-ring b{font-size:17px}.gx-ring span{font-size:9.5px}
+ .gx-pts{margin:6px 0 8px}.gx-pts li{margin-bottom:6px}.gx-pts i{width:28px;height:28px;font-size:14px}.gx-pts b{font-size:13.5px}.gx-pts span{display:none}
+ .gx-flow span{font-size:11.5px;padding:5px 9px}
+ .gx-r{padding:18px}
+ .gx-t{font-size:21px;margin:10px 0 2px}
+ .field input{padding:13px 14px;font-size:16px}
+ .btn.full{padding:15px}
+}
 </style>
 </head>
 <body>
@@ -462,6 +527,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     <div class="ft" style="--c:var(--teal)"><b>③ Tổng hợp tuần</b><span>Tổng theo ngày, theo TVV, tỉ lệ chuyển đổi từng bước và đánh giá cả tuần.</span></div>
   </div>
   <div class="sec-t">Xem thử – bấm vào ô vàng để đổi số</div>
+  <div class="swipe">← Vuốt ngang để xem đủ bảng →</div>
   <div class="xl">
     <div class="xl-bar"><span class="dots"><i></i><i></i><i></i></span>Bao_so_cuoi_ngay_7_so.xlsx</div>
     <div class="xl-title">BÁO SỐ CUỐI NGÀY</div>
