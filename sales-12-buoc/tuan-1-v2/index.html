@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tip tuần 1 · Kích hoạt ngay khách hàng hiện hữu</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#8E1B24">
+<meta property="og:title" content="Tip tuần 1 · Kích hoạt ngay khách hàng hiện hữu">
+<meta property="og:description" content="Khách hàng đã tin · Cơ hội đang có · Hành động ngay">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap">
+<style>
+:root{
+  --bg:#FBF6EF; --surface:#FFFFFF; --soft:#F7EFE6; --line:#E6DCD0;
+  --ink:#2B2B2B; --muted:#6B6B6B;
+  --red:#C8102E; --dred:#8E1B24; --gold:#B8892A; --pink:#FDE8EA;
+  --shadow:0 1px 2px rgba(40,20,10,.05),0 10px 28px -14px rgba(40,20,10,.22);
+  --f:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,input{font-family:inherit;font-size:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+
+.gate{position:fixed;inset:0;z-index:50;background:radial-gradient(1200px 600px at 10% -10%,#E2304A 0%,transparent 60%),linear-gradient(135deg,var(--red),#5E0F18);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}
+.gate::before,.gate::after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,227,176,.18);pointer-events:none}
+.gate::before{width:520px;height:520px;right:-160px;top:-160px}
+.gate::after{width:340px;height:340px;left:-120px;bottom:-120px}
+.gate-card{position:relative;background:var(--surface);border-radius:22px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 30px 80px -24px rgba(0,0,0,.55);animation:pop .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.gate-hero{position:relative;background:linear-gradient(135deg,var(--red),var(--dred));color:#fff;padding:26px 24px 22px;text-align:center}
+.gate-hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:18px;background:var(--surface);border-radius:22px 22px 0 0}
+.emblem{width:84px;height:84px;margin:0 auto 12px;display:block;filter:drop-shadow(0 6px 14px rgba(0,0,0,.25))}
+.welcome{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.2em;color:#FFE3B0;text-transform:uppercase;margin-bottom:6px}
+.gate-hero h1{font-size:22px;line-height:1.3;margin:0 0 8px}
+.gate-hero p{margin:0 auto 6px;max-width:360px;font-size:14px;opacity:.95}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.chips span{font-size:12px;font-weight:600;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 10px}
+.gate-body{padding:16px 24px 22px}
+.gate-body .lead{color:var(--muted);font-size:14px;margin:0 0 14px;text-align:center}
+.field{display:block;margin-bottom:12px}
+.field span{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field input{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.field input:focus{border-color:var(--red);box-shadow:0 0 0 4px rgba(200,16,46,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:12px 18px;font-weight:700;cursor:pointer;background:var(--red);color:#fff;text-decoration:none}
+.btn:hover{background:var(--dred)}
+.btn.full{width:100%;padding:14px 18px;font-size:16px;box-shadow:0 10px 20px -10px rgba(200,16,46,.7)}
+.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--red)}
+.btn.ghost:hover{background:var(--pink)}
+.err{color:var(--red);font-size:13px;min-height:18px;margin:-2px 0 8px}
+.privacy{font-size:12px;color:var(--muted);margin:12px 0 0;text-align:center;display:flex;gap:6px;justify-content:center;align-items:flex-start}
+
+.top{position:sticky;top:0;z-index:10;background:rgba(251,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:14px;color:var(--dred);margin-right:auto}
+.brand small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.steps{display:flex;gap:4px}
+.steps button{border:0;background:var(--soft);color:var(--muted);font-weight:700;font-size:12.5px;padding:8px 12px 8px 16px;cursor:pointer;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%,10px 50%)}
+.steps button:first-child{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,0 100%);padding-left:12px;border-radius:6px 0 0 6px}
+.steps button.on{background:var(--red);color:#fff}
+.who{font-size:12.5px;color:var(--muted)}
+.who b{color:var(--ink)}
+
+section.part{padding:28px 0 40px}
+.kick{font-size:12px;font-weight:700;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.22;margin:6px 0 22px}
+h3{margin:0}
+.grid{display:grid;gap:16px}
+.g-why{grid-template-columns:minmax(260px,1fr) 2.6fr}
+.g-3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.redpanel{background:var(--red);color:#fff;border-radius:14px;padding:22px}
+.redpanel h3{font-size:19px;margin-bottom:16px}
+.why{display:flex;gap:12px;margin-bottom:18px}
+.why .n{font-size:30px;font-weight:800;color:#FFE3B0;line-height:1}
+.why b{display:block;font-size:16px}
+.why p{margin:3px 0 0;font-size:14.5px;opacity:.95}
+.step{padding:0 0 14px;overflow:hidden;display:flex;flex-direction:column}
+.step .bar{height:6px}
+.step .hd{display:flex;gap:12px;align-items:center;padding:16px 16px 6px}
+.ico{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:22px}
+.step .tag{font-size:11.5px;font-weight:700;letter-spacing:.1em}
+.step h3{font-size:18px}
+.lbl{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--muted);margin:10px 16px 4px}
+.step p{margin:0 16px;font-size:14.5px}
+.apply{background:var(--pink);border-radius:10px;margin:14px 12px 0;padding:12px;font-size:14.5px;flex:1}
+.apply .lbl{margin:0 0 4px;color:var(--red)}
+.loop{margin-top:16px;background:var(--dred);color:#fff;border-radius:14px;padding:14px 18px;display:flex;gap:12px;align-items:center;font-size:15px}
+.loop .i{font-size:22px}
+.next{display:flex;justify-content:flex-end;margin-top:22px}
+
+.g-roll{grid-template-columns:minmax(260px,1fr) 2fr}
+.quote{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:12px;padding:14px;margin-bottom:12px}
+.quote .lbl{margin:0 0 4px;color:#FFE3B0}
+.quote q{font-style:italic;font-size:15px}
+.tac{display:flex;gap:0;padding:0;overflow:hidden;margin-bottom:12px}
+.tac .side{width:8px;flex:none}
+.tac .num{font-size:28px;font-weight:800;width:54px;flex:none;display:grid;place-items:center}
+.tac .nm{width:190px;flex:none;padding:14px 8px 14px 0}
+.tac .nm b{display:block;font-size:16px}
+.tac .nm small{color:var(--muted);font-size:12.5px}
+.tac .ds{padding:14px 16px 14px 0;font-size:14.5px}
+.tools{font-size:14px;margin-top:6px}
+.intro{margin:-10px 0 20px;color:var(--muted);font-size:15px;max-width:760px}
+.tools b{color:var(--dred)}
+
+.g-calc{grid-template-columns:minmax(260px,1fr) 2.4fr;align-items:start}
+.box{padding:16px}
+.box h3{font-size:13px;letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--red);color:#fff;font-weight:700;padding:9px 8px;text-align:center;font-size:13px}
+th:first-child{text-align:left}
+td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:middle}
+td.k{font-weight:700;background:var(--soft)}
+.kk{display:flex;align-items:center;gap:10px}
+.kk small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.L{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--red);color:#fff;font-weight:800;font-size:16px;box-shadow:0 4px 10px -4px rgba(200,16,46,.6)}
+td.ex .L,.howto .L{width:20px;height:20px;font-size:11.5px;border-radius:5px;font-style:normal;vertical-align:-3px;box-shadow:none}
+.kk.sub{padding-left:8px}
+.arr{flex:none;width:22px;text-align:center;color:var(--red);font-size:18px;font-weight:800}
+tr.fin .arr{color:var(--gold)}
+.L.s{width:22px;height:22px;font-size:12px;background:var(--pink);color:var(--red);box-shadow:none}
+tr.fin .L{background:var(--gold)}
+tr.fin .L.s{background:#F6EBD3;color:var(--gold)}
+.box:first-child td.k{white-space:nowrap}
+td.ex{color:var(--muted);font-style:italic;font-size:13px}
+td.tot{font-weight:800;text-align:center;color:var(--dred);font-size:16px}
+tr.fin td.k{color:var(--red)}
+.inp{width:100%;min-width:56px;padding:8px;border:1.5px solid var(--line);border-radius:8px;text-align:center;background:#fff}
+.inp:focus{outline:none;border-color:var(--red)}
+.pct{position:relative}
+.pct .inp{padding-right:20px}
+.pct::after{content:"%";position:absolute;right:16px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:13px}
+.howto{background:var(--pink);border-radius:12px;padding:14px 16px;font-size:14px;margin-top:16px}
+.howto b{color:var(--red)}
+.howto ol{margin:6px 0 4px;padding-left:20px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.note{font-size:13px;color:var(--muted);font-style:italic;margin-top:10px}
+.note b{color:var(--red)}
+.toast{font-size:13.5px;font-weight:600;color:#136B52}
+.tblwrap{overflow-x:auto}
+
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:13px}
+
+@media (max-width:860px){
+  .g-why,.g-roll,.g-calc,.g-3{grid-template-columns:1fr}
+  .tac{flex-wrap:wrap}
+  .tac .nm{width:auto;flex:1}
+  .tac .ds{width:100%;padding:0 16px 14px 62px}
+  .steps button{font-size:11.5px;padding:7px 9px 7px 14px}
+  .who{width:100%}
+}
+@media print{
+  .top,.gate,.next,.actions,footer{display:none!important}
+  section.part{display:block!important;break-after:page}
+  body{background:#fff}
+}
+
+:root{--rose:#E04556;--maroon:#7A0C16}
+.tagline{color:var(--muted);font-size:16px;margin:-14px 0 18px}
+.strip{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;margin-bottom:4px}
+.strip div{background:#EADFD3;color:var(--muted);border-radius:7px;padding:7px 2px;text-align:center;font-size:10.5px;line-height:1.2}
+.strip div b{display:block;font-size:14px}
+.strip div.on{background:var(--red);color:#fff}
+.focus{text-align:right;font-size:11.5px;font-weight:800;color:var(--red);letter-spacing:.1em;margin-bottom:18px}
+.g-hieu{display:grid;grid-template-columns:minmax(250px,1fr) 2.2fr;gap:16px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);position:relative}
+.fcard .ic{width:42px;height:42px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font-size:20px;margin-bottom:10px}
+.fcard .no{position:absolute;right:14px;top:8px;font-size:28px;font-weight:800;color:#EADFD3}
+.fcard b{display:block;font-size:16px}
+.fcard span{font-size:13.5px;color:var(--muted)}
+.outs{margin-top:14px;background:var(--dred);border-radius:14px;padding:16px;display:grid;grid-template-columns:150px 1fr 1fr;gap:12px;align-items:center;color:#fff}
+.outs .t{font-weight:800;font-size:13px;color:#FFE3B0;letter-spacing:.06em}
+.outs .o{border-radius:12px;padding:12px 14px}
+.outs .o b{display:block;font-size:16px}
+.outs .o span{font-size:13px}
+.quote2{margin-top:14px;background:var(--pink);border-radius:12px;padding:14px 18px;font-weight:700;color:var(--dred);font-size:16px}
+.g-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow)}
+.panel.pk{background:var(--pink);border-color:var(--pink);box-shadow:none}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ph .kick{color:var(--red)}
+.pill{background:var(--pink);color:var(--red);font-weight:700;font-size:12px;border-radius:999px;padding:4px 10px}
+.dloop{list-style:none;margin:0;padding:0}
+.dloop li{display:flex;align-items:center;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.dloop li:last-child{border:0}
+.dloop .n{flex:none;width:32px;height:32px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center}
+.dloop b{flex:1;font-size:15px}
+.dloop em{font-style:normal;font-weight:700;color:var(--muted);font-size:13.5px;text-align:right}
+.role{display:flex;gap:12px;align-items:center;margin-bottom:9px}
+.role span{flex:none;width:118px;border-radius:9px;color:#fff;font-weight:800;font-size:12px;text-align:center;padding:9px 4px}
+.role p{margin:0;font-size:14px}
+.daily{margin-top:16px;border:1.5px solid var(--red);border-radius:14px;overflow:hidden;background:#fff}
+.daily .hd{background:var(--red);color:#fff;padding:10px 16px;font-weight:800;letter-spacing:.06em;font-size:13.5px}
+.daily .hd small{font-weight:500;letter-spacing:0;margin-left:10px;font-size:12.5px;opacity:.95}
+.nums{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;padding:14px 14px 4px}
+.nums div{border-radius:10px;color:#fff;text-align:center;padding:10px 4px}
+.nums small{display:block;font-size:11.5px;font-weight:700}
+.nums b{font-size:22px}
+.lanes{text-align:right;font-size:12px;color:var(--muted);font-style:italic;padding:0 14px}
+.rep{display:grid;grid-template-columns:2fr 1fr;gap:10px;padding:10px 14px 14px}
+.rep .l{background:var(--pink);border-radius:10px;padding:10px 14px;font-weight:700;color:var(--dred);font-size:13.5px}
+.rep .l i{font-style:normal;color:var(--red);margin-right:6px}
+.rep .r{background:var(--dred);border-radius:10px;padding:10px 14px;color:#fff;font-weight:700;font-size:13.5px;text-align:center}
+.rep .r i{font-style:normal;color:#FFE3B0;display:block}
+.g-std>*,.g-hieu>*,.g-two>*{min-width:0}
+.g-std{display:grid;grid-template-columns:2.3fr 1fr;gap:16px;align-items:start}
+.expanel{background:var(--red);color:#fff;border-radius:14px;padding:18px}
+.expanel h3{font-size:17px;margin-bottom:12px}
+.exrow{margin-bottom:12px}
+.exrow small{display:block;font-size:13px;opacity:.95}
+.exrow b{font-size:18px}
+.exrow.g b{color:#FFE3B0}
+.exnote{border-top:1px solid rgba(255,255,255,.35);padding-top:10px;font-size:13px;font-style:italic;font-weight:600}
+.banner{margin-top:16px;background:var(--dred);color:#fff;border-radius:14px;padding:14px 18px;font-size:15px}
+.banner b{color:#FFE3B0}
+td.c{text-align:center;color:var(--muted);font-size:13px}
+td.ex{text-align:center}
+@media (max-width:860px){
+ .g-hieu,.g-two,.g-std{grid-template-columns:1fr}
+ .flow{grid-template-columns:1fr 1fr}
+ .outs{grid-template-columns:1fr}
+ .nums{grid-template-columns:repeat(4,1fr)}
+ .rep{grid-template-columns:1fr}
+ .strip{grid-template-columns:repeat(6,1fr)}
+ .g-std th:nth-child(2),.g-std td.c{display:none}
+ .g-std table{min-width:470px}
+}
+</style>
+</head>
+<body>
+<div class="gate" id="gate">
+  <form class="gate-card" id="gateForm" novalidate>
+    <div class="gate-hero">
+      <svg class="emblem" viewBox="0 0 84 84" aria-hidden="true">
+        <circle cx="42" cy="42" r="40" fill="#fff"/>
+        <circle cx="42" cy="42" r="33" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="4 4.64"/>
+        <text x="42" y="47" text-anchor="middle" font-family="Be Vietnam Pro,Arial" font-weight="800" font-size="26" fill="#C8102E">12</text>
+        <text x="42" y="60" text-anchor="middle" font-family="Be Vietnam Pro,Arial" font-weight="700" font-size="7.5" letter-spacing="1.2" fill="#8E1B24">BƯỚC</text>
+        <path d="M66 12l2.2 4.6 4.8.6-3.6 3.3.9 4.8-4.3-2.4-4.3 2.4.9-4.8-3.6-3.3 4.8-.6z" fill="#E8B04A"/>
+        <circle cx="14" cy="22" r="2.4" fill="#E8B04A"/><circle cx="72" cy="64" r="1.8" fill="#E8B04A"/>
+      </svg>
+      <div class="welcome">👋 Chào mừng anh chị</div>
+      <h1>Quy trình Bán hàng 12 bước<br>cùng Thầy Jim</h1>
+      <p>Tháng 12 nước rút – lúc của thực chiến. Mỗi tuần một tip để GA hành động ngay, và cuối tháng ghép lại thành Hệ thống Bán hàng của chính GA mình.</p>
+      <div class="chips"><span>🔥 Tip tuần 1 · Bước 10–12</span><span>⚡ Kích hoạt khách hàng hiện hữu</span><span>✅ Thực chiến tháng 12</span></div>
+    </div>
+    <div class="gate-body">
+      <p class="lead">Anh chị vui lòng cho biết tên để bắt đầu.</p>
+      <label class="field"><span>Tên GAD/AD/EXCO</span><input id="inGad" autocomplete="name" placeholder="VD: Nguyễn Văn A" maxlength="80" required></label>
+    <label class="field"><span>Tên GA</span><input id="inGa" autocomplete="organization" placeholder="VD: GA Sài Gòn 1" maxlength="80" required></label>
+      <div class="err" id="gateErr"></div>
+      <button class="btn full" type="submit">Bắt đầu xem →</button>
+      <p class="privacy"><span>🔒</span><span>Thông tin dùng để đội đào tạo đồng hành, hỗ trợ GA kịp thời.</span></p>
+    </div>
+  </form>
+</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">Quy trình Bán hàng 12 bước<small>Tip tuần 1 · Bước 10–12</small></div>
+    <nav class="steps" aria-label="Các phần">
+      <button data-go="1" class="on">1. Hiểu</button>
+      <button data-go="2">2. Triển khai &amp; báo số</button>
+      <button data-go="3">3. Đặt tiêu chuẩn</button>
+    </nav>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="part" id="p1">
+  <div class="kick">Tip tuần 1 · Tháng 12 · Bước 10–12</div>
+  <h2>Kích hoạt ngay khách hàng hiện hữu</h2>
+  <p class="tagline">Khách hàng đã tin · Cơ hội đang có · Hành động ngay</p>
+  <div class="strip"><div class=""><b>1</b>Danh sách</div><div class=""><b>2</b>Tiếp cận</div><div class=""><b>3</b>Gặp lần đầu</div><div class=""><b>4</b>Thu thập TT</div><div class=""><b>5</b>Phân tích</div><div class=""><b>6</b>Giải pháp</div><div class=""><b>7</b>Trình bày</div><div class=""><b>8</b>Chốt thử</div><div class=""><b>9</b>Xử lý TC</div><div class="on"><b>10</b>Trao HĐ · Kết nối</div><div class="on"><b>11</b>Đánh giá</div><div class="on"><b>12</b>Chăm sóc</div></div>
+  <div class="focus">▲ TẬP TRUNG TUẦN 1</div>
+  <div class="g-hieu">
+    <div class="redpanel">
+      <h3>💡 Vì sao tuần này?</h3>
+      <div class="why"><div class="n">1</div><div><b>Không cần tìm khách mới</b><p>Khách đã tin mình đang chờ mình quay lại.</p></div></div>
+      <div class="why"><div class="n">2</div><div><b>Cuối năm là dịp gặp lại</b><p>Giáng sinh, năm mới: lý do tự nhiên để hẹn.</p></div></div>
+      <div class="why"><div class="n">3</div><div><b>Ra kết quả ngay</b><p>Hợp đồng mới + người giới thiệu cho tuần sau.</p></div></div>
+    </div>
+    <div>
+      <div class="kick" style="margin-bottom:10px">Vòng FHC 4 bước</div>
+      <div class="flow">
+        <div class="fcard"><div class="no">1</div><div class="ic">👤</div><b>Chọn KH</b><span>Lâu chưa đánh giá hoặc có thay đổi</span></div>
+        <div class="fcard"><div class="no">2</div><div class="ic">📅</div><b>Hẹn FHC</b><span>15–20 phút, trực tiếp hoặc online</span></div>
+        <div class="fcard"><div class="no">3</div><div class="ic">🩺</div><b>Đánh giá</b><span>Thay đổi → Mục tiêu → Khoảng trống</span></div>
+        <div class="fcard"><div class="no">4</div><div class="ic" style="background:var(--dred)">🏁</div><b>Chốt bước tiếp</b><span>Giải pháp mới hoặc xin giới thiệu</span></div>
+      </div>
+      <div class="outs">
+        <div class="t">MỘT BUỔI FHC TỐT<br><span style="color:#fff;font-size:15px">→ hai đầu ra</span></div>
+        <div class="o" style="background:var(--rose)"><b>📝 Nhu cầu mới</b><span>→ Giải pháp → Hợp đồng mới</span></div>
+        <div class="o" style="background:var(--gold)"><b>🤝 Khách hài lòng</b><span>→ Xin giới thiệu → Khách tiềm năng mới</span></div>
+      </div>
+      <div class="quote2">❝ Tuần 1 chỉ làm một việc: biến Bước 10–12 thành hành động và kết quả ngay trong kỳ.</div>
+    </div>
+  </div>
+  <div class="next"><button class="btn" data-go="2">Tiếp theo: Triển khai &amp; báo số →</button></div>
+</section>
+
+<section class="part" id="p2" hidden>
+  <div class="kick">Cách triển khai tại GA</div>
+  <h2>Mỗi ngày chạy đủ vòng · báo số gọn</h2>
+  <p class="tagline">TVV thực thi liên tục · MOA đi cùng &amp; tiếp sức kỹ năng · GAD/ExCo gỡ case</p>
+  <div class="g-two">
+    <div class="panel">
+      <div class="ph"><span class="kick">Vòng hành động mỗi ngày</span><span class="pill">Mục tiêu tuần: 1 HĐ mới + KHTN mới</span></div>
+      <ul class="dloop"><li><span class="n" style="background:var(--red)">1</span><b>Chọn</b><em>Danh sách ≥15 khách cũ</em></li><li><span class="n" style="background:var(--rose)">2</span><b>Liên hệ &amp; hẹn</b><em>Ngay trong ngày</em></li><li><span class="n" style="background:var(--dred)">3</span><b>Làm FHC</b><em style="color:var(--red)">5 buổi / ngày</em></li><li><span class="n" style="background:var(--rose)">4</span><b>Đánh giá giải pháp</b><em>Khách có nhu cầu</em></li><li><span class="n" style="background:var(--red)">5</span><b>Chốt đầu ra</b><em>Hợp đồng mới / xin giới thiệu</em></li></ul>
+    </div>
+    <div class="panel pk">
+      <div class="ph"><span class="kick" style="color:var(--dred)">Ai làm gì để TVV thực thi?</span></div>
+      <div class="role"><span style="background:var(--red)">GAD</span><p>Giao mục tiêu · xem số tổng · gỡ case quan trọng</p></div><div class="role"><span style="background:var(--dred)">EXCO SALE</span><p>Chọn case gần chốt · hỗ trợ chốt</p></div><div class="role"><span style="background:var(--gold)">EXCO TRAINING</span><p>Đóng vai nhanh · kèm điểm yếu</p></div><div class="role"><span style="background:var(--rose)">MOA</span><p>Chốt danh sách & lịch FHC · đi cùng TVV (JFW) · gom số, nêu case</p></div><div class="role"><span style="background:var(--maroon)">TVV</span><p>Chạy đủ vòng · báo 1 dòng cuối ngày</p></div>
+    </div>
+  </div>
+  <div class="daily">
+    <div class="hd">⏱ BÁO SỐ CUỐI NGÀY · 7 SỐ<small>TVV báo 30 giây · MOA cộng số 5 phút · GAD/ExCo xử lý case 15 phút</small></div>
+    <div class="nums"><div style="background:var(--red)"><small>1. Khách chọn</small><b>≥15</b></div><div style="background:var(--rose)"><small>2. Liên hệ</small><b>__</b></div><div style="background:var(--rose)"><small>3. Hẹn</small><b>__</b></div><div style="background:var(--red)"><small>4. FHC</small><b>5</b></div><div style="background:var(--dred)"><small>5. Nhu cầu mới</small><b>__</b></div><div style="background:var(--dred)"><small>6. HĐ mới</small><b>__</b></div><div style="background:var(--gold)"><small>7. KHTN mới</small><b>__</b></div></div>
+    <div class="lanes">Kinh doanh: 5 → 6 · Giới thiệu: 7</div>
+    <div class="rep">
+      <div class="l"><i>BÁO 1 DÒNG</i>TVV A | Chọn 15 | Liên hệ 12 | Hẹn 7 | FHC 5 | Nhu cầu 2 | HĐ 0 | KHTN 4 | Hỗ trợ: KH B</div>
+      <div class="r"><i>GAD/ExCo chốt 2 việc</i>Case nào cần hỗ trợ? · Ai làm gì ngày mai?</div>
+    </div>
+  </div>
+  <div class="next"><button class="btn" data-go="3">Tiếp theo: Đặt tiêu chuẩn tuần →</button></div>
+</section>
+
+<section class="part" id="p3" hidden>
+  <div class="kick">Đặt số &amp; push</div>
+  <h2>Tiêu chuẩn tuần của GA</h2>
+  <p class="tagline">GAD đặt tỉ lệ mong muốn → ra mục tiêu tuần cho mỗi TVV → push mỗi ngày</p>
+  <div class="g-std">
+    <div class="card box">
+      <div class="tblwrap">
+      <table>
+        <thead><tr><th>Chỉ số</th><th>Tỉ lệ đo</th><th>Ví dụ (dòng mẫu)</th><th>GA đặt</th><th>Mục tiêu tuần / TVV</th><th>Thực tế</th></tr></thead>
+        <tbody><tr><td class="k" style="color:var(--dred)">1. Khách chọn</td><td class="c">danh sách khách cũ</td><td class="ex">≥15 / ngày</td><td><input class="inp n" data-k="A" inputmode="numeric" placeholder="khách/tuần"></td><td class="tot" id="oA">–</td><td><input class="inp n" data-k="aA" inputmode="numeric"></td></tr><tr><td class="k" style="color:var(--dred)">2. Đã liên hệ</td><td class="c">÷ khách chọn</td><td class="ex">80% (12/15)</td><td><div class="pct"><input class="inp n" data-k="rB" inputmode="decimal" placeholder="80"></div></td><td class="tot" id="oB">–</td><td><input class="inp n" data-k="aB" inputmode="numeric"></td></tr><tr><td class="k" style="color:var(--dred)">3. Đã hẹn</td><td class="c">÷ đã liên hệ</td><td class="ex">~60% (7/12)</td><td><div class="pct"><input class="inp n" data-k="rC" inputmode="decimal" placeholder="60"></div></td><td class="tot" id="oC">–</td><td><input class="inp n" data-k="aC" inputmode="numeric"></td></tr><tr><td class="k" style="color:var(--dred)">4. FHC hoàn tất</td><td class="c">÷ đã hẹn</td><td class="ex">~70% (5/7)</td><td><div class="pct"><input class="inp n" data-k="rD" inputmode="decimal" placeholder="70"></div></td><td class="tot" id="oD">–</td><td><input class="inp n" data-k="aD" inputmode="numeric"></td></tr><tr><td class="k" style="color:var(--dred)">5. Nhu cầu mới</td><td class="c">÷ FHC</td><td class="ex">40% (2/5)</td><td><div class="pct"><input class="inp n" data-k="rE" inputmode="decimal" placeholder="40"></div></td><td class="tot" id="oE">–</td><td><input class="inp n" data-k="aE" inputmode="numeric"></td></tr><tr><td class="k" style="color:var(--red)">6. Hợp đồng mới</td><td class="c">÷ nhu cầu mới</td><td class="ex">~10%</td><td><div class="pct"><input class="inp n" data-k="rF" inputmode="decimal" placeholder="10"></div></td><td class="tot" id="oF">–</td><td><input class="inp n" data-k="aF" inputmode="numeric"></td></tr><tr><td class="k" style="color:var(--gold)">7. KH tiềm năng mới</td><td class="c">tên / buổi FHC</td><td class="ex">~1 tên (4/5)</td><td><input class="inp n" data-k="npk" inputmode="decimal" placeholder="1"></td><td class="tot" id="oN">–</td><td><input class="inp n" data-k="aN" inputmode="numeric"></td></tr></tbody>
+      </table>
+      </div>
+      <div class="actions">
+        <button class="btn ghost" type="button" id="btnEx">Dùng số ví dụ</button>
+        <button class="btn ghost" type="button" id="btnClr">Xoá số</button>
+      </div>
+      <div class="note">Dòng 1: nhập số khách chọn trong tuần (ví dụ 15 khách/ngày × 5 ngày = 75). Các dòng sau: nhập tỉ lệ GA mong muốn, mục tiêu tự tính. Số đã nhập được lưu trên máy này.</div>
+    </div>
+    <div class="expanel">
+      <h3>🧮 Ví dụ 1 tuần / TVV</h3>
+      <div class="exrow"><small>5 FHC × 5 ngày</small><b>= 25 FHC</b></div>
+      <div class="exrow"><small>40% có nhu cầu</small><b>≈ 10 khách</b></div>
+      <div class="exrow g"><small>Chốt ~10%</small><b>= 1 hợp đồng mới</b></div>
+      <div class="exrow g"><small>~1 tên / FHC</small><b>≈ 25 khách tiềm năng mới</b></div>
+      <div class="exnote">Hợp đồng là phần thưởng – khách tiềm năng là nguồn cho tuần sau.</div>
+    </div>
+  </div>
+  <div class="banner">🎯 <b>Cuối tuần GAD nhập tỉ lệ &amp; số thực tế</b> → ghép thành Tiêu chuẩn của GA cho Hệ thống Bán hàng cuối tháng.</div>
+  <div class="note" style="text-align:right">Ví dụ lấy từ dòng báo mẫu (TVV A), chỉ mang tính minh hoạ – GA tự đặt tỉ lệ phù hợp.</div>
+  <div class="next"><button class="btn ghost" data-go="1">← Xem lại từ phần 1</button></div>
+</section>
+</main>
+
+<footer><div class="wrap">Quy trình Bán hàng 12 bước · Tip tuần 1 · Cần hỗ trợ: Zalo 0945 789 292</div></footer>
+
+<script>
+(function(){
+  var ENDPOINT = ""; /* kết nối dữ liệu sau */
+  var PAGE = "sales-12-buoc/tuan-1-v2";
+  var KEY_USER="s12_user", KEY_PLAN="s12_t1v2_plan";
+  function store(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
+  function load(k){ try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;} }
+  var user=load(KEY_USER);
+  function send(event,extra){
+    if(!ENDPOINT||!user) return Promise.resolve(false);
+    var body=new URLSearchParams(Object.assign({event:event,gad:user.gad,ga:user.ga,page:PAGE,ua:navigator.userAgent.slice(0,150)},extra||{}));
+    return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body}).then(function(){return true;}).catch(function(){return false;});
+  }
+  var gate=document.getElementById("gate");
+  function enter(r){ gate.hidden=true; document.getElementById("who").innerHTML="Người xem: <b></b> · GA: <b></b>";
+    var bs=document.querySelectorAll("#who b"); bs[0].textContent=user.gad; bs[1].textContent=user.ga; send("view",{note:r?"quay lại":"lần đầu"}); }
+  if(user&&user.gad&&user.ga){ enter(true); } else {
+    document.getElementById("gateForm").addEventListener("submit",function(e){ e.preventDefault();
+      var g=document.getElementById("inGad").value.trim(), a=document.getElementById("inGa").value.trim();
+      if(g.length<2||a.length<2){ document.getElementById("gateErr").textContent="Vui lòng nhập đầy đủ Tên và Tên GA."; return; }
+      user={gad:g,ga:a}; store(KEY_USER,user); enter(false); });
+  }
+  var done=false;
+  function go(n){ for(var i=1;i<=3;i++) document.getElementById("p"+i).hidden=(i!==n);
+    document.querySelectorAll(".steps button").forEach(function(b){ b.classList.toggle("on",+b.dataset.go===n); });
+    window.scrollTo({top:0,behavior:"smooth"}); if(n===3&&!done){done=true;send("done",{note:"xem đến phần 3"});} }
+  document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click",function(){go(+b.dataset.go);}); });
+  var inputs=document.querySelectorAll("input.n");
+  var EX={A:75,rB:80,rC:60,rD:70,rE:40,rF:10,npk:1};
+  function num(s){ var v=parseFloat(String(s).replace(",",".")); return isFinite(v)?v:null; }
+  function val(k){ return num(document.querySelector('[data-k="'+k+'"]').value); }
+  function fmt(v){ return v==null?"–":Math.round(v).toLocaleString("vi-VN"); }
+  function calc(){
+    var A=val("A"),B=null,C=null,D=null,E=null,Fv=null,N=null;
+    if(A!=null&&val("rB")!=null) B=A*val("rB")/100;
+    if(B!=null&&val("rC")!=null) C=B*val("rC")/100;
+    if(C!=null&&val("rD")!=null) D=C*val("rD")/100;
+    if(D!=null&&val("rE")!=null) E=D*val("rE")/100;
+    if(E!=null&&val("rF")!=null) Fv=E*val("rF")/100;
+    if(D!=null&&val("npk")!=null) N=D*val("npk");
+    [["oA",A],["oB",B],["oC",C],["oD",D],["oE",E],["oF",Fv],["oN",N]].forEach(function(x){document.getElementById(x[0]).textContent=fmt(x[1]);});
+  }
+  var saved=load(KEY_PLAN)||{};
+  inputs.forEach(function(el){ if(saved[el.dataset.k]!=null) el.value=saved[el.dataset.k];
+    el.addEventListener("input",function(){ calc(); var s={}; inputs.forEach(function(i){ if(i.value!=="") s[i.dataset.k]=i.value; }); store(KEY_PLAN,s); }); });
+  calc();
+  document.getElementById("btnEx").addEventListener("click",function(){ Object.keys(EX).forEach(function(k){document.querySelector('[data-k="'+k+'"]').value=EX[k];}); inputs[0].dispatchEvent(new Event("input")); });
+  document.getElementById("btnClr").addEventListener("click",function(){ inputs.forEach(function(i){i.value="";}); inputs[0].dispatchEvent(new Event("input")); });
+})();
+</script>
+</body>
+</html>
