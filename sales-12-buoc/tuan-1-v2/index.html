@@ -307,7 +307,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     <label class="field"><span>Tên GA</span><input id="inGa" autocomplete="organization" placeholder="VD: GA Sài Gòn 1" maxlength="80" required></label>
       <div class="err" id="gateErr"></div>
       <button class="btn full" type="submit">Bắt đầu xem →</button>
-      <p class="privacy"><span>🔒</span><span>Thông tin dùng để đội đào tạo đồng hành, hỗ trợ GA kịp thời.</span></p>
+      <p class="privacy"><span>🔒</span><span>Tên và GA được ghi nhận khi xem và tải tài liệu, để đội đào tạo đồng hành, hỗ trợ GA kịp thời.</span></p>
     </div>
   </form>
 </div>
@@ -399,7 +399,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
       <p>GAD/ExCo mở tab Tổng hợp trong 15 phút cuối ngày: thấy ngay số tổng, tỉ lệ chuyển đổi và TVV nào cần hỗ trợ.</p>
     </div>
     <div class="dl">
-      <a class="btn big" href="Bao_so_cuoi_ngay_7_so.xlsx" download>⬇ Tải file Excel</a>
+      <a class="btn big" href="Bao_so_cuoi_ngay_7_so.xlsx?v=1" download="Bao_so_cuoi_ngay_7_so.xlsx">⬇ Tải file Excel</a>
       <small>Mở bằng Excel hoặc Google Sheets · có sẵn công thức</small>
     </div>
   </div>
@@ -426,7 +426,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 
 <script>
 (function(){
-  var ENDPOINT = ""; /* kết nối dữ liệu sau */
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbyvc6QmVYdeyCPVMOUilf4wh0aJxMtR3BcmI2x-HdzaPuuM1_TWFEyCy7kzSNkWtNTeAw/exec";
   var PAGE = "sales-12-buoc/tuan-1-v2";
   var KEY_USER="s12_user";
   function store(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
@@ -435,7 +435,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   function send(event,extra){
     if(!ENDPOINT||!user) return Promise.resolve(false);
     var body=new URLSearchParams(Object.assign({event:event,gad:user.gad,ga:user.ga,page:PAGE,ua:navigator.userAgent.slice(0,150)},extra||{}));
-    return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body}).then(function(){return true;}).catch(function(){return false;});
+    return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body,keepalive:true}).then(function(){return true;}).catch(function(){return false;});
   }
   var gate=document.getElementById("gate");
   function enter(r){ gate.hidden=true; document.getElementById("who").innerHTML="Người xem: <b></b> · GA: <b></b>";
@@ -448,7 +448,9 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   }
   function go(n){ for(var i=1;i<=3;i++) document.getElementById("p"+i).hidden=(i!==n);
     document.querySelectorAll(".steps button").forEach(function(b){ b.classList.toggle("on",+b.dataset.go===n); });
-    window.scrollTo({top:0,behavior:"smooth"}); }
+    window.scrollTo({top:0,behavior:"smooth"}); if(n===3&&!done3){done3=true;send("done",{note:"xem đến phần 3"});} }
+  var done3=false;
+  var dlb=document.querySelector(".btn.big"); if(dlb) dlb.addEventListener("click",function(){ send("download",{note:"tải file Excel"}); });
   document.querySelectorAll("[data-go]").forEach(function(b){ b.addEventListener("click",function(){go(+b.dataset.go);}); });
   /* demo excel */
   var rows=document.querySelectorAll(".xl tbody tr[data-r]");
