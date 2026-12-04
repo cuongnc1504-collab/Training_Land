@@ -451,6 +451,9 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 
 .whysm .w b.nw{white-space:nowrap}
 @media (min-width:861px){.g-hieu{grid-template-columns:minmax(222px,.7fr) 3fr;gap:14px}.flow{gap:8px}.fcard{padding:14px 12px}.fcard .no{font-size:24px;right:10px}.whysm{padding:14px 12px}}
+
+.trailer{flex-wrap:wrap}
+.tr-toast{flex-basis:100%;position:relative;z-index:1;background:#fff;color:#12807A;font-weight:700;font-size:13px;border-radius:10px;padding:8px 12px}
 </style>
 </head>
 <body>
@@ -546,8 +549,9 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   </div>
   <div class="trailer">
     <div class="tr-ic">🎁</div>
-    <div class="tr-tx"><b>Dành riêng cho GAD đồng hành cùng SCD</b><span>Nhiều kịch bản demo thực chiến, lời thoại xử lý tình huống thực chiến đã sẵn sàng. Tương tác và đăng ký với SCD để nhận trọn bộ.</span></div>
+    <div class="tr-tx"><b>Dành riêng cho GAD đồng hành cùng SCD</b><span>Nhiều kịch bản demo, lời thoại xử lý tình huống thực chiến đã sẵn sàng. Tương tác và đăng ký với SCD để nhận trọn bộ nhé.</span></div>
     <a class="tr-btn" href="https://zalo.me/0945789292" target="_blank" rel="noopener">💬 Đăng ký qua Zalo</a>
+    <div class="tr-toast" hidden>✓ Đã sao chép câu mẫu: <i>“Chào SCD, hãy gởi cho tôi kịch bản, lời thoại thực chiến nhé”</i> – vào Zalo, giữ ngón tay ở khung chat → Dán → Gửi</div>
   </div>
   <div class="next"><button class="btn" data-go="2">Tiếp theo: Triển khai &amp; báo số →</button></div>
 </section>
@@ -614,8 +618,9 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   <div class="note">Dữ liệu trên chỉ để xem thử. Mục tiêu đạt ngày: SL Khách hàng ≥10 và SKTC ≥3 (điều chỉnh được trong file).</div>
   <div class="trailer">
     <div class="tr-ic">🎁</div>
-    <div class="tr-tx"><b>Dành riêng cho GAD đồng hành cùng SCD</b><span>Nhiều kịch bản demo thực chiến, lời thoại xử lý tình huống thực chiến đã sẵn sàng. Tương tác và đăng ký với SCD để nhận trọn bộ.</span></div>
+    <div class="tr-tx"><b>Dành riêng cho GAD đồng hành cùng SCD</b><span>Nhiều kịch bản demo, lời thoại xử lý tình huống thực chiến đã sẵn sàng. Tương tác và đăng ký với SCD để nhận trọn bộ nhé.</span></div>
     <a class="tr-btn" href="https://zalo.me/0945789292" target="_blank" rel="noopener">💬 Đăng ký qua Zalo</a>
+    <div class="tr-toast" hidden>✓ Đã sao chép câu mẫu: <i>“Chào SCD, hãy gởi cho tôi kịch bản, lời thoại thực chiến nhé”</i> – vào Zalo, giữ ngón tay ở khung chat → Dán → Gửi</div>
   </div>
   <div class="next"><button class="btn ghost" data-go="1">← Xem lại từ phần 1</button></div>
 </section>
@@ -650,7 +655,12 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     document.querySelectorAll(".steps button").forEach(function(b){ b.classList.toggle("on",+b.dataset.go===n); });
     window.scrollTo({top:0,behavior:"smooth"}); fitAll(); fitRows(); if(n===3&&!done3){done3=true;send("done",{note:"xem đến phần 3"});} }
   var done3=false;
-  document.querySelectorAll(".tr-btn").forEach(function(a){ a.addEventListener("click",function(){ send("zalo",{note:"bấm đăng ký Zalo"}); }); });
+  var ZMSG="Chào SCD, hãy gởi cho tôi kịch bản, lời thoại thực chiến nhé";
+  function copyFallback(t){ try{ var ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0,999); document.execCommand("copy"); document.body.removeChild(ta); }catch(e){} }
+  function copyText(t){ copyFallback(t); try{ if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(t).catch(function(){}); } }catch(e){} }
+  document.querySelectorAll(".tr-btn").forEach(function(a){ a.addEventListener("click",function(){
+    copyText(ZMSG); var tt=a.parentNode.querySelector(".tr-toast"); if(tt){ tt.hidden=false; setTimeout(function(){tt.hidden=true;},10000); }
+    send("zalo",{note:"bấm đăng ký Zalo"}); }); });
   var dlb=document.querySelector(".btn.big"); if(dlb) dlb.addEventListener("click",function(){ send("download",{note:"tải file Excel"}); });
 
 
