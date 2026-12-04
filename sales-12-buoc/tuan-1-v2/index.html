@@ -426,6 +426,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 .th-t{display:block;font-size:17px;color:var(--navy);white-space:nowrap;overflow:hidden}
 .th-s{font-size:13px!important;color:#8A8F98!important;margin-top:4px!important}
 @media (max-width:640px){.tool-hero{grid-template-columns:1fr}.th-t{white-space:normal;font-size:15px}}
+#swUser{color:var(--red);font-weight:700;text-decoration:underline;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -595,6 +596,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   var KEY_USER="s12_user";
   function store(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} }
   function load(k){ try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;} }
+  try{ if(/[?&](reset|login)\b/.test(location.search)){ localStorage.removeItem(KEY_USER); } }catch(e){}
   var user=load(KEY_USER);
   function send(event,extra){
     if(!ENDPOINT||!user) return Promise.resolve(false);
@@ -602,8 +604,8 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     return fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:body,keepalive:true}).then(function(){return true;}).catch(function(){return false;});
   }
   var gate=document.getElementById("gate");
-  function enter(r){ gate.hidden=true; document.getElementById("who").innerHTML="Người xem: <b></b> · GA: <b></b>";
-    var bs=document.querySelectorAll("#who b"); bs[0].textContent=user.gad; bs[1].textContent=user.ga; setTimeout(function(){ if(window.__fit) window.__fit(); },50); send("view",{note:r?"quay lại":"lần đầu"}); }
+  function enter(r){ gate.hidden=true; document.getElementById("who").innerHTML="Người xem: <b></b> · GA: <b></b> · <a href=\"#\" id=\"swUser\">Đổi người xem</a>";
+    var bs=document.querySelectorAll("#who b"); bs[0].textContent=user.gad; bs[1].textContent=user.ga; var sw=document.getElementById("swUser"); if(sw) sw.addEventListener("click",function(e){ e.preventDefault(); try{localStorage.removeItem(KEY_USER);}catch(err){} location.href=location.pathname; }); setTimeout(function(){ if(window.__fit) window.__fit(); },50); send("view",{note:r?"quay lại":"lần đầu"}); }
   if(user&&user.gad&&user.ga){ enter(true); } else {
     document.getElementById("gateForm").addEventListener("submit",function(e){ e.preventDefault();
       var g=document.getElementById("inGad").value.trim(), a=document.getElementById("inGa").value.trim();
