@@ -430,7 +430,8 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 
 .whysm .w b{white-space:normal}
 .g-hieu{grid-template-columns:minmax(250px,.95fr) 3fr}
-@media (min-width:861px){.goal{width:calc(33.4% - 1px)}}
+@media (min-width:861px){.stripwrap{padding-top:0;display:flex;flex-direction:column}.goal{position:static;align-self:flex-end;width:calc(25% - 3.75px);margin-bottom:3px}.goal .g{padding:8px 4px}.goal::after{margin-top:-1px}}
+.whysm h3{display:flex;align-items:center;gap:8px}.whysm h3 .bulb{font-size:30px;line-height:1;filter:drop-shadow(0 3px 6px rgba(244,163,0,.55))}
 .goal .g small{white-space:nowrap}
 .fcard span.one{white-space:nowrap;display:block}
 .trailer{margin-top:16px;display:flex;align-items:center;gap:16px;border-radius:16px;padding:14px 18px;background:linear-gradient(120deg,#1D3557 0%,#12807A 100%);color:#fff;box-shadow:0 16px 30px -18px rgba(18,60,90,.8);position:relative;overflow:hidden}
@@ -527,7 +528,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   </div>
   <div class="g-hieu">
     <aside class="whysm">
-      <h3>💡 Vì sao tuần này?</h3>
+      <h3><span class="bulb">💡</span>Vì sao tuần này?</h3>
       <div class="w"><span>1</span><div><b class="rowfit nw">Không cần tìm khách mới</b><p>Khách đã tin mình đang chờ mình quay lại.</p></div></div>
       <div class="w"><span>2</span><div><b>Cuối năm là dịp gặp lại</b><p>Giáng sinh, năm mới: lý do tự nhiên để hẹn.</p></div></div>
       <div class="w"><span>3</span><div><b>Ra kết quả ngay</b><p>Hợp đồng mới + người giới thiệu cho tuần sau.</p></div></div>
