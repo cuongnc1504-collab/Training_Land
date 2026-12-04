@@ -428,7 +428,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 @media (max-width:640px){.tool-hero{grid-template-columns:1fr}.th-t{white-space:normal;font-size:15px}}
 #swUser{color:var(--red);font-weight:700;text-decoration:underline;white-space:nowrap}
 
-.whysm .w b{white-space:nowrap}
+.whysm .w b{white-space:normal}
 .g-hieu{grid-template-columns:minmax(250px,.95fr) 3fr}
 @media (min-width:861px){.goal{width:calc(33.4% - 1px)}}
 .goal .g small{white-space:nowrap}
@@ -449,12 +449,8 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 .whysm .w b{font-size:13px}
 @media (min-width:861px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.fcard b{white-space:nowrap;overflow:hidden}.outs{grid-template-columns:175px 1fr 1fr}.outs .t{white-space:nowrap}}
 
-@media (min-width:861px){
- .g-hieu{display:flex;flex-direction:column;gap:14px}
- .whysm{order:2;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:18px;align-items:center;padding:12px 18px}
- .whysm h3{margin:0;white-space:nowrap}
- .whysm .w{margin:0}
-}
+.whysm .w b.nw{white-space:nowrap}
+@media (min-width:861px){.g-hieu{grid-template-columns:minmax(222px,.7fr) 3fr;gap:14px}.flow{gap:8px}.fcard{padding:14px 12px}.fcard .no{font-size:24px;right:10px}.whysm{padding:14px 12px}}
 </style>
 </head>
 <body>
@@ -528,7 +524,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   <div class="g-hieu">
     <aside class="whysm">
       <h3>💡 Vì sao tuần này?</h3>
-      <div class="w"><span>1</span><div><b class="rowfit">Không cần tìm khách mới</b><p>Khách đã tin mình đang chờ mình quay lại.</p></div></div>
+      <div class="w"><span>1</span><div><b class="rowfit nw">Không cần tìm khách mới</b><p>Khách đã tin mình đang chờ mình quay lại.</p></div></div>
       <div class="w"><span>2</span><div><b>Cuối năm là dịp gặp lại</b><p>Giáng sinh, năm mới: lý do tự nhiên để hẹn.</p></div></div>
       <div class="w"><span>3</span><div><b>Ra kết quả ngay</b><p>Hợp đồng mới + người giới thiệu cho tuần sau.</p></div></div>
     </aside>
