@@ -421,6 +421,11 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 @media (max-width:640px){.rep .l,.oneline{white-space:normal}}
 
 @media (min-width:641px){.rep .r{text-align:left}.rep .r i{display:inline;margin-right:8px}}
+
+.tool-hero{grid-template-columns:minmax(0,1fr) auto;padding:16px 20px}
+.th-t{display:block;font-size:17px;color:var(--navy);white-space:nowrap;overflow:hidden}
+.th-s{font-size:13px!important;color:#8A8F98!important;margin-top:4px!important}
+@media (max-width:640px){.tool-hero{grid-template-columns:1fr}.th-t{white-space:normal;font-size:15px}}
 </style>
 </head>
 <body>
@@ -553,8 +558,8 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   <h2 class="hero">File Excel báo số cuối ngày · 7 số</h2>
   <div class="tool-hero">
     <div>
-      <b style="font-size:18px;color:var(--navy)">MOA nhập 1 dòng / TVV / ngày – file tự cộng, tự tính tỉ lệ, tự tạo câu báo Zalo.</b>
-      <p>GAD/ExCo mở tab Tổng hợp trong 15 phút cuối ngày: thấy ngay số tổng, tỉ lệ chuyển đổi và TVV nào cần hỗ trợ.</p>
+      <b class="th-t rowfit">MOA nhập 1 dòng / TVV / ngày – file tự cộng, tự tính tỉ lệ, tự tạo câu báo Zalo</b>
+      <p class="th-s">GAD/ExCo mở tab Tổng hợp cuối ngày: thấy ngay số tổng, tỉ lệ và TVV cần hỗ trợ.</p>
     </div>
     <div class="dl">
       <a class="btn big" href="Bao_so_cuoi_ngay_7_so.xlsx?v=1" download="Bao_so_cuoi_ngay_7_so.xlsx">⬇ Tải file Excel</a>
