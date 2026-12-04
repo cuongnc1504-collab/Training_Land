@@ -340,7 +340,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
  .stripwrap{margin-bottom:14px}
  .goal .g{font-size:14px;padding:7px 8px}
  .strip div{font-size:9.5px;padding:6px 1px}.strip div b{font-size:13px}
- /* FHC cards horizontal */
+ /* SKTC cards horizontal */
  .flow{grid-template-columns:1fr;gap:8px}
  .fcard{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:start;padding:12px 14px;border-top:0;border-left:5px solid var(--c)}
  .fcard .ic{grid-row:1 / span 2;width:40px;height:40px;font-size:19px;margin:0}
@@ -427,6 +427,34 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 .th-s{font-size:13px!important;color:#8A8F98!important;margin-top:4px!important}
 @media (max-width:640px){.tool-hero{grid-template-columns:1fr}.th-t{white-space:normal;font-size:15px}}
 #swUser{color:var(--red);font-weight:700;text-decoration:underline;white-space:nowrap}
+
+.whysm .w b{white-space:nowrap}
+.g-hieu{grid-template-columns:minmax(250px,.95fr) 3fr}
+@media (min-width:861px){.goal{width:calc(33.4% - 1px)}}
+.goal .g small{white-space:nowrap}
+.fcard span.one{white-space:nowrap;display:block}
+.trailer{margin-top:16px;display:flex;align-items:center;gap:16px;border-radius:16px;padding:14px 18px;background:linear-gradient(120deg,#1D3557 0%,#12807A 100%);color:#fff;box-shadow:0 16px 30px -18px rgba(18,60,90,.8);position:relative;overflow:hidden}
+.trailer::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:rgba(244,163,0,.25)}
+.tr-ic{flex:none;width:48px;height:48px;border-radius:14px;background:#F4A300;display:grid;place-items:center;font-size:24px;animation:wob 2.4s ease-in-out infinite}
+@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(-10deg) scale(1.06)}}
+.tr-tx{flex:1;min-width:0}
+.tr-tx b{display:block;font-size:15.5px;color:#FFD36E}
+.tr-tx span{font-size:13.5px;opacity:.95}
+.tr-btn{position:relative;z-index:1;flex:none;background:#fff;color:#C8102E;font-weight:800;border-radius:12px;padding:11px 16px;text-decoration:none;white-space:nowrap;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.tr-btn:hover{background:#FFF4D6}
+@media (max-width:640px){.trailer{flex-wrap:wrap;padding:14px}.tr-btn{width:100%;text-align:center}.whysm .w b{white-space:normal}.goal .g small{white-space:normal}.fcard span.one{white-space:normal}}
+@media (prefers-reduced-motion:reduce){.tr-ic{animation:none}}
+
+.g-hieu{grid-template-columns:minmax(232px,.8fr) 3fr}
+.whysm .w b{font-size:13px}
+@media (min-width:861px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}.fcard b{white-space:nowrap;overflow:hidden}.outs{grid-template-columns:175px 1fr 1fr}.outs .t{white-space:nowrap}}
+
+@media (min-width:861px){
+ .g-hieu{display:flex;flex-direction:column;gap:14px}
+ .whysm{order:2;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:18px;align-items:center;padding:12px 18px}
+ .whysm h3{margin:0;white-space:nowrap}
+ .whysm .w{margin:0}
+}
 </style>
 </head>
 <body>
@@ -494,31 +522,36 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   <h2 class="hero">Kích hoạt ngay khách hàng hiện hữu</h2>
   <div class="slogans"><span class="slogan s1"><i>🤝</i>Khách hàng đã tin</span><span class="slogan s2"><i>✨</i>Cơ hội đang có</span><span class="slogan s3"><i>⚡</i>Hành động ngay</span></div>
   <div class="stripwrap">
-    <div class="goal"><span class="g">🎯 Đích đến: Xin KHTN<small>Mỗi bước 10–11–12 đều kết thúc bằng xin giới thiệu</small></span></div>
+    <div class="goal"><span class="g">🎯 Đích đến: Xin KHTN<small class="rowfit">Bước 10–11–12 đều chốt bằng xin giới thiệu</small></span></div>
     <div class="strip"><div class=""><b>1</b>Danh sách</div><div class=""><b>2</b>Tiếp cận</div><div class=""><b>3</b>Gặp lần đầu</div><div class=""><b>4</b>Thu thập TT</div><div class=""><b>5</b>Phân tích</div><div class=""><b>6</b>Giải pháp</div><div class=""><b>7</b>Trình bày</div><div class=""><b>8</b>Chốt thử</div><div class=""><b>9</b>Xử lý TC</div><div class="on"><b>10</b>Trao HĐ · Kết nối</div><div class="on"><b>11</b>Đánh giá</div><div class="on"><b>12</b>Chăm sóc</div></div>
   </div>
   <div class="g-hieu">
     <aside class="whysm">
       <h3>💡 Vì sao tuần này?</h3>
-      <div class="w"><span>1</span><div><b>Không cần tìm khách mới</b><p>Khách đã tin mình đang chờ mình quay lại.</p></div></div>
+      <div class="w"><span>1</span><div><b class="rowfit">Không cần tìm khách mới</b><p>Khách đã tin mình đang chờ mình quay lại.</p></div></div>
       <div class="w"><span>2</span><div><b>Cuối năm là dịp gặp lại</b><p>Giáng sinh, năm mới: lý do tự nhiên để hẹn.</p></div></div>
       <div class="w"><span>3</span><div><b>Ra kết quả ngay</b><p>Hợp đồng mới + người giới thiệu cho tuần sau.</p></div></div>
     </aside>
     <div>
-      <div class="sec-t">Vòng FHC 4 bước</div>
+      <div class="sec-t">Kiểm tra Sức khỏe Tài chính (SKTC) 4 bước</div>
       <div class="flow">
-        <div class="fcard hl" style="--c:var(--navy)"><div class="no">1</div><div class="ic">📋</div><b>Chọn KH Hiện hữu</b><span>Rà soát toàn bộ DS KH – ai cũng là cơ hội</span></div>
-        <div class="fcard" style="--c:var(--teal)"><div class="no">2</div><div class="ic">📅</div><b>Hẹn FHC</b><span>15–20 phút, trực tiếp hoặc online</span></div>
-        <div class="fcard" style="--c:var(--amber)"><div class="no">3</div><div class="ic">🩺</div><b>Đánh giá</b><span>Thay đổi → Mục tiêu → Khoảng trống</span></div>
-        <div class="fcard" style="--c:var(--red)"><div class="no">4</div><div class="ic">🏁</div><b>Chốt bước tiếp</b><span>Giải pháp mới + xin giới thiệu</span></div>
+        <div class="fcard hl" style="--c:var(--navy)"><div class="no">1</div><div class="ic">📋</div><b class="rowfit">Chọn KH Hiện hữu</b><span>Rà soát toàn bộ DS KH – ai cũng là cơ hội</span></div>
+        <div class="fcard" style="--c:var(--teal)"><div class="no">2</div><div class="ic">📅</div><b class="rowfit">Hẹn và kiểm tra SKTC</b><span>15–20 phút, trực tiếp hoặc online</span></div>
+        <div class="fcard" style="--c:var(--amber)"><div class="no">3</div><div class="ic">🩺</div><b class="rowfit">Đánh giá</b><span>Thay đổi → Mục tiêu mới → Khoảng trống mới</span></div>
+        <div class="fcard" style="--c:var(--red)"><div class="no">4</div><div class="ic">🏁</div><b class="rowfit">Chốt bước tiếp</b><span class="one rowfit">Giải pháp mới + xin giới thiệu</span></div>
       </div>
       <div class="outs">
-        <div class="t">MỘT BUỔI FHC TỐT<br><span style="color:#fff;font-size:15px">→ 02 Kết quả</span></div>
-        <div class="o" style="background:var(--red)"><b>📝 Nhu cầu mới</b><span>→ Giải pháp → Hợp đồng mới</span></div>
+        <div class="t">MỘT BUỔI SKTC TỐT<br><span style="color:#fff;font-size:15px">→ 02 Kết quả</span></div>
+        <div class="o" style="background:var(--red)"><b>📝 Nhu cầu mới</b><span>→ Giải pháp mới → Hợp đồng mới</span></div>
         <div class="o" style="background:var(--amber);color:#3B2600"><b>🤝 Khách hài lòng</b><span>→ Xin giới thiệu → KHTN mới</span></div>
       </div>
       <div class="punch">Tuần 1 chỉ làm một việc: <em>biến Bước 10–12 thành hành động và kết quả ngay trong kỳ.</em></div>
     </div>
+  </div>
+  <div class="trailer">
+    <div class="tr-ic">🎁</div>
+    <div class="tr-tx"><b>Dành riêng cho GAD đồng hành cùng SCD</b><span>Nhiều kịch bản demo thực chiến, lời thoại xử lý tình huống thực chiến đã sẵn sàng. Tương tác và đăng ký với SCD để nhận trọn bộ.</span></div>
+    <a class="tr-btn" href="https://zalo.me/0945789292" target="_blank" rel="noopener">💬 Đăng ký qua Zalo</a>
   </div>
   <div class="next"><button class="btn" data-go="2">Tiếp theo: Triển khai &amp; báo số →</button></div>
 </section>
@@ -529,25 +562,25 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   <div class="slogans"><span class="slogan s3"><i>🏃</i><span class="tl">TVV thực thi liên tục</span><span class="ts">TVV thực thi</span></span><span class="slogan s1"><i>🤝</i><span class="tl">MOA đi cùng &amp; tiếp sức kỹ năng</span><span class="ts">MOA đi cùng</span></span><span class="slogan s2"><i>🧭</i><span class="tl">GAD/ExCo gỡ tình huống tiềm năng</span><span class="ts">GAD/ExCo gỡ tình huống</span></span></div>
   <div class="targets">
     <div class="tg t1"><div class="v">≥10</div><div class="l">KH mỗi ngày<small>chọn từ khách hàng hiện hữu</small></div></div>
-    <div class="tg t2"><div class="v">3</div><div class="l">FHC mỗi ngày<small>15–20 phút mỗi buổi</small></div></div>
+    <div class="tg t2"><div class="v">3</div><div class="l">SKTC mỗi ngày<small>15–20 phút mỗi buổi</small></div></div>
     <div class="tg t3"><div class="v">1+</div><div class="l">HĐ mới mỗi tuần<small>+ KHTN mới từ giới thiệu</small></div></div>
   </div>
   <div class="g-two">
     <div class="panel">
       <div class="sec-t">Vòng hành động mỗi ngày</div>
-      <ul class="dloop"><li><span class="n" style="background:var(--red)">1</span><b>Chọn KH hiện hữu</b><em class="k">SL KH ≥10</em></li><li><span class="n" style="background:var(--navy)">2</span><b>Liên hệ &amp; hẹn</b><em class="">Ngay trong ngày</em></li><li><span class="n" style="background:var(--red)">3</span><b>Làm FHC</b><em class="k">3 buổi / ngày</em></li><li><span class="n" style="background:var(--teal)">4</span><b>Đánh giá giải pháp</b><em class="">Khách có nhu cầu</em></li><li><span class="n" style="background:var(--amber)">5</span><b>Chốt đầu ra</b><em class="">HĐ mới / xin giới thiệu</em></li></ul>
+      <ul class="dloop"><li><span class="n" style="background:var(--red)">1</span><b>Chọn KH hiện hữu</b><em class="k">SL KH ≥10</em></li><li><span class="n" style="background:var(--navy)">2</span><b>Liên hệ &amp; hẹn</b><em class="">Ngay trong ngày</em></li><li><span class="n" style="background:var(--red)">3</span><b>Làm SKTC</b><em class="k">3 buổi / ngày</em></li><li><span class="n" style="background:var(--teal)">4</span><b>Đánh giá giải pháp</b><em class="">Khách có nhu cầu</em></li><li><span class="n" style="background:var(--amber)">5</span><b>Chốt đầu ra</b><em class="">HĐ mới / xin giới thiệu</em></li></ul>
     </div>
     <div class="panel pk">
       <div class="sec-t">Ai làm gì để TVV thực thi?</div>
-      <div class="role"><span style="background:var(--red)">GAD</span><p>Giao mục tiêu · xem số tổng · gỡ tình huống tiềm năng quan trọng</p></div><div class="role"><span style="background:var(--dred)">EXCO BÁN HÀNG</span><p>Chọn tình huống tiềm năng gần chốt · hỗ trợ chốt</p></div><div class="role"><span style="background:var(--teal)">EXCO ĐÀO TẠO</span><p>Đóng vai nhanh · kèm điểm yếu</p></div><div class="role"><span style="background:var(--navy)">MOA</span><p>Chốt danh sách & lịch FHC · đi cùng TVV (JFW) · gom số, nêu tình huống tiềm năng</p></div><div class="role"><span style="background:var(--amber)">TVV</span><p>Chạy đủ vòng · báo 1 dòng cuối ngày</p></div>
+      <div class="role"><span style="background:var(--red)">GAD</span><p>Giao mục tiêu · xem số tổng · gỡ tình huống tiềm năng quan trọng</p></div><div class="role"><span style="background:var(--dred)">EXCO BÁN HÀNG</span><p>Chọn tình huống tiềm năng gần chốt · hỗ trợ chốt</p></div><div class="role"><span style="background:var(--teal)">EXCO ĐÀO TẠO</span><p>Đóng vai nhanh · kèm điểm yếu</p></div><div class="role"><span style="background:var(--navy)">MOA</span><p>Chốt danh sách & lịch SKTC · đi cùng TVV (JFW) · gom số, nêu tình huống tiềm năng</p></div><div class="role"><span style="background:var(--amber)">TVV</span><p>Chạy đủ vòng · báo 1 dòng cuối ngày</p></div>
     </div>
   </div>
   <div class="daily">
     <div class="hd">⏱ BÁO SỐ CUỐI NGÀY · 7 SỐ<small>TVV báo 30 giây · MOA cộng số 5 phút · GAD/ExCo xử lý tình huống 15 phút</small></div>
-    <div class="nums"><div style="background:var(--red)"><small>1. SL Khách hàng</small><b>≥10</b></div><div style="background:var(--rose)"><small>2. Liên hệ</small><b>__</b></div><div style="background:var(--rose)"><small>3. Hẹn</small><b>__</b></div><div style="background:var(--red)"><small>4. FHC</small><b>3</b></div><div style="background:var(--navy)"><small>5. Nhu cầu mới</small><b>__</b></div><div style="background:var(--navy)"><small>6. HĐ mới</small><b>__</b></div><div style="background:var(--amber)"><small>7. KHTN mới</small><b>__</b></div></div>
+    <div class="nums"><div style="background:var(--red)"><small>1. SL Khách hàng</small><b>≥10</b></div><div style="background:var(--rose)"><small>2. Liên hệ</small><b>__</b></div><div style="background:var(--rose)"><small>3. Hẹn</small><b>__</b></div><div style="background:var(--red)"><small>4. SKTC</small><b>3</b></div><div style="background:var(--navy)"><small>5. Nhu cầu mới</small><b>__</b></div><div style="background:var(--navy)"><small>6. HĐ mới</small><b>__</b></div><div style="background:var(--amber)"><small>7. KHTN mới</small><b>__</b></div></div>
     <div class="lanes">Kinh doanh: 5 → 6 · Giới thiệu: 7</div>
     <div class="rep">
-      <div class="l rowfit"><i>BÁO 1 DÒNG</i>TVV A | KHTN 10 | Liên hệ 8 | Hẹn 4 | FHC 3 | Nhu cầu 1 | HĐ 0 | KHTN mới 3 | Hỗ trợ: KH B</div>
+      <div class="l rowfit"><i>BÁO 1 DÒNG</i>TVV A | KHTN 10 | Liên hệ 8 | Hẹn 4 | SKTC 3 | Nhu cầu 1 | HĐ 0 | KHTN mới 3 | Hỗ trợ: KH B</div>
       <div class="r"><i>GAD/ExCo chốt 2 việc</i>Tình huống tiềm năng nào cần hỗ trợ? · Ai làm gì ngày mai?</div>
     </div>
   </div>
@@ -563,7 +596,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
       <p class="th-s">GAD/ExCo mở tab Tổng hợp cuối ngày: thấy ngay số tổng, tỉ lệ và TVV cần hỗ trợ.</p>
     </div>
     <div class="dl">
-      <a class="btn big" href="Bao_so_cuoi_ngay_7_so.xlsx?v=2" download="Bao_so_cuoi_ngay_7_so.xlsx">⬇ Tải file Excel</a>
+      <a class="btn big" href="Bao_so_cuoi_ngay_7_so.xlsx?v=3" download="Bao_so_cuoi_ngay_7_so.xlsx">⬇ Tải file Excel</a>
       <small>Mở bằng Excel hoặc Google Sheets · có sẵn công thức</small>
     </div>
   </div>
@@ -578,11 +611,16 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     <div class="xl-bar"><span class="dots"><i></i><i></i><i></i></span>Bao_so_cuoi_ngay_7_so.xlsx</div>
     <div class="xl-title">BÁO SỐ CUỐI NGÀY</div>
     <div class="xl-sub">MOA nhập 1 dòng / TVV / ngày · ô vàng là ô nhập</div>
-    <div class="tblwrap"><table><thead><tr><th style="background:#1D3557">Tên TVV</th><th style="background:#C8102E">1. SL Khách hàng</th><th style="background:#E04556">2. Liên hệ</th><th style="background:#E04556">3. Hẹn</th><th style="background:#C8102E">4. FHC</th><th style="background:#1D3557">5. Nhu cầu mới</th><th style="background:#1D3557">6. HĐ mới</th><th style="background:#F4A300">7. Khách hàng mới</th><th style="background:#12807A">Đạt mục tiêu ngày?</th></tr></thead><tbody><tr data-r="0"><td class="nm">TVV A</td><td><input class="cell" data-c="0" value="10" inputmode="numeric"></td><td><input class="cell" data-c="1" value="8" inputmode="numeric"></td><td><input class="cell" data-c="2" value="4" inputmode="numeric"></td><td><input class="cell" data-c="3" value="3" inputmode="numeric"></td><td><input class="cell" data-c="4" value="1" inputmode="numeric"></td><td><input class="cell" data-c="5" value="0" inputmode="numeric"></td><td><input class="cell" data-c="6" value="3" inputmode="numeric"></td><td><span class="st" id="st0"></span></td></tr><tr data-r="1"><td class="nm">TVV B</td><td><input class="cell" data-c="0" value="12" inputmode="numeric"></td><td><input class="cell" data-c="1" value="9" inputmode="numeric"></td><td><input class="cell" data-c="2" value="5" inputmode="numeric"></td><td><input class="cell" data-c="3" value="3" inputmode="numeric"></td><td><input class="cell" data-c="4" value="2" inputmode="numeric"></td><td><input class="cell" data-c="5" value="1" inputmode="numeric"></td><td><input class="cell" data-c="6" value="2" inputmode="numeric"></td><td><span class="st" id="st1"></span></td></tr><tr data-r="2"><td class="nm">TVV C</td><td><input class="cell" data-c="0" value="8" inputmode="numeric"></td><td><input class="cell" data-c="1" value="6" inputmode="numeric"></td><td><input class="cell" data-c="2" value="3" inputmode="numeric"></td><td><input class="cell" data-c="3" value="2" inputmode="numeric"></td><td><input class="cell" data-c="4" value="0" inputmode="numeric"></td><td><input class="cell" data-c="5" value="0" inputmode="numeric"></td><td><input class="cell" data-c="6" value="1" inputmode="numeric"></td><td><span class="st" id="st2"></span></td></tr><tr class="tot"><td class="nm" style="background:#C8102E;color:#fff">TỔNG NGÀY</td><td id="t0"></td><td id="t1"></td><td id="t2"></td><td id="t3"></td><td id="t4"></td><td id="t5"></td><td id="t6"></td><td></td></tr><tr class="rt"><td class="nm" style="background:#12807A;color:#fff">TỈ LỆ</td><td>–</td><td id="r1"></td><td id="r2"></td><td id="r3"></td><td id="r4"></td><td id="r5"></td><td id="r6"></td><td></td></tr></tbody></table></div>
+    <div class="tblwrap"><table><thead><tr><th style="background:#1D3557">Tên TVV</th><th style="background:#C8102E">1. SL Khách hàng</th><th style="background:#E04556">2. Liên hệ</th><th style="background:#E04556">3. Hẹn</th><th style="background:#C8102E">4. SKTC</th><th style="background:#1D3557">5. Nhu cầu mới</th><th style="background:#1D3557">6. HĐ mới</th><th style="background:#F4A300">7. Khách hàng mới</th><th style="background:#12807A">Đạt mục tiêu ngày?</th></tr></thead><tbody><tr data-r="0"><td class="nm">TVV A</td><td><input class="cell" data-c="0" value="10" inputmode="numeric"></td><td><input class="cell" data-c="1" value="8" inputmode="numeric"></td><td><input class="cell" data-c="2" value="4" inputmode="numeric"></td><td><input class="cell" data-c="3" value="3" inputmode="numeric"></td><td><input class="cell" data-c="4" value="1" inputmode="numeric"></td><td><input class="cell" data-c="5" value="0" inputmode="numeric"></td><td><input class="cell" data-c="6" value="3" inputmode="numeric"></td><td><span class="st" id="st0"></span></td></tr><tr data-r="1"><td class="nm">TVV B</td><td><input class="cell" data-c="0" value="12" inputmode="numeric"></td><td><input class="cell" data-c="1" value="9" inputmode="numeric"></td><td><input class="cell" data-c="2" value="5" inputmode="numeric"></td><td><input class="cell" data-c="3" value="3" inputmode="numeric"></td><td><input class="cell" data-c="4" value="2" inputmode="numeric"></td><td><input class="cell" data-c="5" value="1" inputmode="numeric"></td><td><input class="cell" data-c="6" value="2" inputmode="numeric"></td><td><span class="st" id="st1"></span></td></tr><tr data-r="2"><td class="nm">TVV C</td><td><input class="cell" data-c="0" value="8" inputmode="numeric"></td><td><input class="cell" data-c="1" value="6" inputmode="numeric"></td><td><input class="cell" data-c="2" value="3" inputmode="numeric"></td><td><input class="cell" data-c="3" value="2" inputmode="numeric"></td><td><input class="cell" data-c="4" value="0" inputmode="numeric"></td><td><input class="cell" data-c="5" value="0" inputmode="numeric"></td><td><input class="cell" data-c="6" value="1" inputmode="numeric"></td><td><span class="st" id="st2"></span></td></tr><tr class="tot"><td class="nm" style="background:#C8102E;color:#fff">TỔNG NGÀY</td><td id="t0"></td><td id="t1"></td><td id="t2"></td><td id="t3"></td><td id="t4"></td><td id="t5"></td><td id="t6"></td><td></td></tr><tr class="rt"><td class="nm" style="background:#12807A;color:#fff">TỈ LỆ</td><td>–</td><td id="r1"></td><td id="r2"></td><td id="r3"></td><td id="r4"></td><td id="r5"></td><td id="r6"></td><td></td></tr></tbody></table></div>
     <div class="xl-tabs"><span>Hướng dẫn</span><span>Thiết lập</span><span class="on">Báo số ngày</span><span>Tổng hợp tuần</span></div>
   </div>
   <div class="oneline rowfit" id="oneline"></div>
-  <div class="note">Dữ liệu trên chỉ để xem thử. Mục tiêu đạt ngày: SL Khách hàng ≥10 và FHC ≥3 (điều chỉnh được trong file).</div>
+  <div class="note">Dữ liệu trên chỉ để xem thử. Mục tiêu đạt ngày: SL Khách hàng ≥10 và SKTC ≥3 (điều chỉnh được trong file).</div>
+  <div class="trailer">
+    <div class="tr-ic">🎁</div>
+    <div class="tr-tx"><b>Dành riêng cho GAD đồng hành cùng SCD</b><span>Nhiều kịch bản demo thực chiến, lời thoại xử lý tình huống thực chiến đã sẵn sàng. Tương tác và đăng ký với SCD để nhận trọn bộ.</span></div>
+    <a class="tr-btn" href="https://zalo.me/0945789292" target="_blank" rel="noopener">💬 Đăng ký qua Zalo</a>
+  </div>
   <div class="next"><button class="btn ghost" data-go="1">← Xem lại từ phần 1</button></div>
 </section>
 </main>
@@ -616,6 +654,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     document.querySelectorAll(".steps button").forEach(function(b){ b.classList.toggle("on",+b.dataset.go===n); });
     window.scrollTo({top:0,behavior:"smooth"}); fitAll(); fitRows(); if(n===3&&!done3){done3=true;send("done",{note:"xem đến phần 3"});} }
   var done3=false;
+  document.querySelectorAll(".tr-btn").forEach(function(a){ a.addEventListener("click",function(){ send("zalo",{note:"bấm đăng ký Zalo"}); }); });
   var dlb=document.querySelector(".btn.big"); if(dlb) dlb.addEventListener("click",function(){ send("download",{note:"tải file Excel"}); });
 
 
@@ -656,7 +695,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     var pairs=[[1,0],[2,1],[3,2],[4,3],[5,4],[6,3]];
     pairs.forEach(function(p,j){ document.getElementById("r"+(j+1)).textContent=pct(t[p[0]],t[p[1]]); });
     var c=rows[0].querySelectorAll("input"), x=[].map.call(c,v);
-    setTimeout(function(){ if(window.__fitRows) window.__fitRows(); },0); document.getElementById("oneline").innerHTML="<i>BÁO 1 DÒNG (tự tạo)</i>"+rows[0].querySelector(".nm").textContent+" | Khách hàng "+x[0]+" | Liên hệ "+x[1]+" | Hẹn "+x[2]+" | FHC "+x[3]+" | Nhu cầu "+x[4]+" | HĐ "+x[5]+" | Khách hàng mới "+x[6];
+    setTimeout(function(){ if(window.__fitRows) window.__fitRows(); },0); document.getElementById("oneline").innerHTML="<i>BÁO 1 DÒNG (tự tạo)</i>"+rows[0].querySelector(".nm").textContent+" | Khách hàng "+x[0]+" | Liên hệ "+x[1]+" | Hẹn "+x[2]+" | SKTC "+x[3]+" | Nhu cầu "+x[4]+" | HĐ "+x[5]+" | Khách hàng mới "+x[6];
   }
   document.querySelectorAll(".xl input").forEach(function(i){ i.addEventListener("input",calc); });
   calc();
