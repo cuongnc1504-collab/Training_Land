@@ -409,6 +409,9 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 
 @media (max-width:900px){.gx-band-l{display:none}}
 @media (max-width:380px){.gx-flow{gap:3px}.gx-flow span{padding:4px 6px}.gx-flow em{font-size:10px}.gx-band{padding:10px 8px}}
+
+.gate::before,.gate::after{display:none!important}
+.fitline{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -416,7 +419,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   <form class="gx" id="gateForm" novalidate>
     <div class="gx-l">
       <div class="gx-badge">👋 Chào mừng anh chị</div>
-      <h1 class="gx-h">Quy trình Bán hàng <span>12 bước</span></h1>
+      <h1 class="gx-h fitline">Quy trình Bán hàng <span>12 bước</span></h1>
       <div class="gx-wheelwrap"><svg class="wheel" viewBox="0 0 300 300" aria-hidden="true">
   <defs><linearGradient id="rg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#F4A300"/></linearGradient></defs>
   <circle cx="150" cy="150" r="118" fill="none" stroke="url(#rg)" stroke-width="3" stroke-dasharray="6 7" opacity=".55"/>
@@ -437,7 +440,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     </div>
     <div class="gx-r">
       <div class="gx-tip">🔥 TIP TUẦN 1 · BƯỚC 10–12</div>
-      <h2 class="gx-t">Kích hoạt ngay khách hàng hiện hữu</h2>
+      <h2 class="gx-t fitline">Kích hoạt ngay khách hàng hiện hữu</h2>
       <p class="gx-lead">Nhập tên để bắt đầu xem nội dung.</p>
       <label class="field"><span>Tên GAD/AD/EXCO</span><input id="inGad" autocomplete="name" placeholder="VD: Nguyễn Văn A" maxlength="80" required></label>
       <label class="field"><span>Tên GA</span><input id="inGa" autocomplete="organization" placeholder="VD: GA Sài Gòn 1" maxlength="80" required></label>
@@ -489,13 +492,13 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
     <div>
       <div class="sec-t">Vòng FHC 4 bước</div>
       <div class="flow">
-        <div class="fcard hl" style="--c:var(--navy)"><div class="no">1</div><div class="ic">📋</div><b>Chọn KH hiện hữu – càng nhiều càng tốt</b><span>Rà toàn bộ danh sách: lâu chưa gặp, có thay đổi, sắp đến kỳ – ai cũng là cơ hội</span></div>
+        <div class="fcard hl" style="--c:var(--navy)"><div class="no">1</div><div class="ic">📋</div><b>Chọn KH Hiện hữu</b><span>Rà soát toàn bộ DS KH – ai cũng là cơ hội</span></div>
         <div class="fcard" style="--c:var(--teal)"><div class="no">2</div><div class="ic">📅</div><b>Hẹn FHC</b><span>15–20 phút, trực tiếp hoặc online</span></div>
         <div class="fcard" style="--c:var(--amber)"><div class="no">3</div><div class="ic">🩺</div><b>Đánh giá</b><span>Thay đổi → Mục tiêu → Khoảng trống</span></div>
-        <div class="fcard" style="--c:var(--red)"><div class="no">4</div><div class="ic">🏁</div><b>Chốt bước tiếp</b><span>Giải pháp mới hoặc xin giới thiệu</span></div>
+        <div class="fcard" style="--c:var(--red)"><div class="no">4</div><div class="ic">🏁</div><b>Chốt bước tiếp</b><span>Giải pháp mới + xin giới thiệu</span></div>
       </div>
       <div class="outs">
-        <div class="t">MỘT BUỔI FHC TỐT<br><span style="color:#fff;font-size:15px">→ hai đầu ra</span></div>
+        <div class="t">MỘT BUỔI FHC TỐT<br><span style="color:#fff;font-size:15px">→ 02 Kết quả</span></div>
         <div class="o" style="background:var(--red)"><b>📝 Nhu cầu mới</b><span>→ Giải pháp → Hợp đồng mới</span></div>
         <div class="o" style="background:var(--amber);color:#3B2600"><b>🤝 Khách hài lòng</b><span>→ Xin giới thiệu → KHTN mới</span></div>
       </div>
@@ -599,6 +602,14 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   var done3=false;
   var dlb=document.querySelector(".btn.big"); if(dlb) dlb.addEventListener("click",function(){ send("download",{note:"tải file Excel"}); });
 
+
+  function fitLine(el){ if(!el||!el.offsetParent) return; el.style.fontSize="";
+    var fs=parseFloat(getComputedStyle(el).fontSize);
+    while(el.scrollWidth>el.clientWidth+1 && fs>14){ fs-=0.5; el.style.fontSize=fs+"px"; } }
+  function fitLines(){ document.querySelectorAll(".fitline").forEach(fitLine); }
+  window.addEventListener("resize",fitLines); window.addEventListener("load",fitLines);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fitLines);
+  fitLines();
   function fitRow(row){ if(!row||!row.offsetParent) return; row.style.removeProperty("--fs");
     var first=row.querySelector(".slogan")||row.firstElementChild; if(!first) return;
     var fs=parseFloat(getComputedStyle(first).fontSize), min=10;
