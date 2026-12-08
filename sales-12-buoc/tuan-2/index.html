@@ -534,6 +534,11 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
 .rm.warnc{color:var(--red);font-weight:700}
 @media (max-width:860px){.tiers{grid-template-columns:1fr}.dlbox{grid-template-columns:1fr;padding:18px 16px}.howto{grid-template-columns:1fr}}
 @media (max-width:640px){.nums.n4 b{font-size:20px}.tier .pc{font-size:26px}.dlbox h3{font-size:18px}.kb summary b{font-size:15px}}
+
+.lockm{display:flex;flex-direction:column;gap:8px;text-align:center;padding:6px 0}
+.lockm b{font-size:16px;color:var(--red)}
+.lockm span{font-size:13.5px;color:var(--muted)}
+.lockm .btn{background:#0068FF}
 </style>
 </head>
 <body>
@@ -628,7 +633,7 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   </div>
   <div class="trailer">
     <div class="tr-ic">🎁</div>
-    <div class="tr-tx"><b>Bộ kịch bản chốt trong tháng 12 đã sẵn sàng</b><span class="rowfit">Lời thoại cho từng tầng + 8 tình huống khó. Nhập số Zalo ở phần 3 để tải ngay.</span></div>
+    <div class="tr-tx"><b>Bộ kịch bản chốt trong tháng 12 đã sẵn sàng</b><span class="rowfit">Lời thoại cho từng tầng + 8 tình huống khó. Tải ngay ở phần 3.</span></div>
     <a class="tr-btn" href="#dl" data-jump="dl">⬇ Nhận bộ kịch bản</a>
   </div>
   <div class="next"><button class="btn" data-go="2">Tiếp theo: Triển khai &amp; báo số →</button></div>
@@ -697,16 +702,17 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   <div class="dlbox" id="dl">
     <div>
       <h3>② Tải trọn bộ kịch bản PDF</h3>
-      <p>Lời thoại đầy đủ cho 3 tầng, lộ trình 2 buổi và 8 tình huống khó, theo kịch bản của Thầy Jim.</p>
+      <p>Lời thoại đầy đủ cho 3 tầng và 8 tình huống khó, theo kịch bản của Thầy Jim.</p>
       <div class="pdfc"><span>📄 10 trang</span><span>📱 Đọc tốt trên điện thoại</span><span>🖨 In cho họp TVV</span></div>
     </div>
     <form class="dlf" id="dlForm" novalidate>
-      <label for="inZalo">Số điện thoại Zalo của anh chị</label>
+      <div class="zf"><label for="inZalo">Số điện thoại Zalo của anh chị</label>
       <div class="row"><input id="inZalo" type="tel" inputmode="tel" autocomplete="tel" placeholder="VD: 0912 345 678" maxlength="16"></div>
-      <div class="err" id="zErr"></div>
-      <button class="btn" type="submit">⬇ Tải bộ kịch bản</button>
+      <div class="err" id="zErr"></div></div>
+      <button class="btn" id="zBtn" type="submit">⬇ Tải bộ kịch bản</button>
       <div class="ok" id="zOk">✓ Đang tải file. Nếu file chưa mở, <a href="Bo_kich_ban_Tip_Tuan_2_Chot_thang_12.pdf" target="_blank" rel="noopener" download>bấm vào đây</a>.</div>
-      <p class="pv"><span>🔒</span><span>Số Zalo để Team SCD gửi tài liệu các tuần sau và hỗ trợ khi cần.</span></p>
+      <p class="pv zf"><span>🔒</span><span>Số Zalo để Team SCD gửi tài liệu các tuần sau và hỗ trợ khi cần.</span></p>
+      <div class="lockm" id="zLock" hidden><b>🔒 Bộ kịch bản đang tạm khóa</b><span>Anh chị nhắn Zalo cho Team SCD để nhận tài liệu nhé.</span><a class="btn" href="https://zalo.me/0945789292" target="_blank" rel="noopener">💬 Nhắn Zalo Team SCD</a></div>
     </form>
   </div>
 
@@ -807,14 +813,24 @@ h2.hero{font-size:clamp(30px,4.6vw,48px);font-weight:800;line-height:1.12;letter
   var savedZ=load(KEY_Z); if(savedZ&&inZ) inZ.value=savedZ;
   function normPhone(s){ var d=String(s||"").replace(/[^\d+]/g,""); if(d.indexOf("+84")===0) d="0"+d.slice(3); else if(d.indexOf("84")===0&&d.length===11) d="0"+d.slice(2); return d; }
   function fmt(d){ return d.replace(/^(\d{4})(\d{3})(\d{3})$/,"$1 $2 $3"); }
+  /* chế độ tải: "sdt" = bắt buộc nhập số Zalo · "mo" = tải thẳng · "khoa" = tạm khóa (đổi trong config.json) */
+  var MODE="sdt", zBtn=document.getElementById("zBtn"), zLock=document.getElementById("zLock");
+  function applyMode(m){ MODE=(m==="mo"||m==="khoa")?m:"sdt";
+    document.querySelectorAll(".dlf .zf").forEach(function(el){ el.style.display=(MODE==="sdt")?"":"none"; });
+    zBtn.style.display=(MODE==="khoa")?"none":""; zLock.hidden=(MODE!=="khoa"); zOk.style.display="none"; }
+  applyMode("sdt");
+  try{ fetch("config.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(c){ if(c&&c.tai_kich_ban) applyMode(String(c.tai_kich_ban).trim().toLowerCase()); }).catch(function(){}); }catch(e){}
+  function startDl(){ zOk.style.display="block";
+    var a=document.createElement("a"); a.href=PDF; a.setAttribute("download",PDF); a.rel="noopener"; document.body.appendChild(a);
+    setTimeout(function(){ a.click(); document.body.removeChild(a); },250); }
+  zLock.querySelector("a").addEventListener("click",function(){ send("zalo",{note:"kịch bản T2 đang khóa → nhắn Zalo"}); });
   document.getElementById("dlForm").addEventListener("submit",function(e){ e.preventDefault();
+    if(MODE==="khoa") return;
+    if(MODE==="mo"){ send("download",{note:"kịch bản T2 · không cần nhập số"}); startDl(); return; }
     var p=normPhone(inZ.value);
     if(!/^0[35789]\d{8}$/.test(p)){ zErr.textContent="Số Zalo chưa đúng – nhập 10 số, ví dụ 0912 345 678."; inZ.focus(); return; }
     zErr.textContent=""; inZ.value=fmt(p); store(KEY_Z,p);
-    send("download",{note:"kịch bản T2 · Zalo "+p});
-    zOk.style.display="block";
-    var a=document.createElement("a"); a.href=PDF; a.setAttribute("download",PDF); a.rel="noopener"; document.body.appendChild(a);
-    setTimeout(function(){ a.click(); document.body.removeChild(a); },250);
+    send("download",{note:"kịch bản T2 · Zalo "+p}); startDl();
   });
   /* demo sheet */
   var ST=["1. Chưa gọi","2. Đã hẹn","3. Đã gặp buổi 1","4. Đã gặp buổi 2","5. Đã chốt","6. Hẹn năm mới","7. Dừng"];
