@@ -667,6 +667,55 @@ main h2.hero,main .pc p,main .tip .tx b,main .tip .tx small,main .c4 small,main 
 .ph2 .phx img{height:auto;aspect-ratio:3/2;object-fit:contain;background:#EADFD3}
 .phcr{font-size:11px;color:var(--muted);text-align:right;margin:2px 2px 14px}
 @media (max-width:640px){.ph2{grid-template-columns:1fr;gap:12px}}
+/* ===== v3: nút nổi + giảm tông đỏ ===== */
+.kick{color:var(--teal)}
+h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.steps button.on{background:var(--navy)}
+.hero3{display:flex;align-items:center;gap:10px;margin:8px 0 14px;flex-wrap:nowrap}
+.hero3 .hb{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fff;font-weight:800;font-size:clamp(17px,2.6vw,28px);line-height:1.15;padding:12px 10px 14px;border-radius:16px;background:linear-gradient(150deg,var(--c2),var(--c));box-shadow:0 10px 0 -4px rgba(0,0,0,.12),0 18px 28px -14px var(--c);transform:translateY(-2px);transition:transform .15s,box-shadow .15s;animation:bob 3.2s ease-in-out infinite}
+.hero3 .hb:nth-of-type(2){animation-delay:.4s}.hero3 .hb:nth-of-type(3){animation-delay:.8s}
+.hero3 .hb small{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:2px}
+.hero3 .hb:hover{transform:translateY(-5px)}
+.hero3 .hb:active{transform:translateY(1px);box-shadow:0 4px 0 -2px rgba(0,0,0,.15)}
+.hero3 i{font-style:normal;color:#B9AEA2;font-weight:900;font-size:26px;flex:none}
+@keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.hero3 .hb{animation:none}}
+.s12g .c.on.s1{background:linear-gradient(160deg,#2E5A8A,var(--navy));box-shadow:0 8px 18px -10px rgba(29,53,87,.8)}
+.s12g .c.on.s2{background:linear-gradient(160deg,#1BA79E,var(--teal));box-shadow:0 8px 18px -10px rgba(18,128,122,.8)}
+.s12g .c.on.s3{background:linear-gradient(160deg,#E8590C,var(--red))}
+.s12g .c.dn{background:#E3F1EF;color:var(--teal)}
+.tipnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
+.tipnav .now{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--navy);font-size:14px}
+.tipnav .now b{background:var(--amber);color:#3B2600;border-radius:8px;padding:4px 10px;font-size:13px;letter-spacing:.04em}
+.tipnav .prev{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:700;font-size:13.5px;color:var(--teal);background:#fff;border:1.5px solid #9FD3CE;border-radius:99px;padding:8px 14px;box-shadow:0 6px 14px -10px rgba(18,128,122,.9)}
+.tipnav .prev:hover{background:#E3F1EF}
+.carry{border-color:#9FD3CE;background:#F3FAF9}
+.pc i{background:linear-gradient(150deg,var(--c),var(--c));box-shadow:0 8px 16px -10px var(--c)}
+.pc em{color:var(--c)}
+.pc{border-left:5px solid var(--c);scroll-margin-top:90px}
+.pc:target{box-shadow:0 0 0 3px var(--c),var(--shadow)}
+.ring{background:radial-gradient(circle,var(--red) 0 60%,#fff 61% 64%,#FFE1A3 65%)}
+.fgoal .ar{color:var(--amber)}
+.fun-h{background:var(--navy)}
+.tip{background:#F4F8FC;border-color:#D7E3EF}
+.tip .n{background:var(--navy);box-shadow:0 6px 12px -6px rgba(29,53,87,.9)}
+.tip .tool{background:var(--teal)}
+.tip:nth-child(2) .tool{background:#2E5A8A}.tip:nth-child(3) .tool{background:#B86E00}.tip:nth-child(4) .tool{background:var(--red)}.tip:nth-child(5) .tool{background:#6B4FA0}
+.c4 b,.d3 b{color:var(--teal)}
+.sit b{background:var(--teal)}
+.pbar i{background:linear-gradient(90deg,var(--amber),var(--teal))}
+.prog span{color:var(--teal)}
+.phx figcaption{background:linear-gradient(180deg,transparent,rgba(16,32,56,.85))}
+@media (max-width:640px){
+ .hero3{gap:5px}
+ .hero3 .hb{font-size:15px;padding:9px 4px 11px;border-radius:13px}
+ .hero3 .hb small{font-size:9px;letter-spacing:.08em}
+ .hero3 i{font-size:18px}
+ .tipnav .prev{font-size:12.5px;padding:7px 12px}
+}
+.tipnav .now em{font-style:normal}
+.tipnav{flex-wrap:nowrap}
+@media (max-width:640px){.tipnav .dsk{display:none}.tipnav .now{font-size:13px;white-space:nowrap}.tipnav .prev{white-space:nowrap}}
 
 </style>
 </head>
@@ -730,16 +779,20 @@ main h2.hero,main .pc p,main .tip .tx b,main .tip .tx small,main .c4 small,main 
 <main class="wrap">
 <section class="part" id="p1">
   <div class="kick">Tip tuần 2 · Tháng 12 · Bước 1–3</div>
-  <h2 class="hero">Chọn&nbsp;khách → Xin&nbsp;hẹn → Gặp&nbsp;lần&nbsp;đầu</h2>
+  <h2 class="hero3" aria-label="Chọn khách → Xin hẹn → Gặp lần đầu">
+    <a href="#c1" class="hb" style="--c:var(--navy);--c2:#2E5A8A"><small>Bước 1</small>Chọn&nbsp;khách</a><i>›</i>
+    <a href="#c2" class="hb" style="--c:var(--teal);--c2:#1BA79E"><small>Bước 2</small>Xin&nbsp;hẹn</a><i>›</i>
+    <a href="#c3" class="hb" style="--c:var(--red);--c2:#E8590C"><small>Bước 3</small>Gặp&nbsp;lần&nbsp;đầu</a>
+  </h2>
   <p class="lede">3 mảnh ghép đầu của quy trình bán hàng. Mỗi mảnh có sẵn công cụ để GA tải về dùng ngay.</p>
 
   <div class="s12">
     <div class="s12g">
-      <div class="c on"><b>1</b>DS KHTN</div><div class="c on"><b>2</b>Tiếp cận</div><div class="c on"><b>3</b>Gặp lần đầu</div>
+      <div class="c on s1"><b>1</b>DS KHTN</div><div class="c on s2"><b>2</b>Tiếp cận</div><div class="c on s3"><b>3</b>Gặp lần đầu</div>
       <div class="c"><b>4</b>Thu thập TT</div><div class="c"><b>5</b>Phân tích NC</div><div class="c"><b>6</b>Đóng gói GP</div><div class="c"><b>7</b>Trình bày GP</div><div class="c"><b>8</b>Chốt thử</div><div class="c"><b>9</b>Xử lý TC</div>
       <div class="c dn"><b>10</b>Kết nối</div><div class="c dn"><b>11</b>Đánh giá</div><div class="c dn"><b>12</b>Chăm sóc</div>
     </div>
-    <div class="s12l"><span class="a">● TIP 2 · Tuần này</span><span class="b">● TIP 3–4 · Tuần 3–4</span><span class="d">● TIP 1 · Đã học tuần 1</span></div>
+    <div class="tipnav"><span class="now"><b>TIP 2</b> Tip tuần này<em class="dsk"> · Bước 1–3</em></span><a class="prev" href="../tuan-1-v2/">↺ Xem lại Tip tuần 1</a></div>
   </div>
 
   <div class="carry"><span>🔗</span><p><b>Nối tiếp tuần 1:</b> Bước 10–12 giúp TVV có thêm người được giới thiệu. Tuần 2 biến những cái tên đó thành cuộc hẹn và buổi gặp đầu tiên.</p></div>
@@ -747,16 +800,16 @@ main h2.hero,main .pc p,main .tip .tx b,main .tip .tx small,main .c4 small,main 
   <div class="g-p1">
     <div class="pcs">
       <figure class="phx"><img src="photo1.jpg" alt="TVV gọi hẹn khách với danh sách đã chọn"><figcaption><b>Mỗi cuộc gọi đều có chủ đích</b><span>Chọn đúng người trước, rồi mới nhấc máy.</span></figcaption></figure>
-      <div class="pc"><i>🔍</i><div><b>1 · Chọn đúng + đủ khách</b><p>Dùng 4C chọn 15 khách. Liên hệ đúng quy định.</p><em>Công cụ: Thẻ 4C + DS 15 KHTN</em></div></div>
-      <div class="pc"><i>📞</i><div><b>2 · Xin hẹn chủ đích</b><p>3 nhóm khách, 3 lời mở; xin phép hẹn 30 phút.</p><em>Công cụ: Bộ mở lời 3 tình huống</em></div></div>
-      <div class="pc"><i>🤝</i><div><b>3 · Gặp lần đầu</b><p>Tạo tin cậy → giúp hiểu → xin phép KT SKTC.</p><em>Công cụ: Thẻ 3Đ + 3 câu hỏi rà soát HĐ</em></div></div>
+      <div class="pc" id="c1" style="--c:var(--navy)"><i>🔍</i><div><b>1 · Chọn đúng + đủ khách</b><p>Dùng 4C chọn 15 khách. Liên hệ đúng quy định.</p><em>Công cụ: Thẻ 4C + DS 15 KHTN</em></div></div>
+      <div class="pc" id="c2" style="--c:var(--teal)"><i>📞</i><div><b>2 · Xin hẹn chủ đích</b><p>3 nhóm khách, 3 lời mở; xin phép hẹn 30 phút.</p><em>Công cụ: Bộ mở lời 3 tình huống</em></div></div>
+      <div class="pc" id="c3" style="--c:var(--red)"><i>🤝</i><div><b>3 · Gặp lần đầu</b><p>Tạo tin cậy → giúp hiểu → xin phép KT SKTC.</p><em>Công cụ: Thẻ 3Đ + 3 câu hỏi rà soát HĐ</em></div></div>
     </div>
     <div class="fun">
       <div class="fun-h">Mục tiêu mỗi TVV / tuần</div>
-      <div class="fl" style="--w:100%;--c:#F9C9CF"><b>15</b>khách ưu tiên</div>
-      <div class="fl" style="--w:84%;--c:#F4A3AD"><b>10</b>trao đổi</div>
-      <div class="fl" style="--w:68%;--c:#EE7987;color:#fff"><b>5</b>hẹn xác nhận</div>
-      <div class="fl" style="--w:52%;--c:#E04556;color:#fff"><b>3</b>gặp lần đầu</div>
+      <div class="fl" style="--w:100%;--c:#DCE7F3;color:#1D3557"><b>15</b>khách ưu tiên</div>
+      <div class="fl" style="--w:84%;--c:#C9EAE6;color:#0E5F5A"><b>10</b>trao đổi</div>
+      <div class="fl" style="--w:68%;--c:#FFE1A3;color:#6B4500"><b>5</b>hẹn xác nhận</div>
+      <div class="fl" style="--w:52%;--c:#F7B9C1;color:#8E1B24"><b>3</b>gặp lần đầu</div>
       <div class="fgoal"><span class="ar">▼</span><div class="ring"><b>1</b><span>HĐ mục tiêu*</span></div></div>
       <p class="fn">* Theo dõi KT SKTC sau gặp. HĐ là mục tiêu, không ép bán.</p>
     </div>
