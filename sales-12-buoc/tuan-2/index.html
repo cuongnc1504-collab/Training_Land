@@ -740,6 +740,21 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
 .kit .dlf .btn{background:linear-gradient(135deg,#12807A,#1BA79E)}
 .bslink{display:block;margin-top:10px;background:#fff;border:1.5px solid #9FD3CE;border-radius:12px;padding:10px 14px;color:var(--teal);font-weight:800;font-size:14px;text-decoration:none;text-wrap:balance}
 .bslink:hover{background:#E3F1EF}
+/* quà tặng QR */
+.gift{margin-top:22px;display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center;background:linear-gradient(135deg,#1D3557,#2E5A8A 55%,#12807A);color:#fff;border-radius:20px;padding:20px;box-shadow:0 20px 40px -22px rgba(29,53,87,.9);position:relative;overflow:hidden}
+.gift::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;right:-80px;top:-90px;background:rgba(255,255,255,.1)}
+.gift>*{position:relative}
+.gift-qr img{width:100%;display:block;border-radius:14px;box-shadow:0 12px 24px -12px rgba(0,0,0,.6)}
+.gift-k{font-size:12.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FFD98A}
+.gift-h{font-size:24px;font-weight:900;margin:4px 0 6px}
+.gift p{margin:0 0 12px;font-size:14.5px;opacity:.95}
+.gift-a{display:flex;gap:10px;flex-wrap:wrap}
+.gift-dl{background:linear-gradient(135deg,#FFC94A,#FF9A5A);color:#3B1C00}
+.gift-dl:hover{background:#FFC94A}
+.gift-open{background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.5)}
+.gift-open:hover{background:rgba(255,255,255,.24)}
+.gift small{display:block;margin-top:10px;font-size:12.5px;opacity:.85}
+@media (max-width:640px){.gift{grid-template-columns:1fr;padding:16px;gap:14px}.gift-qr{max-width:220px;margin:0 auto}.gift-a .btn{flex:1}}
 
 </style>
 </head>
@@ -963,6 +978,19 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       </div>
     </aside>
   </div>
+  <div class="gift">
+    <div class="gift-qr"><img src="../bao-so/QR_Bao_so_TVV.png" alt="Mã QR trang báo số cuối ngày" loading="lazy"></div>
+    <div class="gift-tx">
+      <div class="gift-k">🎁 Quà tặng GAD · công cụ cho TVV</div>
+      <div class="gift-h">Mã QR báo số cuối ngày</div>
+      <p>TVV, MOA quét mã → ghi 4 con số → bấm Sao chép → dán vào nhóm Zalo. Mất khoảng 1 phút, không cần nhớ báo số gì. Số được tổng hợp tự động theo GA.</p>
+      <div class="gift-a">
+        <a class="btn gift-dl" href="../bao-so/QR_Bao_so_TVV.png" download="QR_Bao_so_cuoi_ngay.png">⬇ Tải mã QR</a>
+        <a class="btn gift-open" href="../bao-so/" target="_blank" rel="noopener">Mở trang báo số</a>
+      </div>
+      <small>Gợi ý: gửi ảnh QR vào nhóm Zalo GA hoặc in dán ở văn phòng.</small>
+    </div>
+  </div>
   <div class="note">Nguồn định hướng: Thầy Jim, GAD Executive+ Sales Process (26/11/2026). Bộ công cụ là tài liệu triển khai của Team SCD, không phải nguyên văn bài giảng.</div>
   <div class="next"><button class="btn ghost" data-go="1">← Xem lại từ phần 1</button></div>
 </section>
@@ -1040,6 +1068,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       if(!last) return; var t=last.textContent, m=t.match(/^([\s\S]*\S)\s+(\S+\s*)$/); if(!m) return;
       var words=(el.textContent.trim().split(/\s+/)).length; if(words<4) return;
       if(words>=7&&/\S\s+\S+\s+\S+\s*$/.test(t)) last.textContent=t.replace(/\s+(\S+)\s+(\S+\s*)$/,"\u00A0$1\u00A0$2"); else last.textContent=m[1]+"\u00A0"+m[2]; }); })();
+  document.querySelectorAll(".gift-dl,.gift-open").forEach(function(a){ a.addEventListener("click",function(){ send(a.classList.contains("gift-dl")?"download":"click",{note:a.classList.contains("gift-dl")?"tải QR báo số":"mở trang báo số"}); }); });
   /* báo 1 dòng */
   var bIds=["b1","b2","b3","b4"], bOut=document.getElementById("bOut"), bName=document.getElementById("bName");
   function bLine(){ var v=bIds.map(function(id){ var x=document.getElementById(id).value; return x===""?document.getElementById(id).placeholder:x; });
