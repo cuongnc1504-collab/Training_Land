@@ -80,7 +80,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     <div class="ct"><i>✍</i>Số hôm nay</div>
     <div class="two">
       <div><label class="f" for="tvv">Tên TVV</label><input class="in" id="tvv" placeholder="VD: Lan" maxlength="40" autocomplete="off"></div>
-      <div><label class="f" for="ga">GA (không bắt buộc)</label><input class="in" id="ga" placeholder="VD: Sài Gòn 1" maxlength="40" autocomplete="off"></div>
+      <div><label class="f" for="ga">Tên GA</label><input class="in" id="ga" placeholder="VD: Sài Gòn 1" maxlength="40" autocomplete="off"></div>
     </div>
     <div class="nums">
       <div class="num" style="--c:var(--navy)"><div class="lb">Trao đổi</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n1" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
@@ -96,11 +96,12 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     <div class="ok" id="ok">✓ Đã sao chép. Mở nhóm Zalo và dán vào ô chat.</div>
     <div style="text-align:center"><button class="reset" id="rs" type="button">Đặt lại số về 0</button></div>
   </div>
-  <div class="foot">Team SCD · Quy trình Bán hàng 12 bước<br>Số của anh chị chỉ nằm trên máy, không gửi đi đâu.</div>
+  <div class="foot">Team SCD · Quy trình Bán hàng 12 bước<br>Bấm Sao chép là số được ghi về bảng tổng hợp của Team SCD để GAD theo dõi.</div>
 </div>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
+  var ENDPOINT="https://script.google.com/macros/s/AKfycbyvc6QmVYdeyCPVMOUilf4wh0aJxMtR3BcmI2x-HdzaPuuM1_TWFEyCy7kzSNkWtNTeAw/exec";
   var ids=["n1","n2","n3","n4"], lbl=["Trao đổi","Hẹn","Gặp","KT SKTC"];
   function ld(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
   function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
@@ -121,13 +122,22 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
   });
   $("tvv").addEventListener("input",function(){sv("bs_tvv",this.value.trim());upd();});
   $("ga").addEventListener("input",function(){sv("bs_ga",this.value.trim());upd();});
+  function vals(){return ids.map(function(id){var v=parseInt($(id).value,10);return (isNaN(v)||v<0)?0:v;});}
+  var lastSent="";
+  function log(){
+    var note=vals().join("|"), key=$("tvv").value.trim()+"|"+$("ga").value.trim()+"|"+note;
+    if(key===lastSent) return; lastSent=key;
+    try{ fetch(ENDPOINT,{method:"POST",mode:"no-cors",keepalive:true,body:new URLSearchParams({event:"baoso",gad:$("tvv").value.trim(),ga:$("ga").value.trim(),page:"sales-12-buoc/bao-so",note:note,ua:navigator.userAgent.slice(0,150)})}).catch(function(){}); }catch(e){}
+  }
   function copy(t){
     try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,999);document.execCommand("copy");document.body.removeChild(ta);}catch(e){}
     try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).catch(function(){});}catch(e){}
   }
   $("cp").addEventListener("click",function(){
-    if(!$("tvv").value.trim()){ $("tvv").focus(); $("tvv").style.borderColor="#C8102E"; return; }
-    $("tvv").style.borderColor=""; copy(line()); var o=$("ok"); o.style.display="block"; this.textContent="✓ Đã chép";
+    var miss=["tvv","ga"].filter(function(id){return !$(id).value.trim();});
+    ["tvv","ga"].forEach(function(id){$(id).style.borderColor=miss.indexOf(id)>-1?"#C8102E":"";});
+    if(miss.length){ $(miss[0]).focus(); return; }
+    copy(line()); log(); var o=$("ok"); o.style.display="block"; this.textContent="✓ Đã chép";
     var b=this; setTimeout(function(){b.textContent="📋 Sao chép";},2000);
   });
   $("rs").addEventListener("click",function(){ids.forEach(function(id){$(id).value=0;});upd();});
