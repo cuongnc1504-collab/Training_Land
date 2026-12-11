@@ -54,6 +54,12 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
 .ok{display:none;margin-top:8px;text-align:center;color:var(--teal);font-weight:700;font-size:14px}
 .reset{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;margin-top:10px;font-family:inherit}
 .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+.qrbox{display:none;margin-top:14px;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;text-align:center;border:2px solid #FFC94A}
+.qrbox.on{display:block}
+.qrbox .t{font-weight:800;color:#7A3B00;margin-bottom:8px}
+.qrbox img{width:100%;max-width:300px;border-radius:12px;display:block;margin:0 auto 10px}
+.qrbox .btn{background:linear-gradient(135deg,#FFC94A,#FF9A5A);color:#3B1C00;max-width:300px;margin:0 auto}
+.qrbox small{display:block;color:var(--muted);margin-top:8px;font-size:12.5px}
 </style>
 </head>
 <body>
@@ -65,6 +71,12 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     <div class="steps"><span>1 · Chọn khách</span><span>2 · Xin hẹn</span><span>3 · Gặp lần đầu</span></div>
   </div>
 
+  <div class="qrbox" id="qrbox">
+    <div class="t">🎁 Mã QR gửi TVV/MOA</div>
+    <img src="QR_Bao_so_TVV.png" alt="Mã QR báo số cuối ngày">
+    <a class="btn" id="qrdl" href="QR_Bao_so_TVV.png" download="QR_Bao_so_cuoi_ngay.png">⬇ Tải mã QR</a>
+    <small>Gửi ảnh này vào nhóm Zalo GA hoặc in dán ở văn phòng.</small>
+  </div>
   <div class="card">
     <div class="ct"><i>?</i>Thế nào thì được tính?</div>
     <div class="rule">
@@ -141,6 +153,8 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     var b=this; setTimeout(function(){b.textContent="📋 Sao chép";},2000);
   });
   $("rs").addEventListener("click",function(){ids.forEach(function(id){$(id).value=0;});upd();});
+  if(/[?&]qr=1/.test(location.search)){ var qb=$("qrbox"); qb.className="qrbox on";
+    setTimeout(function(){ try{ $("qrdl").click(); }catch(e){} },600); }
   upd();
 })();
 </script>

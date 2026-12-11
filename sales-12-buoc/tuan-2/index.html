@@ -899,7 +899,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       </div>
       <div class="gen-o"><code id="bOut">TVV Lan | Trao đổi 6/10 | Hẹn 3/5 | Gặp 2/3 | KT SKTC 1</code><button class="btn" type="button" id="bCopy">Sao chép</button></div>
       <div class="gen-n">Mẫu số tuần: 10 trao đổi · 5 hẹn · 3 gặp. Số sau dấu “/” là mục tiêu tuần.</div>
-      <a class="bslink" href="../bao-so/" target="_blank" rel="noopener">🔗 Link báo số riêng cho TVV/MOA – bấm để mở trang và tải mã QR gửi nhóm Zalo</a>
+      <a class="bslink" href="../bao-so/?qr=1" target="_blank" rel="noopener">🔗 Link báo số riêng cho TVV/MOA – bấm để mở trang và tải mã QR gửi nhóm Zalo</a>
     </div>
   </div>
   <div class="next"><button class="btn" data-go="3">Tiếp theo: Công cụ hỗ trợ →</button></div>
@@ -1041,7 +1041,6 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       var words=(el.textContent.trim().split(/\s+/)).length; if(words<4) return;
       if(words>=7&&/\S\s+\S+\s+\S+\s*$/.test(t)) last.textContent=t.replace(/\s+(\S+)\s+(\S+\s*)$/,"\u00A0$1\u00A0$2"); else last.textContent=m[1]+"\u00A0"+m[2]; }); })();
   document.querySelectorAll(".bslink").forEach(function(a){ a.addEventListener("click",function(){
-    try{ var d=document.createElement("a"); d.href="../bao-so/QR_Bao_so_TVV.png"; d.setAttribute("download","QR_Bao_so_cuoi_ngay.png"); document.body.appendChild(d); d.click(); document.body.removeChild(d); }catch(e){}
     send("download",{note:"mở trang báo số + tải QR"}); }); });
   /* báo 1 dòng */
   var bIds=["b1","b2","b3","b4"], bOut=document.getElementById("bOut"), bName=document.getElementById("bName");
