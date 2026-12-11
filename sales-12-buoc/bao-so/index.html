@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Báo số cuối ngày · Chọn khách → Xin hẹn → Gặp lần đầu</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1D3557">
+<meta property="og:title" content="Báo số cuối ngày · 1 phút">
+<meta property="og:description" content="Ghi 4 con số → Sao chép → Dán vào nhóm Zalo">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{--bg:#F4F7FB;--ink:#1F2937;--muted:#64748B;--line:#DCE4EE;--navy:#1D3557;--teal:#12807A;--amber:#F4A300;--red:#C8102E;
+--shadow:0 1px 2px rgba(15,30,60,.05),0 12px 28px -16px rgba(15,30,60,.35);--f:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15.5px;line-height:1.5;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+p,li,small,span,.out{text-wrap:pretty}
+.hd{background:linear-gradient(135deg,var(--navy),#2E5A8A 60%,var(--teal));color:#fff;border-radius:18px;padding:16px 18px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hd::after{content:"";position:absolute;width:180px;height:180px;right:-60px;top:-70px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hd .k{font-size:11.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#FFD98A}
+.hd h1{margin:4px 0 4px;font-size:22px;line-height:1.2;font-weight:900}
+.hd p{margin:0;font-size:14px;opacity:.92}
+.steps{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.steps span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:4px 10px;font-size:12.5px;font-weight:700}
+.card{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin-top:14px}
+.ct{font-weight:800;color:var(--navy);font-size:15.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.ct i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:13px}
+.rule{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:start}
+.rule b{min-width:86px;text-align:center;color:#fff;border-radius:8px;padding:4px 8px;font-size:13px;white-space:nowrap}
+.rule span{font-size:14px;color:#334155;padding-top:2px}
+.tgt{margin-top:10px;background:#FFF6DC;border-radius:10px;padding:8px 12px;font-size:13.5px;color:#6B4500}
+.tgt b{color:#7A3B00}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2px 0 6px}
+.in{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;font-family:inherit;outline:none;background:#fff}
+.in:focus{border-color:var(--teal);box-shadow:0 0 0 4px rgba(18,128,122,.12)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.num{min-width:0;border:1.5px solid var(--line);border-radius:14px;padding:10px 6px 12px;text-align:center;border-top:5px solid var(--c)}
+.num .lb{font-size:13px;font-weight:800;color:var(--c)}
+.num .ctl{display:flex;align-items:center;justify-content:space-between;gap:4px;margin-top:6px}
+.num button{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:#EEF2F7;color:var(--navy);font-size:24px;font-weight:700;cursor:pointer;line-height:1;touch-action:manipulation}
+.num button:active{transform:scale(.94)}
+.num button.p{background:var(--c);color:#fff}
+.num input{width:40px;min-width:0;text-align:center;border:0;font-size:28px;font-weight:900;color:var(--ink);font-family:inherit;background:transparent;outline:none;-moz-appearance:textfield}
+.num input::-webkit-outer-spin-button,.num input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.out{margin-top:14px;background:linear-gradient(135deg,#E8F6F4,#EEF4FB);border:1.5px dashed #9FD3CE;border-radius:14px;padding:12px 14px;font-weight:800;color:var(--navy);font-size:15.5px;line-height:1.45;word-break:break-word}
+.acts{display:grid;grid-template-columns:1.4fr 1fr;gap:10px;margin-top:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:14px 12px;font-weight:800;font-size:16px;font-family:inherit;cursor:pointer;text-decoration:none;color:#fff}
+.b1{background:linear-gradient(135deg,var(--teal),#1BA79E);box-shadow:0 10px 20px -12px rgba(18,128,122,.9)}
+.b2{background:linear-gradient(135deg,#0068FF,#3D8BFF);box-shadow:0 10px 20px -12px rgba(0,104,255,.9)}
+.ok{display:none;margin-top:8px;text-align:center;color:var(--teal);font-weight:700;font-size:14px}
+.reset{background:none;border:0;color:var(--muted);font-size:13px;text-decoration:underline;cursor:pointer;margin-top:10px;font-family:inherit}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <div class="k">Báo số cuối ngày · 1 phút</div>
+    <h1>Ghi số → Sao&nbsp;chép → Dán&nbsp;Zalo</h1>
+    <p>Dành cho TVV và MOA, báo trong 15 phút cuối ngày.</p>
+    <div class="steps"><span>1 · Chọn khách</span><span>2 · Xin hẹn</span><span>3 · Gặp lần đầu</span></div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><i>?</i>Thế nào thì được tính?</div>
+    <div class="rule">
+      <b style="background:var(--navy)">Trao đổi</b><span>Khách có phản hồi hai chiều. Không tính gọi nhỡ, tin nhắn chưa trả lời.</span>
+      <b style="background:var(--teal)">Hẹn</b><span>Khách đồng ý gặp, có ngày giờ cụ thể.</span>
+      <b style="background:#B86E00">Gặp</b><span>Đã gặp thực tế, trực tiếp hoặc online.</span>
+      <b style="background:var(--red)">KT SKTC</b><span>Khách đồng ý làm kiểm tra sức khỏe tài chính.</span>
+    </div>
+    <div class="tgt">Mục tiêu tuần mỗi TVV: <b>15 khách → 10 trao đổi → 5 hẹn → 3 gặp</b>. Mỗi ngày ghi số <b>của riêng ngày hôm đó</b>.</div>
+  </div>
+
+  <div class="card">
+    <div class="ct"><i>✍</i>Số hôm nay</div>
+    <div class="two">
+      <div><label class="f" for="tvv">Tên TVV</label><input class="in" id="tvv" placeholder="VD: Lan" maxlength="40" autocomplete="off"></div>
+      <div><label class="f" for="ga">GA (không bắt buộc)</label><input class="in" id="ga" placeholder="VD: Sài Gòn 1" maxlength="40" autocomplete="off"></div>
+    </div>
+    <div class="nums">
+      <div class="num" style="--c:var(--navy)"><div class="lb">Trao đổi</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n1" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
+      <div class="num" style="--c:var(--teal)"><div class="lb">Hẹn</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n2" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
+      <div class="num" style="--c:#B86E00"><div class="lb">Gặp</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n3" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
+      <div class="num" style="--c:var(--red)"><div class="lb">KT SKTC</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n4" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
+    </div>
+    <div class="out" id="out"></div>
+    <div class="acts">
+      <button class="btn b1" id="cp" type="button">📋 Sao chép</button>
+      <a class="btn b2" id="zl" href="https://zalo.me/" target="_blank" rel="noopener">💬 Mở Zalo</a>
+    </div>
+    <div class="ok" id="ok">✓ Đã sao chép. Mở nhóm Zalo và dán vào ô chat.</div>
+    <div style="text-align:center"><button class="reset" id="rs" type="button">Đặt lại số về 0</button></div>
+  </div>
+  <div class="foot">Team SCD · Quy trình Bán hàng 12 bước<br>Số của anh chị chỉ nằm trên máy, không gửi đi đâu.</div>
+</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var ids=["n1","n2","n3","n4"], lbl=["Trao đổi","Hẹn","Gặp","KT SKTC"];
+  function ld(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+  function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  $("tvv").value=ld("bs_tvv"); $("ga").value=ld("bs_ga");
+  function d2(n){return (n<10?"0":"")+n}
+  function line(){
+    var d=new Date(), ds=d2(d.getDate())+"/"+d2(d.getMonth()+1);
+    var t=$("tvv").value.trim()||"[Tên]", g=$("ga").value.trim();
+    var parts=ids.map(function(id,i){var v=parseInt($(id).value,10); if(isNaN(v)||v<0)v=0; return lbl[i]+" "+v;});
+    return ds+" · TVV "+t+(g?" ("+g+")":"")+" | "+parts.join(" | ");
+  }
+  function upd(){ $("out").textContent=line(); }
+  document.querySelectorAll(".num").forEach(function(b){
+    var inp=b.querySelector("input");
+    b.querySelectorAll("button").forEach(function(bt){bt.addEventListener("click",function(){
+      var v=parseInt(inp.value,10)||0; v=Math.max(0,Math.min(99,v+parseInt(bt.dataset.d,10))); inp.value=v; upd();});});
+    inp.addEventListener("input",upd);
+  });
+  $("tvv").addEventListener("input",function(){sv("bs_tvv",this.value.trim());upd();});
+  $("ga").addEventListener("input",function(){sv("bs_ga",this.value.trim());upd();});
+  function copy(t){
+    try{var ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,999);document.execCommand("copy");document.body.removeChild(ta);}catch(e){}
+    try{if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).catch(function(){});}catch(e){}
+  }
+  $("cp").addEventListener("click",function(){
+    if(!$("tvv").value.trim()){ $("tvv").focus(); $("tvv").style.borderColor="#C8102E"; return; }
+    $("tvv").style.borderColor=""; copy(line()); var o=$("ok"); o.style.display="block"; this.textContent="✓ Đã chép";
+    var b=this; setTimeout(function(){b.textContent="📋 Sao chép";},2000);
+  });
+  $("rs").addEventListener("click",function(){ids.forEach(function(id){$(id).value=0;});upd();});
+  upd();
+})();
+</script>
+</body>
+</html>
