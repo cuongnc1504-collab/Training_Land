@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap">
 <style>
-:root{--bg:#F4F7FB;--ink:#1F2937;--muted:#64748B;--line:#DCE4EE;--navy:#1D3557;--teal:#12807A;--amber:#F4A300;--red:#C8102E;
+:root{--bg:#F4F7FB;--ink:#1F2937;--muted:#64748B;--line:#DCE4EE;--navy:#1D3557;--teal:#12807A;--amber:#F4A300;--red:#C8102E;--violet:#6B4FA0;
 --shadow:0 1px 2px rgba(15,30,60,.05),0 12px 28px -16px rgba(15,30,60,.35);--f:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f);font-size:15.5px;line-height:1.5;-webkit-text-size-adjust:100%}
@@ -70,6 +70,22 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
 .qbox .qn{background:none;border:0;color:var(--muted);font-family:inherit;font-size:14px;padding:10px;margin-top:4px;cursor:pointer}
 .qbox .ios{display:none;text-wrap:balance;font-size:12.5px;color:#7A3B00;background:#FFF6DC;border-radius:8px;padding:6px 8px;margin:-6px 0 12px}
 .qdone{display:none;position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:60;background:var(--teal);color:#fff;font-weight:800;border-radius:99px;padding:10px 18px;box-shadow:var(--shadow)}
+.num.wide{grid-column:1/-1}
+.num.wide .ctl{max-width:220px;margin-left:auto;margin-right:auto}
+.steps .nw{background:#FFD98A;color:#3B2600;border-color:#FFD98A}
+.ct small{margin-left:auto;font-size:12px;font-weight:700;color:var(--muted)}
+.bar{display:grid;grid-template-columns:104px 1fr 46px;align-items:center;gap:8px;margin:7px 0}
+.bar .l{font-size:13px;font-weight:800;color:var(--c)}
+.bar .t{height:12px;border-radius:99px;background:#EEF2F7;overflow:hidden}
+.bar .t i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff));transition:width .4s}
+.bar .v{font-size:13px;font-weight:800;color:var(--ink);text-align:right}
+.bar.ok .v{color:var(--teal)}
+.smart{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5;background:#FFF6DC;color:#5A3A00;border-left:4px solid var(--amber)}
+.smart.done{background:#E8F6F4;color:#0E5F5A;border-color:var(--teal)}
+.smart b{color:inherit}
+.conv{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.conv span{font-size:12px;font-weight:700;background:#EEF4FB;color:var(--navy);border-radius:99px;padding:4px 10px}
+.wkn{font-size:11.5px;color:var(--muted);margin-top:10px}
 </style>
 </head>
 <body>
@@ -79,7 +95,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     <h1>Ghi số → Sao&nbsp;chép → Dán&nbsp;Zalo</h1>
     <p>Dành cho TVV và MOA, báo trong 15&nbsp;phút cuối&nbsp;ngày.</p>
     <a class="qrc" id="qrdl" href="QR_Bao_so_TVV.png" download="QR_Bao_so_cuoi_ngay.png" title="Tải mã QR gửi nhóm Zalo"><img src="qr_bao_so.png" alt="Mã QR báo số"><span>⬇ Tải QR</span></a>
-    <div class="steps"><span>1 · Chọn khách</span><span>2 · Xin hẹn</span><span>3 · Gặp lần đầu</span></div>
+    <div class="steps"><span>Trao đổi</span><span>Hẹn</span><span>Gặp</span><span>KT SKTC</span><span class="nw">Hẹn trình bày ✨</span></div>
   </div>
 
   <div class="card">
@@ -88,9 +104,10 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
       <b style="background:var(--navy)">Trao đổi</b><span>Khách có phản hồi hai chiều. Không tính gọi nhỡ, tin nhắn chưa trả lời.</span>
       <b style="background:var(--teal)">Hẹn</b><span>Khách đồng ý gặp, có ngày giờ cụ thể.</span>
       <b style="background:#B86E00">Gặp</b><span>Đã gặp thực tế, trực tiếp hoặc online.</span>
-      <b style="background:var(--red)">KT SKTC</b><span>Khách đồng ý làm kiểm tra sức khỏe tài chính.</span>
+      <b style="background:var(--red)">KT SKTC</b><span>Đã làm buổi kiểm tra sức khỏe tài chính cùng khách.</span>
+      <b style="background:var(--violet)">Hẹn trình bày</b><span>Khách đồng ý buổi trình bày giải pháp, có ngày giờ cụ thể.</span>
     </div>
-    <div class="tgt">Mục tiêu tuần mỗi TVV: <b>15 khách → 10 trao đổi → 5 hẹn → 3 gặp</b>. Mỗi ngày ghi số <b>của riêng ngày hôm đó</b>.</div>
+    <div class="tgt">Mục tiêu tuần mỗi TVV: <b>10 trao đổi → 5 hẹn → 3 gặp → 2 KT SKTC → 1 hẹn trình bày</b>. Mỗi ngày ghi số <b>của riêng ngày hôm đó</b>.</div>
   </div>
 
   <div class="card">
@@ -104,14 +121,22 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
       <div class="num" style="--c:var(--teal)"><div class="lb">Hẹn</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n2" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
       <div class="num" style="--c:#B86E00"><div class="lb">Gặp</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n3" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
       <div class="num" style="--c:var(--red)"><div class="lb">KT SKTC</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n4" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
+      <div class="num wide" style="--c:var(--violet)"><div class="lb">Hẹn trình bày</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n5" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
     </div>
     <div class="out" id="out"></div>
     <div class="acts">
       <button class="btn b1" id="cp" type="button">📋 Sao chép</button>
       <a class="btn b2" id="zl" href="https://zalo.me/" target="_blank" rel="noopener">💬 Mở Zalo</a>
     </div>
-    <div class="ok" id="ok">✓ Đã sao chép. Mở nhóm Zalo và dán vào ô chat.</div>
+    <div class="ok" id="ok">✓ Đã sao chép. Mở nhóm Zalo và dán&nbsp;vào&nbsp;ô&nbsp;chat.</div>
     <div style="text-align:center"><button class="reset" id="rs" type="button">Đặt lại số về 0</button></div>
+  </div>
+  <div class="card wk">
+    <div class="ct"><i style="background:var(--violet)">📈</i>Tuần này của bạn<small id="wkr"></small></div>
+    <div id="bars"></div>
+    <div class="smart" id="smart"></div>
+    <div class="conv" id="conv"></div>
+    <div class="wkn">Số tuần được cộng từ các ngày bạn đã bấm Sao chép trên điện thoại này (thứ Hai → Chủ nhật).</div>
   </div>
   <div class="foot">Team SCD · Quy trình Bán hàng 12 bước<br>Số liệu được tổng hợp tự động, là công cụ giúp GAD/ADM theo dõi và quản lý đội&nbsp;ngũ. Cần hỗ trợ chi tiết, vui lòng liên hệ Team SCD qua&nbsp;Zalo.</div>
 </div>
@@ -130,7 +155,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
 (function(){
   var $=function(i){return document.getElementById(i)};
   var ENDPOINT="https://script.google.com/macros/s/AKfycbyvc6QmVYdeyCPVMOUilf4wh0aJxMtR3BcmI2x-HdzaPuuM1_TWFEyCy7kzSNkWtNTeAw/exec";
-  var ids=["n1","n2","n3","n4"], lbl=["Trao đổi","Hẹn","Gặp","KT SKTC"];
+  var ids=["n1","n2","n3","n4","n5"], lbl=["Trao đổi","Hẹn","Gặp","KT SKTC","Hẹn trình bày"], TG=[10,5,3,2,1], CL=["var(--navy)","var(--teal)","#B86E00","var(--red)","var(--violet)"];
   function ld(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
   function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   $("tvv").value=ld("bs_tvv"); $("ga").value=ld("bs_ga");
@@ -141,7 +166,31 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     var parts=ids.map(function(id,i){var v=parseInt($(id).value,10); if(isNaN(v)||v<0)v=0; return lbl[i]+" "+v;});
     return ds+" · TVV "+t+(g?" ("+g+")":"")+" | "+parts.join(" | ");
   }
-  function upd(){ $("out").textContent=line(); }
+  function iso(d){return d.getFullYear()+"-"+d2(d.getMonth()+1)+"-"+d2(d.getDate())}
+  function days(){try{return JSON.parse(localStorage.getItem("bs_days")||"{}")||{}}catch(e){return {}}}
+  var TODAY=iso(new Date()), DAYS=days();
+  if(DAYS[TODAY]) ids.forEach(function(id,i){ $(id).value=DAYS[TODAY][i]||0; });
+  function saveToday(){ DAYS[TODAY]=vals(); var keys=Object.keys(DAYS).sort(); while(keys.length>21){ delete DAYS[keys.shift()]; } sv("bs_days",JSON.stringify(DAYS)); }
+  var TIPS=["Chọn thêm khách từ danh sách ưu tiên, gọi vào khung giờ khách rảnh.","Dùng lời mở theo tình huống, xin gặp 30 phút.","Nhắn xác nhận lịch hẹn trước 1 ngày để khách không quên.","Cuối mỗi buổi gặp đầu, xin hẹn ngay buổi KT SKTC.","Kết thúc KT SKTC bằng lịch hẹn trình bày trong 3–5 ngày."];
+  function week(){
+    var now=new Date(), dow=(now.getDay()+6)%7, mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow), tot=[0,0,0,0,0];
+    for(var i=0;i<7;i++){ var d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i), k=iso(d);
+      var v=(k===TODAY)?vals():(DAYS[k]||null); if(v) v.forEach(function(x,j){tot[j]+=(+x||0);}); }
+    var sun=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6);
+    $("wkr").textContent=d2(mon.getDate())+"/"+d2(mon.getMonth()+1)+" – "+d2(sun.getDate())+"/"+d2(sun.getMonth()+1);
+    $("bars").innerHTML=tot.map(function(t,i){ var p=Math.min(100,Math.round(t/TG[i]*100));
+      return '<div class="bar'+(t>=TG[i]?' ok':'')+'" style="--c:'+CL[i]+'"><span class="l">'+lbl[i]+'</span><span class="t"><i style="width:'+p+'%"></i></span><span class="v">'+t+'/'+TG[i]+'</span></div>'; }).join("");
+    var left=7-dow, worst=-1, wp=9;
+    tot.forEach(function(t,i){ var p=t/TG[i]; if(p<1&&p<wp){wp=p;worst=i;} });
+    var sm=$("smart");
+    if(worst<0){ sm.className="smart done"; sm.innerHTML="🎉 <b>Đã đủ mục tiêu tuần!</b> Giữ nhịp, ưu tiên chốt các buổi hẹn trình bày."; }
+    else { var miss=TG[worst]-tot[worst]; sm.className="smart";
+      sm.innerHTML="💡 Còn thiếu <b>"+miss+" "+lbl[worst]+"</b> để đạt mục tiêu tuần"+(left>1?" (còn "+left+" ngày)":" (hôm nay là ngày cuối)")+". "+TIPS[worst]; }
+    var cv=[], P=[[0,1,"Trao đổi → Hẹn"],[1,2,"Hẹn → Gặp"],[2,3,"Gặp → KT SKTC"],[3,4,"KT SKTC → Hẹn TB"]];
+    P.forEach(function(q){ if(tot[q[0]]>0) cv.push("<span>"+q[2]+" "+Math.round(tot[q[1]]/tot[q[0]]*100)+"%</span>"); });
+    $("conv").innerHTML=cv.join("");
+  }
+  function upd(){ $("out").textContent=line(); week(); }
   document.querySelectorAll(".num").forEach(function(b){
     var inp=b.querySelector("input");
     b.querySelectorAll("button").forEach(function(bt){bt.addEventListener("click",function(){
@@ -165,10 +214,10 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     var miss=["tvv","ga"].filter(function(id){return !$(id).value.trim();});
     ["tvv","ga"].forEach(function(id){$(id).style.borderColor=miss.indexOf(id)>-1?"#C8102E":"";});
     if(miss.length){ $(miss[0]).focus(); return; }
-    copy(line()); log(); var o=$("ok"); o.style.display="block"; this.textContent="✓ Đã chép";
+    copy(line()); log(); saveToday(); week(); var o=$("ok"); o.style.display="block"; this.textContent="✓ Đã chép";
     var b=this; setTimeout(function(){b.textContent="📋 Sao chép";},2000);
   });
-  $("rs").addEventListener("click",function(){ids.forEach(function(id){$(id).value=0;});upd();});
+  $("rs").addEventListener("click",function(){ids.forEach(function(id){$(id).value=0;}); if(DAYS[TODAY]){delete DAYS[TODAY]; sv("bs_days",JSON.stringify(DAYS));} upd();});
   function qlog(ev){
     var u={};try{u=JSON.parse(localStorage.getItem("s12_user")||"{}")||{};}catch(e){}
     var g=(u.gad||"GAD (chưa rõ tên)"),a=(u.ga||"?");

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300">
+<defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C8102E"/><stop offset="1" stop-color="#FF5A72"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#12807A"/><stop offset="1" stop-color="#1BC5B5"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8590C"/><stop offset="1" stop-color="#FFB443"/></linearGradient></defs>
+<rect width="600" height="300" rx="22" fill="#F5F9FF"/>
+<path d="M245 30 h110 l40 70 h-190z" fill="url(#c)"/>
+<path d="M200 108 h200 l40 72 h-280z" fill="url(#b)"/>
+<path d="M155 188 h290 l42 80 h-374z" fill="url(#a)"/>
+<g font-family="Montserrat,Arial" font-weight="900" fill="#fff" text-anchor="middle">
+<text x="300" y="76" font-size="19">3 · ĐẦU TƯ</text>
+<text x="300" y="154" font-size="21">2 · TIẾT KIỆM</text>
+<text x="300" y="238" font-size="24">1 · BẢO VỆ</text></g>
+<g font-family="Montserrat,Arial" font-size="15" font-weight="700">
+<text x="36" y="238" fill="#C8102E">Ưu tiên</text><text x="36" y="256" fill="#C8102E">số 1</text>
+<path d="M552 60 v180" stroke="#1D3557" stroke-width="3" stroke-dasharray="4 6"/><path d="M544 70 l8 -14 8 14" fill="#1D3557"/>
+<text x="540" y="282" fill="#1D3557" text-anchor="middle">Xây từ đáy</text></g>
+</svg>
