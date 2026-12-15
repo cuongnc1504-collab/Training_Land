@@ -759,6 +759,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
 .tps{display:inline-flex;gap:6px;flex-wrap:nowrap}
 .gen-f.g5{grid-template-columns:2fr 1fr 1fr 1.3fr}
 @media(max-width:640px){.gen-f.g5{grid-template-columns:1fr 1fr 1fr}.gen-f.g5 .w2{grid-column:1/-1}}
+.nw{white-space:nowrap}
 
 </style>
 </head>
@@ -814,7 +815,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
     <nav class="steps" aria-label="Các phần">
       <button data-go="1" class="on">1. Hiểu</button>
       <button data-go="2">2. Triển khai &amp; báo số</button>
-      <button data-go="3">3. Công cụ hỗ trợ</button>
+      <button data-go="3">3. Công cụ hỗ&nbsp;trợ</button>
     </nav>
     <div class="who" id="who"></div>
   </div>
@@ -878,7 +879,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
     <span class="hp" style="--c:#6B4FA0;--c2:#8E6FD1">để KT SKTC thành&nbsp;nếp</span>
   </h2>
   <div class="ph2">
-    <figure class="phx ill"><img src="ill_roles.svg" alt="GAD, MOA, TVV cùng triển khai" loading="lazy"><figcaption><b>Mỗi người một việc</b><span>GAD đặt mục tiêu · MOA cho đóng vai · TVV xin hẹn KT SKTC.</span></figcaption></figure>
+    <figure class="phx ill"><img src="ill_roles.svg" alt="GAD, MOA, TVV cùng triển khai" loading="lazy"><figcaption><b>Mỗi người một việc</b><span>GAD đặt mục tiêu · MOA cho đóng vai · TVV xin&nbsp;hẹn&nbsp;KT&nbsp;SKTC.</span></figcaption></figure>
     <figure class="phx ill"><img src="ill_report.svg" alt="Báo số cuối ngày trên điện thoại" loading="lazy"><figcaption><b>15 phút cuối ngày</b><span>Báo số, gỡ vướng, chốt việc ngày mai.</span></figcaption></figure>
   </div>
 
@@ -951,7 +952,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       <details class="tip" data-k="3"><summary><span class="n">3</span><span class="tx"><b>Khen điểm khách làm tốt trước khi nói khoảng trống.</b><small>Khách nghe được khi thấy mình được ghi nhận.</small></span><span class="tool">Bảng khoảng trống</span></summary>
         <div class="tb">
           <img class="tbimg" src="ill_gap.svg" alt="Hiện tại, Mục tiêu và Khoảng trống" loading="lazy">
-          <p class="hint">Cùng khách điền <b>Hiện tại → Mục tiêu → Khoảng trống</b>. Để khách tự nói khoảng trống nào lo nhất.</p>
+          <p class="hint">Cùng khách điền <b>Hiện tại → Mục&nbsp;tiêu&nbsp;→&nbsp;Khoảng&nbsp;trống</b>. Để khách tự nói khoảng trống nào lo nhất.</p>
         </div></details>
       <details class="tip" data-k="4"><summary><span class="n">4</span><span class="tx"><b>Bảo vệ luôn đi trước.</b><small>Không mở đầu bằng đầu tư, lãi suất.</small></span><span class="tool">Thẻ thứ tự giải pháp</span></summary>
         <div class="tb">
@@ -970,7 +971,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       <div class="kit-b" id="dl">
         <div class="kit-h">BỘ CÔNG CỤ TẢI VỀ</div>
         <div class="kit-s">PDF 4 trang · in A4 hoặc đọc trên điện thoại</div>
-        <ol class="kit-l"><li>Thẻ 3 lời hứa + câu “vì sao”</li><li>Bảng Hiện tại – Mục tiêu – Khoảng trống</li><li>Thẻ thứ tự giải pháp + câu hẹn trình bày</li></ol>
+        <ol class="kit-l"><li>Thẻ 3 lời hứa + câu “vì sao”</li><li>Bảng Hiện tại – <span class="nw">Mục tiêu – Khoảng trống</span></li><li>Thẻ thứ tự giải pháp + câu hẹn trình bày</li></ol>
         <div class="kit-lock" id="kLock"><b>🔒 Còn <span id="kLeft">5</span> bí quyết nữa</b><span>Xem đủ 5 bí quyết bên cạnh để mở khóa.</span></div>
         <form class="dlf" id="dlForm" novalidate hidden>
           <div class="zf"><label for="inZalo">Số điện thoại Zalo của anh chị</label>
@@ -1056,11 +1057,11 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
     setTimeout(function(){ var el=document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },350);
     send("click",{note:"trailer → 5 bí quyết"}); }); });
   /* chống rớt chữ: nối 2 chữ cuối bằng khoảng trắng không ngắt */
-  (function(){ var sel="main p,main li,main small,main .tx b,main .pc b,main h2.hero,main .tr-tx b,main .tr-tx span,main .gen-h,main .kit-lock span,main .role p,main .five b,main .say,main .ck li";
+  (function(){ var sel="main p,main li,main small,main .tx b,main .pc b,main h2.hero,main .tr-tx b,main .tr-tx span,main .gen-h,main .kit-lock span,main .role p,main .five b,main .say,main .ck li,main figcaption span,main .hint,main .pc em,main .five small";
     document.querySelectorAll(sel).forEach(function(el){ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),last=null,n; while(n=w.nextNode()){ if(n.textContent.trim()) last=n; }
       if(!last) return; var t=last.textContent, m=t.match(/^([\s\S]*\S)\s+(\S+\s*)$/); if(!m) return;
       var words=(el.textContent.trim().split(/\s+/)).length; if(words<4) return;
-      if(words>=7&&/\S\s+\S+\s+\S+\s*$/.test(t)) last.textContent=t.replace(/\s+(\S+)\s+(\S+\s*)$/,"\u00A0$1\u00A0$2"); else last.textContent=m[1]+"\u00A0"+m[2]; }); })();
+      if(words>=6&&/\S\s+\S+\s+\S+\s*$/.test(t)) last.textContent=t.replace(/\s+(\S+)\s+(\S+\s*)$/,"\u00A0$1\u00A0$2"); else last.textContent=m[1]+"\u00A0"+m[2]; }); })();
   document.querySelectorAll(".bslink").forEach(function(a){ a.addEventListener("click",function(){
     send("download",{note:"mở trang báo số + tải QR"}); }); });
   /* báo 1 dòng */

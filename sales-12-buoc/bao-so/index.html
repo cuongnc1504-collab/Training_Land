@@ -163,7 +163,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
   function line(){
     var d=new Date(), ds=d2(d.getDate())+"/"+d2(d.getMonth()+1);
     var t=$("tvv").value.trim()||"[Tên]", g=$("ga").value.trim();
-    var parts=ids.map(function(id,i){var v=parseInt($(id).value,10); if(isNaN(v)||v<0)v=0; return lbl[i]+" "+v;});
+    var parts=ids.map(function(id,i){var v=parseInt($(id).value,10); if(isNaN(v)||v<0)v=0; return (lbl[i]+" "+v).replace(/ /g,"\u00A0");});
     return ds+" · TVV "+t+(g?" ("+g+")":"")+" | "+parts.join(" | ");
   }
   function iso(d){return d.getFullYear()+"-"+d2(d.getMonth()+1)+"-"+d2(d.getDate())}
