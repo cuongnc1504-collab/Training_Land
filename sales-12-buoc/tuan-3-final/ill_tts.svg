@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E8F4FF"/><stop offset=".5" stop-color="#FFF1E6"/><stop offset="1" stop-color="#FFE3EA"/></linearGradient>
+<linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E7BEA"/><stop offset="1" stop-color="#1D3557"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB443"/><stop offset="1" stop-color="#E8590C"/></linearGradient>
+<linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A72"/><stop offset="1" stop-color="#C8102E"/></linearGradient>
+<filter id="sh"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#3b1020" flood-opacity=".2"/></filter></defs>
+<rect width="960" height="540" fill="url(#bg)"/>
+<circle cx="110" cy="460" r="90" fill="#9FD3FF" opacity=".4"/><circle cx="860" cy="80" r="80" fill="#FFD27A" opacity=".5"/>
+<path d="M190 300 H770" stroke="#F4A300" stroke-width="6" stroke-dasharray="3 16" stroke-linecap="round"/>
+<g filter="url(#sh)"><rect x="70" y="120" width="240" height="300" rx="28" fill="#fff"/><rect x="360" y="90" width="240" height="340" rx="28" fill="#fff"/><rect x="650" y="120" width="240" height="300" rx="28" fill="#fff"/></g>
+<rect x="70" y="120" width="240" height="70" rx="28" fill="url(#g1)"/><rect x="70" y="160" width="240" height="30" fill="url(#g1)"/>
+<rect x="360" y="90" width="240" height="70" rx="28" fill="url(#g2)"/><rect x="360" y="130" width="240" height="30" fill="url(#g2)"/>
+<rect x="650" y="120" width="240" height="70" rx="28" fill="url(#g3)"/><rect x="650" y="160" width="240" height="30" fill="url(#g3)"/>
+<g font-family="Montserrat,Arial" font-weight="900" fill="#fff" text-anchor="middle" font-size="30">
+<text x="190" y="167">TRƯỚC</text><text x="480" y="137">TRONG</text><text x="770" y="167">SAU</text></g>
+<!-- clipboard 2 PA -->
+<rect x="130" y="215" width="120" height="150" rx="14" fill="#EAF1FB" stroke="#1D3557" stroke-width="4"/>
+<rect x="160" y="205" width="60" height="22" rx="8" fill="#1D3557"/>
+<rect x="148" y="250" width="40" height="40" rx="8" fill="#2E7BEA"/><text x="168" y="277" font-family="Montserrat,Arial" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">1</text>
+<rect x="194" y="250" width="40" height="40" rx="8" fill="#C8102E"/><text x="214" y="277" font-family="Montserrat,Arial" font-size="18" font-weight="900" fill="#fff" text-anchor="middle">2</text>
+<path d="M150 315 h82 M150 337 h60" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+<!-- presenter board -->
+<rect x="395" y="190" width="170" height="110" rx="12" fill="#FFF7E6" stroke="#E8590C" stroke-width="4"/>
+<rect x="420" y="250" width="26" height="36" rx="4" fill="#C8102E"/><rect x="456" y="232" width="26" height="54" rx="4" fill="#12807A"/><rect x="492" y="214" width="26" height="72" rx="4" fill="#F4A300"/>
+<path d="M480 300 v26 M450 352 l30 -26 30 26" stroke="#E8590C" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g font-family="Montserrat,Arial" font-size="15" font-weight="800"><rect x="392" y="372" width="70" height="32" rx="16" fill="#12807A"/><text x="427" y="393" fill="#fff" text-anchor="middle">Có ✓</text>
+<rect x="470" y="372" width="96" height="32" rx="16" fill="#C8102E"/><text x="518" y="393" fill="#fff" text-anchor="middle">Đồng ý ✓</text></g>
+<!-- handshake/contract -->
+<rect x="715" y="215" width="110" height="140" rx="10" fill="#FFF1F3" stroke="#C8102E" stroke-width="4"/>
+<path d="M735 245 h70 M735 267 h70 M735 289 h48" stroke="#F3A4B0" stroke-width="6" stroke-linecap="round"/>
+<circle cx="800" cy="335" r="26" fill="#C8102E"/><path d="M788 335 l9 9 16 -18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="Montserrat,Arial" font-size="17" font-weight="700" text-anchor="middle">
+<text x="190" y="400" fill="#1D3557">Chuẩn bị 2 phương án</text><text x="480" y="420" fill="#B45309">Trình bày · chốt thử</text><text x="770" y="400" fill="#C8102E">Hoàn tất · hẹn trao HĐ</text></g>
+<g fill="#C8102E"><path d="M60 80l8 17 17 8-17 8-8 17-8-17-17-8 17-8z"/><path d="M900 470l7 15 15 7-15 7-7 15-7-15-15-7 15-7z" fill="#12807A"/></g>
+</svg>
