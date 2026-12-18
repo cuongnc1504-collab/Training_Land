@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Báo số cuối ngày · Chọn khách → Xin hẹn → Gặp lần đầu</title>
+<title>Báo số cuối ngày · Gặp → Trình bày → Hợp đồng</title>
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#1D3557">
 <meta property="og:title" content="Báo số cuối ngày · 1 phút">
@@ -99,17 +99,17 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     <h1>Ghi số → Sao&nbsp;chép → Dán&nbsp;Zalo</h1>
     <p>Dành cho TVV và MOA, báo trong 15&nbsp;phút cuối&nbsp;ngày.</p>
     <a class="qrc" id="qrdl" href="QR_Bao_so_TVV.png" download="QR_Bao_so_cuoi_ngay.png" title="Tải mã QR gửi nhóm Zalo"><img src="qr_bao_so.png" alt="Mã QR báo số"><span>⬇ Tải QR</span></a>
-    <div class="steps"><span>Gặp</span><span>KT SKTC</span><span class="nw">Hẹn trình bày</span></div>
+    <div class="steps"><span>Gặp</span><span class="nw">Trình bày</span><span>HĐ</span></div>
   </div>
 
   <div class="card">
     <div class="ct"><i>?</i>Thế nào thì được tính?</div>
     <div class="rule">
       <b style="background:var(--navy)">Gặp</b><span>Đã gặp thực tế, trực tiếp hoặc online.</span>
-      <b style="background:var(--teal)">KT SKTC</b><span>Đã làm buổi kiểm tra sức khỏe tài chính cùng khách.</span>
-      <b style="background:#B86E00">Hẹn trình bày</b><span>Khách đồng ý buổi trình bày giải pháp, có ngày giờ cụ thể.</span>
+      <b style="background:var(--teal)">Trình bày</b><span>Đã trình bày giải pháp, có 2 phương án cho khách&nbsp;chọn.</span>
+      <b style="background:#B86E00">HĐ</b><span>Khách đồng ý, hồ sơ hoàn tất trong&nbsp;ngày.</span>
     </div>
-    <div class="tgt">Mục tiêu tuần mỗi TVV: <b>3 gặp → 2 KT SKTC → 1 hẹn trình bày</b>. Mỗi ngày ghi số <b>của riêng ngày hôm đó</b>.</div>
+    <div class="tgt">Mục tiêu tuần mỗi TVV: <b>5 cuộc gặp → 3 buổi trình bày → 1&nbsp;HĐ</b>. Mỗi ngày ghi số <b>của riêng ngày hôm đó</b>.</div>
   </div>
 
   <div class="card">
@@ -120,8 +120,8 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     </div>
     <div class="nums">
       <div class="num" style="--c:var(--navy)"><div class="lb">Gặp</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n3" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
-      <div class="num" style="--c:var(--teal)"><div class="lb">KT SKTC</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n4" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
-      <div class="num" style="--c:#B86E00"><div class="lb">Hẹn trình bày</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n5" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
+      <div class="num" style="--c:var(--teal)"><div class="lb">Trình bày</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n4" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
+      <div class="num" style="--c:#B86E00"><div class="lb">HĐ</div><div class="ctl"><button type="button" data-d="-1" aria-label="Bớt">−</button><input id="n5" type="number" inputmode="numeric" min="0" max="99" value="0"><button type="button" class="p" data-d="1" aria-label="Thêm">+</button></div></div>
     </div>
     <div class="out" id="out"></div>
     <div class="acts">
@@ -155,7 +155,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
 (function(){
   var $=function(i){return document.getElementById(i)};
   var ENDPOINT="https://script.google.com/macros/s/AKfycbyvc6QmVYdeyCPVMOUilf4wh0aJxMtR3BcmI2x-HdzaPuuM1_TWFEyCy7kzSNkWtNTeAw/exec";
-  var ids=["n3","n4","n5"], lbl=["Gặp","KT SKTC","Hẹn trình bày"], TG=[3,2,1], CL=["var(--navy)","var(--teal)","#B86E00"];
+  var ids=["n3","n4","n5"], lbl=["Gặp","Trình bày","HĐ"], TG=[5,3,1], CL=["var(--navy)","var(--teal)","#B86E00"];
   function ld(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
   function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   $("tvv").value=ld("bs_tvv"); $("ga").value=ld("bs_ga");
@@ -167,11 +167,11 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     return ds+" · TVV "+t+(g?" ("+g+")":"")+" | "+parts.join(" | ");
   }
   function iso(d){return d.getFullYear()+"-"+d2(d.getMonth()+1)+"-"+d2(d.getDate())}
-  function days(){try{return JSON.parse(localStorage.getItem("bs_days3")||"{}")||{}}catch(e){return {}}}
+  function days(){try{return JSON.parse(localStorage.getItem("bs_days4")||"{}")||{}}catch(e){return {}}}
   var TODAY=iso(new Date()), DAYS=days();
   if(DAYS[TODAY]) ids.forEach(function(id,i){ $(id).value=DAYS[TODAY][i]||0; });
-  function saveToday(){ DAYS[TODAY]=vals(); var keys=Object.keys(DAYS).sort(); while(keys.length>21){ delete DAYS[keys.shift()]; } sv("bs_days3",JSON.stringify(DAYS)); }
-  var TIPS=["Nhắn xác nhận lịch hẹn trước 1 ngày để khách không quên.","Cuối mỗi buổi gặp đầu, xin hẹn ngay buổi KT SKTC.","Kết thúc KT SKTC bằng lịch hẹn trình bày trong 3–5 ngày."];
+  function saveToday(){ DAYS[TODAY]=vals(); var keys=Object.keys(DAYS).sort(); while(keys.length>21){ delete DAYS[keys.shift()]; } sv("bs_days4",JSON.stringify(DAYS)); }
+  var TIPS=["Trước khi rời nhà khách, xin giới thiệu 3 người để có thêm cuộc gặp.","Cuối mỗi buổi gặp, hẹn ngay lịch trình bày trong 3–5 ngày.","Mang 2 phương án, chốt thử bằng câu hỏi chọn phương án 1 hay 2."];
   function week(){
     var now=new Date(), dow=(now.getDay()+6)%7, mon=new Date(now.getFullYear(),now.getMonth(),now.getDate()-dow), tot=[0,0,0];
     for(var i=0;i<7;i++){ var d=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+i), k=iso(d);
@@ -183,10 +183,10 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     var left=7-dow, worst=-1, wp=9;
     tot.forEach(function(t,i){ var p=t/TG[i]; if(p<1&&p<wp){wp=p;worst=i;} });
     var sm=$("smart");
-    if(worst<0){ sm.className="smart done"; sm.innerHTML="🎉 <b>Đã đủ mục tiêu tuần!</b> Giữ nhịp, ưu tiên chốt các buổi hẹn trình bày."; }
+    if(worst<0){ sm.className="smart done"; sm.innerHTML="🎉 <b>Đã đủ mục tiêu tuần!</b> Giữ nhịp và nhớ xin giới thiệu trước khi rời nhà khách."; }
     else { var miss=TG[worst]-tot[worst]; sm.className="smart";
       sm.innerHTML="💡 Còn thiếu <b>"+miss+" "+lbl[worst]+"</b> để đạt mục tiêu tuần"+(left>1?" (còn "+left+" ngày)":" (hôm nay là ngày cuối)")+". "+TIPS[worst]; }
-    var cv=[], P=[[0,1,"Gặp → KT SKTC"],[1,2,"KT SKTC → Hẹn trình bày"]];
+    var cv=[], P=[[0,1,"Gặp → Trình bày"],[1,2,"Trình bày → HĐ"]];
     P.forEach(function(q){ if(tot[q[0]]>0) cv.push("<span>"+q[2]+" "+Math.round(tot[q[1]]/tot[q[0]]*100)+"%</span>"); });
     $("conv").innerHTML=cv.join("");
   }
@@ -217,7 +217,7 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:2p
     copy(line()); log(); saveToday(); week(); var o=$("ok"); o.style.display="block"; this.textContent="✓ Đã chép";
     var b=this; setTimeout(function(){b.textContent="📋 Sao chép";},2000);
   });
-  $("rs").addEventListener("click",function(){ids.forEach(function(id){$(id).value=0;}); if(DAYS[TODAY]){delete DAYS[TODAY]; sv("bs_days3",JSON.stringify(DAYS));} upd();});
+  $("rs").addEventListener("click",function(){ids.forEach(function(id){$(id).value=0;}); if(DAYS[TODAY]){delete DAYS[TODAY]; sv("bs_days4",JSON.stringify(DAYS));} upd();});
   function qlog(ev){
     var u={};try{u=JSON.parse(localStorage.getItem("s12_user")||"{}")||{};}catch(e){}
     var g=(u.gad||"GAD (chưa rõ tên)"),a=(u.ga||"?");

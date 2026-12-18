@@ -779,6 +779,62 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
 .big.focus{position:relative;margin-top:8px}
 .big .bh .star{position:absolute;top:-13px;right:12px;margin:0}
 
+/* ===== Tuần 3·4 bổ sung: phễu 15, xin KHTN, 3 kịch bản, phản đối ===== */
+.f15{display:flex;justify-content:center;gap:4px;margin:0 0 4px}
+.f15 span{min-width:34px;padding:4px 6px;border-radius:8px;background:#EEF1F5;color:#8a93a3;font-weight:800;font-size:14px}
+.f15 span.on{background:var(--red);color:#fff}
+.f15n{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.big .sub li.must{background:#FFF1F2;outline:2px dashed var(--red);outline-offset:-2px}
+.big .sub li.must>span{background:var(--red);font-size:13px}
+.big .sub li.must b em{font-style:normal;background:var(--red);color:#fff;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:2px 7px;margin-left:4px;vertical-align:1px;white-space:nowrap}
+.mustbox{margin-top:10px;background:#FFF1F2;border:2px dashed var(--red);border-radius:12px;padding:10px 12px}
+.mustbox>b{display:block;color:var(--red);font-size:14.5px;margin-bottom:4px}
+.mustbox>span{font-size:13px;color:var(--muted)}
+.jmp{font-weight:800;color:var(--red);white-space:nowrap}
+.deep{margin-top:26px;scroll-margin-top:90px}
+.ktabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kt{display:flex;align-items:center;gap:10px;border:2px solid color-mix(in srgb,var(--c) 30%,#fff);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;font:inherit;text-align:left;color:var(--navy)}
+.kt b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-size:18px}
+.kt span{font-weight:700;font-size:14.5px;line-height:1.25}
+.kt.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 10px 20px -12px var(--c)}
+.kt.on b{background:#fff;color:var(--c)}
+.kp{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:14px 16px;box-shadow:var(--shadow)}
+.kp-h p{margin:8px 0 10px;font-size:14px}
+.bcx{display:inline-block;font-size:12px;font-weight:800;color:#6B4FA0;background:#EFE9FA;border-radius:20px;padding:4px 10px}
+.kst{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kst li{display:flex;gap:10px;align-items:flex-start;background:color-mix(in srgb,var(--c) 6%,#fff);border-radius:12px;padding:10px 12px}
+.kst li>span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.kst li>div{flex:1;min-width:0}
+.kst li>div>b{display:block;font-size:15px;color:var(--navy);margin-bottom:3px}
+.kst p b{color:var(--c)}
+.kst p{margin:0;font-size:14px;line-height:1.5}
+.kst p.say{margin:2px 0 0}
+.m4{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.m4 span{border-radius:10px;padding:6px 8px;background:#fff;border-left:4px solid var(--c);font-size:12.5px;line-height:1.35}
+.m4 span b{display:block;font-size:13.5px;color:var(--c);margin:0}
+.kclose{margin-top:10px;border-radius:12px;padding:10px 14px;color:#fff;background:linear-gradient(110deg,var(--c),color-mix(in srgb,var(--c) 60%,#FFB443))}
+.kclose small{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;opacity:.9}
+.kclose p{margin:2px 0 0;font-weight:700;font-style:italic;font-size:15px;line-height:1.45}
+.st4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+.st4 span{background:var(--c);color:#fff;font-weight:800;font-size:13.5px;text-align:center;border-radius:10px;padding:8px 4px;white-space:nowrap}
+.obs{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:start}
+.obx{background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+.obx summary{list-style:none;cursor:pointer;padding:12px 40px 12px 14px;font-weight:800;font-size:15px;color:var(--navy);position:relative}
+.obx summary::-webkit-details-marker{display:none}
+.obx summary::after{content:"+";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:17px;line-height:1}
+.obx[open] summary::after{content:"–"}
+.obx dl{margin:0;padding:0 14px 12px;display:grid;grid-template-columns:auto 1fr;gap:6px 10px}
+.obx dt{font-size:11.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--c);padding-top:2px;white-space:nowrap}
+.obx dd{margin:0;font-size:14px;line-height:1.45}
+@media (max-width:640px){
+  .ktabs{grid-template-columns:1fr;gap:6px}
+  .kt{padding:8px 10px}
+  .kst,.obs{grid-template-columns:1fr}
+  .st4{grid-template-columns:1fr 1fr}
+  .kp{padding:12px}
+  .m4 span{font-size:12px}
+  .m4 span b{font-size:12.5px;white-space:nowrap}
+}
 </style>
 </head>
 <body>
@@ -801,7 +857,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       </div>
       <ul class="gx-pts">
         <li><i style="background:#C8102E">4</i><div><b>4 tuần thực chiến</b><span>Tháng 12 nước rút – học ít, làm nhiều</span></div></li>
-        <li><i style="background:#12807A">3·4</i><div><b>Tuần 3 &amp; 4: Trình bày để chốt</b><span>Trước – Trong – Sau buổi trình bày · kịch bản tải về</span></div></li>
+        <li><i style="background:#12807A">3·4</i><div><b>Tuần 3 &amp; 4: Trình bày để chốt</b><span>3 kịch bản trình bày · xử lý phản đối · kịch bản tải về</span></div></li>
       </ul>
     </div>
     <div class="gx-r">
@@ -873,9 +929,9 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       <div class="big focus" id="t2" style="--c:#E8590C">
         <div class="bh"><i>🎯</i><div><small>Trong buổi · Bước 7–9</small><b>TRÌNH BÀY &amp; CHỐT</b></div><span class="star">⭐ Trọng&nbsp;tâm</span></div>
         <ol class="sub">
-          <li><span>7</span><div><b>Trình bày</b>Nhắc mục tiêu khách, bảo vệ trước, 2 phương&nbsp;án</div></li>
+          <li><span>7</span><div><b>Trình bày</b>Chọn 1 trong 3 kịch bản, bảo vệ trước, 2 phương&nbsp;án</div></li>
           <li><span>8</span><div><b>Chốt thử</b>Nhiều cái “Có” nhỏ dẫn tới cái “Có”&nbsp;cuối</div></li>
-          <li><span>9</span><div><b>Xử lý băn khoăn</b>Hỏi điều khách lo, quay về mục&nbsp;tiêu</div></li>
+          <li><span>9</span><div><b>Xử lý phản đối</b>6 tình huống thường gặp, đi đủ 4&nbsp;bước</div></li>
         </ol>
       </div>
       <div class="big" id="t3" style="--c:#C8102E">
@@ -883,14 +939,16 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
         <ol class="sub">
           <li><span>✓</span><div><b>Khách đồng ý</b>Hoàn tất hồ sơ ngay, hẹn trao hợp&nbsp;đồng</div></li>
           <li><span>↻</span><div><b>Khách chưa quyết</b>Hẹn lại cụ thể trong 48&nbsp;giờ</div></li>
+          <li class="must"><span>🤝</span><div><b>Xin giới thiệu KHTN <em>Không thể quên</em></b>Trước khi rời nhà khách, kể cả khi khách chưa&nbsp;ký</div></li>
         </ol>
       </div>
     </div>
     <div class="fun">
       <div class="fun-h">Mục tiêu mỗi TVV / tuần</div>
-      <div class="fl" style="--w:100%;--c:#DCE7F3;color:#1D3557"><b>2</b>buổi KT SKTC</div>
-      <div class="fl" style="--w:80%;--c:#FFE1A3;color:#6B4500"><b>2</b>phương án mỗi khách</div>
-      <div class="fl" style="--w:62%;--c:#FFD3C2;color:#8A2E00"><b>1–2</b>buổi trình bày</div>
+      <div class="f15" aria-label="Phễu 15, 10, 5, 3, 1"><span>15</span><span>10</span><span class="on">5</span><span class="on">3</span><span class="on">1</span></div>
+      <p class="f15n">Phễu tuần 15 → 10 → 5 → 3 → 1. Tip 3·4 tập trung đoạn&nbsp;cuối.</p>
+      <div class="fl" style="--w:100%;--c:#DCE7F3;color:#1D3557"><b>5</b>cuộc gặp</div>
+      <div class="fl" style="--w:78%;--c:#FFD3C2;color:#8A2E00"><b>3</b>buổi trình bày</div>
       <div class="fgoal"><span class="ar">▼</span><div class="ring"><b>1</b><span>HĐ mục tiêu*</span></div></div>
       <p class="fn">* Dữ liệu Phễu chỉ để tham khảo, GA điều chỉnh theo thực tế, nhưng cần đủ số hoạt động để đạt mục tiêu.</p>
       <div class="mini3">
@@ -904,7 +962,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
   <div class="punch rowfit">Khách đã cùng đi từng bước <em>thì cái “Có” cuối đến rất nhẹ.</em></div>
   <div class="trailer">
     <div class="tr-ic">🎁</div>
-    <div class="tr-tx"><b>Kịch bản cho buổi trình bày</b><span class="rowfit">Xem hết 5 bí quyết để mở khóa file PDF ở phần 3.</span></div>
+    <div class="tr-tx"><b>3 kịch bản trình bày · 6 tình huống phản đối</b><span class="rowfit">Xem hết 5 bí quyết để mở khóa file PDF ở phần 3.</span></div>
     <a class="tr-btn" href="#tips" data-jump="tips">Xem 5 bí quyết →</a>
   </div>
   <div class="next"><button class="btn" data-go="2">Tiếp theo: Triển khai &amp; báo số →</button></div>
@@ -923,13 +981,14 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
 
   <div class="g-two">
     <div class="panel">
-      <div class="sec-t">5 việc mỗi tuần · phễu tuần</div>
+      <div class="sec-t">6 việc mỗi tuần · phễu 5 → 3 → 1</div>
       <ol class="five">
         <li style="--c:var(--navy)"><span>1</span><div><b>Chuẩn bị 2 phương án</b><small>Cho mỗi khách đã khám</small></div></li>
         <li style="--c:var(--teal)"><span>2</span><div><b>Xác nhận lịch trình bày</b><small>Nhắn trước 1 ngày</small></div></li>
-        <li style="--c:var(--rose)"><span>3</span><div><b>Trình bày &amp; chốt thử</b><small>1–2 buổi · khách tự chọn</small></div></li>
+        <li style="--c:var(--rose)"><span>3</span><div><b>Trình bày &amp; chốt thử</b><small>3 buổi · chọn 1 trong 3 kịch bản</small></div></li>
         <li style="--c:var(--red)"><span>4</span><div><b>Hoàn tất ngay</b><small>Hồ sơ đúng quy định · hẹn trao HĐ</small></div></li>
-        <li style="--c:var(--amber)"><span>5</span><div><b>Báo 1 dòng</b><small>Gặp 2/3 · KT SKTC 1/2 · Hẹn trình bày 1/1</small></div></li>
+        <li style="--c:var(--maroon)"><span>5</span><div><b>Xin giới thiệu KHTN</b><small>Trước khi rời nhà khách · không thể quên</small></div></li>
+        <li style="--c:var(--amber)"><span>6</span><div><b>Báo 1 dòng</b><small>Gặp 3/5 · Trình bày 2/3 · HĐ 1/1</small></div></li>
       </ol>
     </div>
     <div class="panel pk">
@@ -938,7 +997,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       <div class="role"><span style="background:var(--dred)">EXCO SALE/MOA<small>Gỡ case</small></span><p>Cùng TVV chuẩn bị 2 phương&nbsp;án</p></div>
       <div class="role"><span style="background:var(--teal)">EXCO TRAINING<small>Coach kỹ năng</small></span><p>Cho TVV đóng vai trình bày &amp;&nbsp;chốt</p></div>
       <div class="role"><span style="background:var(--navy)">MOA<small>Dẫn dắt JFW</small></span><p>Đi cùng buổi trình bày đầu&nbsp;tiên</p></div>
-      <div class="role"><span style="background:var(--amber);color:#3B2600">TVV<small>Thực thi</small></span><p>Chuẩn bị → trình&nbsp;bày → chốt · báo&nbsp;số</p></div>
+      <div class="role"><span style="background:var(--amber);color:#3B2600">TVV<small>Thực thi</small></span><p>Trình&nbsp;bày → chốt → xin giới thiệu · báo&nbsp;số</p></div>
     </div>
   </div>
 
@@ -953,12 +1012,12 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       <div class="gen-h">✍️ Tạo nhanh dòng báo số · gửi nhóm Zalo</div>
       <div class="gen-f g5">
         <label class="w2">Tên TVV<input id="bName" placeholder="VD: Lan" maxlength="40"></label>
-        <label>Gặp<input id="b1" type="number" inputmode="numeric" min="0" max="99" placeholder="2"></label>
-        <label>KT SKTC<input id="b2" type="number" inputmode="numeric" min="0" max="99" placeholder="1"></label>
-        <label>Hẹn trình bày<input id="b3" type="number" inputmode="numeric" min="0" max="99" placeholder="1"></label>
+        <label>Gặp<input id="b1" type="number" inputmode="numeric" min="0" max="99" placeholder="3"></label>
+        <label>Trình bày<input id="b2" type="number" inputmode="numeric" min="0" max="99" placeholder="2"></label>
+        <label>HĐ<input id="b3" type="number" inputmode="numeric" min="0" max="99" placeholder="1"></label>
       </div>
-      <div class="gen-o"><code id="bOut">TVV Lan | Gặp&nbsp;2/3 | KT&nbsp;SKTC&nbsp;1/2 | Hẹn&nbsp;trình&nbsp;bày&nbsp;1/1</code><button class="btn" type="button" id="bCopy">Sao chép</button></div>
-      <div class="gen-n">Số sau dấu “/” là mục tiêu tuần: 3 gặp · 2 KT&nbsp;SKTC · 1 hẹn trình&nbsp;bày.</div>
+      <div class="gen-o"><code id="bOut">TVV Lan | Gặp&nbsp;3/5 | Trình&nbsp;bày&nbsp;2/3&nbsp;|&#8288;&nbsp;HĐ&nbsp;1/1</code><button class="btn" type="button" id="bCopy">Sao chép</button></div>
+      <div class="gen-n">Số sau dấu “/” là mục tiêu tuần: 5 cuộc gặp · 3 buổi trình bày · 1&nbsp;HĐ.</div>
       <a class="bslink" href="../bao-so/?qr=1" target="_blank" rel="noopener">🔗 Link báo số riêng cho TVV/MOA – bấm để mở trang và tải mã QR gửi nhóm Zalo</a>
     </div>
   </div>
@@ -971,7 +1030,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
     <span class="hp" style="--c:#C2410C;--c2:#F59E0B">⭐ 5 bí quyết nhà&nbsp;nghề</span>
     <span class="hp" style="--c:#6B4FA0;--c2:#8E6FD1">🔓 Xem hết để mở&nbsp;khóa</span>
   </h2>
-  <p class="lede">5 bí quyết cho buổi trình bày. Xem đủ 5/5 là mở khóa kịch&nbsp;bản.</p>
+  <p class="lede">5 bí quyết cho buổi trình bày. Xem đủ 5/5 là mở khóa kịch bản. Bên dưới có 3 kịch bản Bước 7 và 6 tình huống phản&nbsp;đối.</p>
 
   <div class="prog"><div class="pbar"><i id="pFill"></i></div><span id="pTxt">Đã xem 0/5</span></div>
 
@@ -987,24 +1046,26 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
           <p class="say">“Mai em gặp anh/chị lúc … để trình bày 2 phương án như mình đã trao đổi. Nếu tiện, anh/chị mời cả chị/anh nhà cùng nghe&nbsp;nhé.”</p>
           <ul class="ck"><li>Gửi trước 1 ngày</li><li>Mang bảng khoảng trống hôm khám</li></ul>
         </div></details>
-      <details class="tip" data-k="3"><summary><span class="n">3</span><span class="tx"><b>Mở đầu bằng mục tiêu của khách.</b><small>Bảo vệ luôn đi trước.</small></span><span class="tool">TRONG · Nhịp 1–3</span></summary>
+      <details class="tip" data-k="3"><summary><span class="n">3</span><span class="tx"><b>Mở đầu bằng mục tiêu, trình bày theo 1 trong 3 kịch bản.</b><small>Bảo vệ luôn đi trước.</small></span><span class="tool">TRONG · 3 kịch bản</span></summary>
         <div class="tb">
           <p class="say">“Hôm trước anh/chị chia sẻ mục tiêu là … và lo nhất là … Hôm nay em mang 2 phương án để anh/chị&nbsp;chọn.”</p>
           <img class="tbimg" src="ill_pyr.svg" alt="Thứ tự giải pháp: Bảo vệ, Tiết kiệm, Đầu tư" loading="lazy">
-          <p class="hint">Rồi trình bày <b>2 phương án</b>: theo ngân sách khách và như cho chính&nbsp;mình.</p>
+          <p class="hint">Chọn kịch bản theo khách: <b>A</b> Tài khoản Đảm bảo · <b>B</b> Vòng tròn bảo vệ · <b>C</b> Di sản cho con. <a href="#k3" class="jmp">Xem 3 kịch bản ↓</a></p>
         </div></details>
       <details class="tip" data-k="4"><summary><span class="n">4</span><span class="tx"><b>Chốt bằng nhiều cái “Có” nhỏ.</b><small>Càng tự nhiên càng tốt.</small></span><span class="tool">TRONG · Nhịp 4–5</span></summary>
         <div class="tb">
           <ul class="ck"><li>“Phần bảo vệ này anh/chị thấy đã an tâm chưa ạ?”</li><li>“Mức phí này hợp với kế hoạch của mình chứ ạ?”</li></ul>
           <p class="say">“Giữa phương án 1 và phương án 2, anh/chị thích phương án nào&nbsp;hơn&nbsp;ạ?”</p>
-          <div class="sec-t" style="margin-top:6px">Khi khách còn băn khoăn</div>
-          <ul class="ck"><li><b>Suy nghĩ thêm:</b> hỏi “Anh/chị còn lo điều gì nhất?”</li><li><b>Lo về phí:</b> quay về phương án 1 theo ngân sách</li><li><b>Hỏi người nhà:</b> hẹn buổi có cả hai người</li></ul>
+          <p class="hint">Khách còn băn khoăn: đi đủ 4 bước <b>Đồng cảm → Hỏi lại → Giải đáp → Chốt lại</b>. <a href="#ob6" class="jmp">Xem 6 tình huống ↓</a></p>
         </div></details>
-      <details class="tip" data-k="5"><summary><span class="n">5</span><span class="tx"><b>Hoàn tất ngay, hẹn trao hợp đồng.</b><small>Chưa quyết thì hẹn lại 48 giờ.</small></span><span class="tool">SAU · Hoàn tất</span></summary>
+      <details class="tip" data-k="5"><summary><span class="n">5</span><span class="tx"><b>Hoàn tất ngay, xin giới thiệu trước khi về.</b><small>Chưa quyết thì hẹn lại 48 giờ.</small></span><span class="tool">SAU · Xin KHTN</span></summary>
         <div class="tb">
           <p class="say">“Cảm ơn anh/chị đã tin em. Mình hoàn tất hồ sơ luôn để quyền lợi bắt đầu sớm&nbsp;nhất&nbsp;nhé.”</p>
-          <ul class="ck"><li>Hồ sơ đúng quy định, nhắn cảm ơn trong ngày</li><li>Hẹn trao hợp đồng tận tay (Bước 10, xin giới thiệu)</li></ul>
+          <ul class="ck"><li>Hồ sơ đúng quy định, nhắn cảm ơn trong ngày</li><li>Hẹn trao hợp đồng tận tay (Bước 10)</li></ul>
           <p class="say">Chưa quyết: “Anh/chị cần thêm thông tin gì để quyết định ạ? Em gọi lại anh/chị lúc …&nbsp;nhé.”</p>
+          <div class="mustbox"><b>🤝 Không thể quên: xin giới thiệu trước khi rời nhà khách</b>
+          <p class="say">“Trong người thân, bạn bè, ai cũng đang lo cho gia đình như anh/chị? Anh/chị giới thiệu giúp em 3 người, cho em xin số Zalo và cho phép em nói là anh/chị giới thiệu&nbsp;nhé.”</p>
+          <span>Xin cả khi khách chưa ký. Ghi ngay vào danh sách KHTN, nối lại vòng 15 → 10 →&nbsp;5.</span></div>
         </div></details>
     </div>
 
@@ -1012,8 +1073,8 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       <img class="kit-ph" alt="Kịch bản Trước, Trong, Sau buổi trình bày" src="ill_kit.svg">
       <div class="kit-b" id="dl">
         <div class="kit-h">KỊCH BẢN TẢI VỀ</div>
-        <div class="kit-s">PDF 5 trang · in A4 hoặc đọc trên điện thoại</div>
-        <ol class="kit-l"><li>TRƯỚC: checklist chuẩn bị + 2 phương án</li><li>TRONG: kịch bản 5 nhịp &amp; chốt thử</li><li>SAU: hoàn tất · hẹn lại 48 giờ</li><li>Phụ lục: nhắc lại KT SKTC</li></ol>
+        <div class="kit-s">PDF 8 trang · in A4 hoặc đọc trên điện thoại</div>
+        <ol class="kit-l"><li>TRƯỚC: chuẩn bị · chọn kịch bản</li><li>TRONG: 5 nhịp + 3 kịch bản A, B, C</li><li>Xử lý phản đối: 6 tình huống</li><li>SAU: hoàn tất · xin giới thiệu</li></ol>
         <div class="kit-lock" id="kLock"><b>🔒 Còn <span id="kLeft">5</span> bí quyết nữa</b><span>Xem đủ 5 bí quyết bên cạnh để mở khóa.</span></div>
         <form class="dlf" id="dlForm" novalidate hidden>
           <div class="zf"><label for="inZalo">Số điện thoại Zalo của anh chị</label>
@@ -1027,7 +1088,96 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       </div>
     </aside>
   </div>
-  <div class="note">Nguồn định hướng: Thầy Jim, GAD Executive+ Sales Process (26/11/2026). Kịch bản là tài liệu triển khai của Team SCD, bổ trợ FNA của Công ty, không thay thế tài liệu huấn luyện chính&nbsp;thức.</div>
+  <div class="deep" id="k3">
+    <h2 class="hero2" aria-label="Bước 7, 3 kịch bản trình bày, chọn theo khách">
+      <span class="hp" style="--c:#C8102E;--c2:#FF5A72">🎤 Bước 7 · 3 kịch&nbsp;bản</span>
+      <span class="hp" style="--c:#1D3557;--c2:#2E7BEA">Chọn theo từng&nbsp;khách</span>
+    </h2>
+    <div class="ktabs" role="tablist">
+      <button type="button" class="kt on" role="tab" data-k="A" style="--c:#C8102E"><b>A</b><span>Tài khoản Đảm bảo</span></button>
+      <button type="button" class="kt" role="tab" data-k="B" style="--c:#E8590C"><b>B</b><span>Vòng tròn bảo vệ</span></button>
+      <button type="button" class="kt" role="tab" data-k="C" style="--c:#12807A"><b>C</b><span>Di sản cho con</span></button>
+    </div>
+
+    <div class="kp on" data-k="A" style="--c:#C8102E">
+      <div class="kp-h"><span class="bcx">Chuyên đề PE Bootcamp 1 · Bán BH giá&nbsp;trị&nbsp;lớn</span><p><b>Dùng khi:</b> khách thu nhập khá, đã có tiết kiệm hoặc đầu tư nhưng chưa có khoản bảo vệ bệnh hiểm nghèo đủ&nbsp;lớn.</p></div>
+      <ol class="kst">
+        <li><span>1</span><div><b>Hỏi &amp; ghi nhận</b><p class="say">“Trước khi nói về giải pháp, hiện gia đình mình đang có những tài khoản tài chính nào&nbsp;ạ?”</p></div></li>
+        <li><span>2</span><div><b>Vẽ 3 tài khoản</b><p>Tiết kiệm cho ngắn hạn · Đầu tư để sinh lời, có rủi ro · <b>Đảm bảo</b>: quan trọng nhất nhưng hay bị quên&nbsp;nhất.</p></div></li>
+        <li><span>3</span><div><b>Tảng băng chìm</b><p>Viện phí chỉ là phần nổi, khoảng 10–20%. Phần chìm là mất thu nhập, thuốc men, người thân nghỉ làm để chăm&nbsp;sóc.</p></div></li>
+        <li><span>4</span><div><b>Quy tắc 5X</b><p>Bảo vệ bệnh hiểm nghèo ít nhất 5 lần thu nhập năm. Thu nhập 54 triệu/tháng → khoảng 3,24&nbsp;tỷ.</p></div></li>
+      </ol>
+      <div class="kclose"><small>CÂU CHỐT</small><p>“Anh/chị muốn chuẩn bị khoảng 3,2 tỷ, hay tròn 5 tỷ để gia đình mình vẫn đi tiếp đúng kế hoạch&nbsp;ạ?”</p></div>
+    </div>
+
+    <div class="kp" data-k="B" style="--c:#E8590C" hidden>
+      <div class="kp-h"><span class="bcx">Chuyên đề PE Bootcamp 2 · Tối đa hóa giá&nbsp;trị&nbsp;bảo&nbsp;vệ</span><p><b>Dùng khi:</b> khách đã có bảo hiểm công ty hoặc hợp đồng cũ và nghĩ mình “đủ&nbsp;rồi”.</p></div>
+      <ol class="kst">
+        <li><span>1</span><div><b>Cỗ máy tạo ra tiền</b><p class="say">“Nếu nhà mình có cỗ máy mỗi năm tạo ra 600 triệu, anh/chị bảo vệ cỗ máy hay chỉ bảo vệ số tiền nó tạo ra? Thật ra anh/chị chính là cỗ máy&nbsp;đó.”</p></div></li>
+        <li><span>2</span><div><b>Vẽ 4 mảnh ghép</b>
+          <div class="m4">
+            <span style="--c:#C8102E"><b>Sinh mệnh</b>10 lần thu nhập năm</span>
+            <span style="--c:#A0522D"><b>Bệnh hiểm nghèo</b>5 lần thu nhập năm</span>
+            <span style="--c:#C98A00"><b>Tai nạn</b>≥ mức bảo vệ sinh mệnh</span>
+            <span style="--c:#E8590C"><b>Y tế / Nằm viện</b>Không đụng tiền tiết kiệm</span>
+          </div></div></li>
+        <li><span>3</span><div><b>Đối chiếu con số</b><p>Hỏi quyền lợi đang có của từng mảnh, rồi tính <b style="white-space:nowrap">Nhu cầu − Hiện có = Phần&nbsp;thiếu</b>.</p></div></li>
+      </ol>
+      <div class="kclose"><small>CÂU CHỐT</small><p>“Phương án 1 lấp ngay phần thiếu lớn nhất, phương án 2 lấp đủ cả 4 mảnh. Anh/chị chọn phương án nào&nbsp;ạ?”</p></div>
+    </div>
+
+    <div class="kp" data-k="C" style="--c:#12807A" hidden>
+      <div class="kp-h"><span class="bcx">Chuyên đề PE Bootcamp 3 · ILP &amp;&nbsp;di&nbsp;sản</span><p><b>Dùng khi:</b> khách có tích lũy, lo cho tương lai con, muốn tiền làm việc dài hạn cho thế hệ&nbsp;sau.</p></div>
+      <ol class="kst">
+        <li><span>1</span><div><b>Đổi góc nhìn</b><p class="say">“Phần lớn tiền của mình đang làm việc cho hôm nay. Anh/chị đã có phần tiền nào làm việc cho các con, kể cả khi mình không còn bên cạnh&nbsp;chưa?”</p></div></li>
+        <li><span>2</span><div><b>3 câu hỏi di sản</b><p>Để lại cho con điều gì? Vào lúc nào? Điều gì đảm bảo nó chắc chắn đến tay&nbsp;con?</p></div></li>
+        <li><span>3</span><div><b>Hai lớp trong một</b><p>Lớp bảo vệ có hiệu lực ngay, lớp tích lũy dài hạn qua quỹ đầu tư. Người nhận là con, ghi rõ từ&nbsp;đầu.</p></div></li>
+        <li><span>4</span><div><b>Nói rõ rủi ro</b><p>Phần đầu tư biến động theo thị trường, không cam kết lợi nhuận. Chỉ dùng số trên bảng minh họa chính&nbsp;thức.</p></div></li>
+      </ol>
+      <div class="kclose"><small>CÂU CHỐT</small><p>“Để di sản này bắt đầu từ năm nay, anh/chị muốn dành mức … hay … mỗi năm&nbsp;ạ?”</p></div>
+    </div>
+  </div>
+
+  <div class="deep" id="ob6">
+    <h2 class="hero2" aria-label="Bước 9, xử lý phản đối, 6 tình huống thường gặp">
+      <span class="hp" style="--c:#6B4FA0;--c2:#8E6FD1">🛡 Bước 9 · Xử lý phản&nbsp;đối</span>
+      <span class="hp" style="--c:#12807A;--c2:#1BC5B5">6 tình huống thường&nbsp;gặp</span>
+    </h2>
+    <div class="st4"><span style="--c:#1D3557">1 · Đồng cảm</span><span style="--c:#E8590C">2 · Hỏi lại</span><span style="--c:#12807A">3 · Giải đáp</span><span style="--c:#C8102E">4 · Chốt lại</span></div>
+    <div class="obs">
+      <details class="obx" style="--c:#1D3557"><summary>“Để anh/chị suy nghĩ thêm”</summary><dl>
+        <dt>Đồng cảm</dt><dd>“Dạ, việc quan trọng thì nên cân nhắc&nbsp;ạ.”</dd>
+        <dt>Hỏi lại</dt><dd>“Anh/chị đang cân nhắc nhất phần nào: quyền lợi, mức phí hay thời&nbsp;điểm?”</dd>
+        <dt>Giải đáp</dt><dd>Trả lời đúng phần đó, nhắc lại mục tiêu khách đã&nbsp;nói.</dd>
+        <dt>Chốt lại</dt><dd>“Phần đó ổn rồi thì mình bắt đầu với phương án …&nbsp;nhé?”</dd></dl></details>
+      <details class="obx" style="--c:#E8590C"><summary>“Phí cao quá / chưa có tiền”</summary><dl>
+        <dt>Đồng cảm</dt><dd>“Dạ, phí phải thoải mái thì mới duy trì lâu&nbsp;dài.”</dd>
+        <dt>Hỏi lại</dt><dd>“Mỗi tháng mức nào anh/chị thấy nhẹ nhàng&nbsp;ạ?”</dd>
+        <dt>Giải đáp</dt><dd>Quay về phương án 1, giữ phần bảo vệ chính. Phí theo tuổi chỉ tăng, rủi ro không hẹn&nbsp;trước.</dd>
+        <dt>Chốt lại</dt><dd>“Mình bắt đầu ở mức … trước, sau nâng dần&nbsp;nhé?”</dd></dl></details>
+      <details class="obx" style="--c:#12807A"><summary>“Công ty đã mua bảo hiểm rồi”</summary><dl>
+        <dt>Đồng cảm</dt><dd>“Tốt quá ạ, công ty mình quan tâm nhân&nbsp;viên.”</dd>
+        <dt>Hỏi lại</dt><dd>“Quyền lợi đó chi trả tối đa bao nhiêu? Nghỉ việc hay chuyển việc thì còn không&nbsp;ạ?”</dd>
+        <dt>Giải đáp</dt><dd>Đặt quyền lợi vào 4 mảnh ghép (Kịch bản B), chỉ ra mảnh còn&nbsp;thiếu.</dd>
+        <dt>Chốt lại</dt><dd>“Mình chỉ lấp phần còn thiếu thôi, anh/chị thấy hợp lý chứ&nbsp;ạ?”</dd></dl></details>
+      <details class="obx" style="--c:#C8102E"><summary>“Phải hỏi ý vợ/chồng đã”</summary><dl>
+        <dt>Đồng cảm</dt><dd>“Dạ đúng ạ, chuyện gia đình nên cùng&nbsp;quyết.”</dd>
+        <dt>Hỏi lại</dt><dd>“Theo anh/chị, chị/anh nhà sẽ quan tâm nhất điều&nbsp;gì?”</dd>
+        <dt>Giải đáp</dt><dd>Chuẩn bị đúng điểm đó cho buổi&nbsp;sau.</dd>
+        <dt>Chốt lại</dt><dd>“Tối mai em trình bày ngắn cho cả hai, lúc 8 giờ tiện không&nbsp;ạ?”</dd></dl></details>
+      <details class="obx" style="--c:#6B4FA0"><summary>“Sợ khi cần lại khó bồi thường”</summary><dl>
+        <dt>Đồng cảm</dt><dd>“Em hiểu, nhiều người cũng lo như&nbsp;vậy.”</dd>
+        <dt>Hỏi lại</dt><dd>“Anh/chị từng nghe trường hợp nào khiến mình lo&nbsp;ạ?”</dd>
+        <dt>Giải đáp</dt><dd>Kê khai trung thực từ đầu là chìa khóa. Em đồng hành khi làm hồ sơ quyền&nbsp;lợi.</dd>
+        <dt>Chốt lại</dt><dd>“Hôm nay mình kê khai thật kỹ để sau này yên tâm&nbsp;nhé?”</dd></dl></details>
+      <details class="obx" style="--c:#C98A00"><summary>“Đã có hợp đồng khác rồi”</summary><dl>
+        <dt>Đồng cảm</dt><dd>“Vậy anh/chị rất có ý thức bảo vệ gia&nbsp;đình.”</dd>
+        <dt>Hỏi lại</dt><dd>“Anh/chị cho em xem cùng hợp đồng đó được không&nbsp;ạ?”</dd>
+        <dt>Giải đáp</dt><dd>Đặt vào 4 mảnh ghép, chỉ bổ sung phần thiếu, không trùng&nbsp;lặp.</dd>
+        <dt>Chốt lại</dt><dd>“Phần thiếu này mình bổ sung theo phương án …&nbsp;nhé?”</dd></dl></details>
+    </div>
+  </div>
+  <div class="note">Nguồn định hướng: Thầy Jim, GAD Executive+ Sales Process (26/11/2026). Kịch bản và các tình huống là tài liệu triển khai của Team SCD, tổng hợp từ các chuyên đề PE Bootcamp 2026, bổ trợ FNA của Công ty, không thay thế tài liệu huấn luyện chính&nbsp;thức.</div>
   <div class="next"><button class="btn ghost" data-go="1">← Xem lại từ phần 1</button></div>
 </section>
 
@@ -1099,7 +1249,7 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
     setTimeout(function(){ var el=document.getElementById(a.dataset.jump); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); },350);
     send("click",{note:"trailer → 5 bí quyết"}); }); });
   /* chống rớt chữ: nối 2 chữ cuối bằng khoảng trắng không ngắt */
-  (function(){ var sel="main p,main li,main small,main .tx b,main .pc b,main h2.hero,main .tr-tx b,main .tr-tx span,main .gen-h,main .kit-lock span,main .role p,main .five b,main .say,main .ck li,main figcaption span,main .hint,main .pc em,main .five small";
+  (function(){ var sel="main dd,main p,main li,main small,main .tx b,main .pc b,main h2.hero,main .tr-tx b,main .tr-tx span,main .gen-h,main .kit-lock span,main .role p,main .five b,main .say,main .ck li,main figcaption span,main .hint,main .pc em,main .five small";
     document.querySelectorAll(sel).forEach(function(el){ var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),last=null,n; while(n=w.nextNode()){ if(n.textContent.trim()) last=n; }
       if(!last) return; var t=last.textContent, m=t.match(/^([\s\S]*\S)\s+(\S+\s*)$/); if(!m) return;
       var words=(el.textContent.trim().split(/\s+/)).length; if(words<4) return;
@@ -1107,9 +1257,9 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
   document.querySelectorAll(".bslink").forEach(function(a){ a.addEventListener("click",function(){
     send("download",{note:"mở trang báo số + tải QR"}); }); });
   /* báo 1 dòng */
-  var bIds=["b1","b2","b3"], bT=[3,2,1], bL=["Gặp","KT SKTC","Hẹn trình bày"], bOut=document.getElementById("bOut"), bName=document.getElementById("bName");
+  var bIds=["b1","b2","b3"], bT=[5,3,1], bL=["Gặp","Trình bày","HĐ"], bOut=document.getElementById("bOut"), bName=document.getElementById("bName");
   function bLine(){ var v=bIds.map(function(id){ var x=document.getElementById(id).value; return x===""?document.getElementById(id).placeholder:x; });
-    var n=bName.value.trim()||"Lan"; bOut.textContent="TVV "+n+v.map(function(x,i){return " | "+(bL[i]+" "+x+"/"+bT[i]).replace(/ /g,"\u00A0");}).join(""); }
+    var n=bName.value.trim()||"Lan"; bOut.textContent="TVV "+n+v.map(function(x,i){return (i===v.length-1?"\u00A0|\u2060\u00A0":" | ")+(bL[i]+" "+x+"/"+bT[i]).replace(/ /g,"\u00A0");}).join(""); }
   bIds.concat(["bName"]).forEach(function(id){ document.getElementById(id).addEventListener("input",bLine); });
   document.getElementById("bCopy").addEventListener("click",function(){ copyText(bOut.textContent); var b=this; b.textContent="✓ Đã chép"; setTimeout(function(){b.textContent="Sao chép";},1600); send("click",{note:"chép dòng báo số T3"}); });
   /* 5 bí quyết → mở khóa */
@@ -1122,6 +1272,13 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
     if(n>=5&&dlForm.hidden){ kLock.hidden=true; dlForm.hidden=false; if(!first){ dlForm.classList.add("unlock"); setTimeout(function(){ document.getElementById("dl").scrollIntoView({behavior:"smooth",block:"center"}); },450); send("done",{note:"xem đủ 5 bí quyết"}); } } }
   tips.forEach(function(t){ t.addEventListener("toggle",function(){ if(t.open&&seen.indexOf(t.dataset.k)<0){ seen.push(t.dataset.k); store(KEY_T,seen); renderSeen(false); } }); });
   renderSeen(true);
+  /* 3 kịch bản: tab */
+  document.querySelectorAll(".kt").forEach(function(b){ b.addEventListener("click",function(){
+    document.querySelectorAll(".kt").forEach(function(x){ x.classList.toggle("on",x===b); x.setAttribute("aria-selected",x===b?"true":"false"); });
+    document.querySelectorAll(".kp").forEach(function(p){ var on=p.dataset.k===b.dataset.k; p.hidden=!on; p.classList.toggle("on",on); });
+    send("click",{note:"kịch bản "+b.dataset.k}); }); });
+  document.querySelectorAll(".obx").forEach(function(d){ d.addEventListener("toggle",function(){ if(d.open) send("click",{note:"phản đối: "+d.querySelector("summary").textContent.trim()}); }); });
+  document.querySelectorAll(".jmp").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); var el=document.querySelector(a.getAttribute("href")); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }); });
   /* tải PDF: "sdt" = nhập số Zalo · "mo" = tải thẳng · "khoa" = tạm khóa (config.json) */
   var KEY_Z="s12_zalo", inZ=document.getElementById("inZalo"), zErr=document.getElementById("zErr"), zOk=document.getElementById("zOk");
   var savedZ=load(KEY_Z); if(savedZ&&inZ) inZ.value=savedZ;
