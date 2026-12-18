@@ -835,6 +835,58 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
   .m4 span{font-size:12px}
   .m4 span b{font-size:12.5px;white-space:nowrap}
 }
+/* Kịch bản theo mạch PDF */
+.kch{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px;position:sticky;top:64px;z-index:5;background:var(--bg,#FFFCF7);padding:6px 0}
+.kc{border:2px solid color-mix(in srgb,var(--c) 28%,#fff);background:#fff;border-radius:14px;padding:8px 4px;cursor:pointer;font:inherit;color:var(--navy);display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.15}
+.kc b{font-size:13px;color:var(--c)}.kc span{font-weight:800;font-size:14px}.kc small{font-size:11px;color:var(--muted)}
+.kc.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 10px 20px -12px var(--c)}
+.kc.on b,.kc.on small{color:#fff;opacity:.92}
+.kpn{background:#fff;border:1px solid var(--line);border-top:6px solid var(--c);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
+.kpt small{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--c);border-radius:20px;padding:4px 10px}
+.kpt h3{margin:8px 0 4px;font-size:21px;line-height:1.25;color:#14213D}
+.kpt p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.kbox{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.kbox h4{margin:0 0 6px;font-size:15.5px;color:var(--c)}
+.kbox .ck{margin:0}
+.kg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpick{display:grid;gap:8px}
+.kgo{text-align:left;font:inherit;cursor:pointer;background:color-mix(in srgb,var(--c) 7%,#fff);border:0;border-left:5px solid var(--c);border-radius:10px;padding:9px 12px;color:var(--ink,#1E2A3A)}
+.kgo b{display:block;color:var(--c);font-size:14.5px}.kgo span{font-size:13.5px}
+.kgo:after{content:"Xem kịch bản →";display:block;font-size:12px;font-weight:800;color:var(--c);margin-top:3px}
+.knext{display:block;width:100%;margin-top:12px;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;color:#fff;background:var(--c);cursor:pointer}
+.krows{display:flex;flex-direction:column;gap:8px;margin-bottom:10px}
+.krow{display:grid;grid-template-columns:172px 1fr;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 2px 8px rgba(20,33,61,.08)}
+.krow>b{background:var(--c);color:#fff;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.krow>div{padding:10px 12px}
+.krow p{margin:0;font-size:14.5px;line-height:1.5}
+.krow p.q{font-style:italic}.krow p.q+p.q{margin-top:4px}
+.krow p.cue{margin-top:5px;font-size:13.5px;color:var(--muted)}
+.krow p.cue:before{content:"→ "}
+.krow p b{color:var(--c);white-space:nowrap}
+.st4 span small{display:block;font-weight:600;font-size:11px;opacity:.9;white-space:normal}
+.kn{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.ksub{margin:16px 0 8px;font-weight:800;font-size:16px;color:#14213D}
+.kh{margin:8px 0 2px;font-size:19px;color:var(--c)}
+.ksb{margin:0 0 10px;color:var(--muted);font-size:14px}
+.kuse{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.kuse div{border:1.5px dashed var(--c);border-radius:10px;padding:8px 10px;font-size:13.5px}
+.kuse small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--c)}
+.kmust{background:#FFF1F2;border:2px solid var(--red);border-radius:14px;padding:12px 14px;margin-bottom:10px}
+.kmust h4{margin:0 0 6px;color:var(--red);font-size:15.5px}
+.kmust h4 em{font-style:normal;background:var(--red);color:#fff;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;border-radius:20px;padding:2px 8px;margin-left:4px;white-space:nowrap;vertical-align:2px}
+.kmini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kmini span{text-align:center;border-top:4px solid var(--c);background:#F7F8FA;border-radius:10px;padding:8px 4px;font-weight:700;font-size:13px}
+.kmini b{display:block;font-size:28px;color:var(--c);line-height:1.1}
+.m4 span{font-size:12.5px}
+@media (max-width:640px){
+  .kch{top:56px}.kc{padding:7px 2px}.kc span{font-size:12.5px}.kc small{font-size:10px}
+  .kpn{padding:12px}.kg2,.kuse{grid-template-columns:1fr}
+  .krow{grid-template-columns:1fr}.krow>b{justify-content:flex-start;padding:6px 12px;font-size:13px}
+  .kpt h3{font-size:19px}
+  .kmini span{font-size:12px;white-space:nowrap}
+  .m4{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+}
+@media (max-width:380px){.m4{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1088,93 +1140,168 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
       </div>
     </aside>
   </div>
-  <div class="deep" id="k3">
-    <h2 class="hero2" aria-label="Bước 7, 3 kịch bản trình bày, chọn theo khách">
-      <span class="hp" style="--c:#C8102E;--c2:#FF5A72">🎤 Bước 7 · 3 kịch&nbsp;bản</span>
-      <span class="hp" style="--c:#1D3557;--c2:#2E7BEA">Chọn theo từng&nbsp;khách</span>
+  <div class="deep kb" id="kb">
+    <h2 class="hero2" aria-label="Kịch bản trình bày để chốt, giống file PDF">
+      <span class="hp" style="--c:#C8102E;--c2:#FF5A72">📘 Kịch bản trình bày để&nbsp;chốt</span>
+      <span class="hp" style="--c:#1D3557;--c2:#2E7BEA">Đúng mạch file&nbsp;PDF</span>
     </h2>
-    <div class="ktabs" role="tablist">
-      <button type="button" class="kt on" role="tab" data-k="A" style="--c:#C8102E"><b>A</b><span>Tài khoản Đảm bảo</span></button>
-      <button type="button" class="kt" role="tab" data-k="B" style="--c:#E8590C"><b>B</b><span>Vòng tròn bảo vệ</span></button>
-      <button type="button" class="kt" role="tab" data-k="C" style="--c:#12807A"><b>C</b><span>Di sản cho con</span></button>
+    <div class="kch" role="tablist">
+      <button type="button" class="kc on" data-c="1" style="--c:#1D3557"><b>01</b><span>TRƯỚC</span><small>Chuẩn bị</small></button>
+      <button type="button" class="kc" data-c="2" style="--c:#E8590C"><b>02</b><span>TRONG</span><small>5 nhịp · A B C</small></button>
+      <button type="button" class="kc" data-c="3" style="--c:#6B4FA0"><b>03</b><span>PHẢN ĐỐI</span><small>6 tình huống</small></button>
+      <button type="button" class="kc" data-c="4" style="--c:#C8102E"><b>04</b><span>SAU</span><small>Xin giới thiệu</small></button>
     </div>
 
-    <div class="kp on" data-k="A" style="--c:#C8102E">
-      <div class="kp-h"><span class="bcx">Chuyên đề PE Bootcamp 1 · Bán BH giá&nbsp;trị&nbsp;lớn</span><p><b>Dùng khi:</b> khách thu nhập khá, đã có tiết kiệm hoặc đầu tư nhưng chưa có khoản bảo vệ bệnh hiểm nghèo đủ&nbsp;lớn.</p></div>
-      <ol class="kst">
-        <li><span>1</span><div><b>Hỏi &amp; ghi nhận</b><p class="say">“Trước khi nói về giải pháp, hiện gia đình mình đang có những tài khoản tài chính nào&nbsp;ạ?”</p></div></li>
-        <li><span>2</span><div><b>Vẽ 3 tài khoản</b><p>Tiết kiệm cho ngắn hạn · Đầu tư để sinh lời, có rủi ro · <b>Đảm bảo</b>: quan trọng nhất nhưng hay bị quên&nbsp;nhất.</p></div></li>
-        <li><span>3</span><div><b>Tảng băng chìm</b><p>Viện phí chỉ là phần nổi, khoảng 10–20%. Phần chìm là mất thu nhập, thuốc men, người thân nghỉ làm để chăm&nbsp;sóc.</p></div></li>
-        <li><span>4</span><div><b>Quy tắc 5X</b><p>Bảo vệ bệnh hiểm nghèo ít nhất 5 lần thu nhập năm. Thu nhập 54 triệu/tháng → khoảng 3,24&nbsp;tỷ.</p></div></li>
-      </ol>
-      <div class="kclose"><small>CÂU CHỐT</small><p>“Anh/chị muốn chuẩn bị khoảng 3,2 tỷ, hay tròn 5 tỷ để gia đình mình vẫn đi tiếp đúng kế hoạch&nbsp;ạ?”</p></div>
+    <!-- 01 TRƯỚC -->
+    <div class="kpn on" data-c="1" style="--c:#1D3557">
+      <div class="kpt"><small>01 · Trước buổi trình bày · Bước 6</small><h3>Chuẩn bị kỹ, buổi trình bày gọn</h3><p>Chuẩn bị xong trước 1 ngày. Mang theo bảng khoảng trống từ buổi&nbsp;khám.</p></div>
+      <div class="kbox" style="--c:#1D3557"><h4>Checklist chuẩn bị</h4>
+        <ul class="ck"><li>Xem lại mục tiêu và điều khách lo nhất (bảng khoảng trống)</li><li>Chọn <b>1 trong 3 kịch bản</b> hợp với khách (bảng bên dưới)</li><li>Minh họa bằng công cụ chính thức của Công ty, đủ 2 phương án</li><li>Biết rõ ai là người cùng quyết định trong gia đình</li><li>Mang giấy, bút để vừa nói vừa vẽ cho khách xem</li></ul></div>
+      <div class="kg2">
+        <div class="kbox" style="--c:#12807A"><h4>Phương án 1</h4><ul class="ck"><li>Theo ngân sách khách đưa ra</li><li>Lấp ngay khoảng trống lớn nhất</li></ul></div>
+        <div class="kbox" style="--c:#E8590C"><h4>Phương án 2</h4><ul class="ck"><li>Đủ mức bảo vệ theo nhu cầu</li><li>Phương án em chọn nếu là anh/chị</li></ul></div>
+      </div>
+      <div class="kbox" style="--c:#F4A300"><h4>Tin nhắn xác nhận (trước 1 ngày)</h4>
+        <p class="say">“Mai em gặp anh/chị lúc … để trình bày 2 phương án như mình đã trao đổi. Nếu tiện, anh/chị mời cả chị/anh nhà cùng nghe&nbsp;nhé.”</p></div>
+      <div class="kbox" style="--c:#6B4FA0"><h4>Chọn kịch bản theo khách</h4>
+        <div class="kpick">
+          <button type="button" class="kgo" data-k="A" style="--c:#C8102E"><b>A · Tài khoản Đảm bảo</b><span>Thu nhập khá, đã có tiết kiệm/đầu tư nhưng chưa có khoản bảo vệ bệnh hiểm nghèo đủ&nbsp;lớn</span></button>
+          <button type="button" class="kgo" data-k="B" style="--c:#E8590C"><b>B · Vòng tròn bảo vệ</b><span>Đã có ít nhiều bảo hiểm (công ty mua, hợp đồng cũ) và nghĩ mình “đủ&nbsp;rồi”</span></button>
+          <button type="button" class="kgo" data-k="C" style="--c:#12807A"><b>C · Di sản cho con</b><span>Có tích lũy, lo cho tương lai con, muốn tiền làm việc dài hạn cho thế hệ&nbsp;sau</span></button>
+        </div></div>
+      <button type="button" class="knext" data-c="2">Tiếp: 02 · Trong buổi trình bày →</button>
     </div>
 
-    <div class="kp" data-k="B" style="--c:#E8590C" hidden>
-      <div class="kp-h"><span class="bcx">Chuyên đề PE Bootcamp 2 · Tối đa hóa giá&nbsp;trị&nbsp;bảo&nbsp;vệ</span><p><b>Dùng khi:</b> khách đã có bảo hiểm công ty hoặc hợp đồng cũ và nghĩ mình “đủ&nbsp;rồi”.</p></div>
-      <ol class="kst">
-        <li><span>1</span><div><b>Cỗ máy tạo ra tiền</b><p class="say">“Nếu nhà mình có cỗ máy mỗi năm tạo ra 600 triệu, anh/chị bảo vệ cỗ máy hay chỉ bảo vệ số tiền nó tạo ra? Thật ra anh/chị chính là cỗ máy&nbsp;đó.”</p></div></li>
-        <li><span>2</span><div><b>Vẽ 4 mảnh ghép</b>
-          <div class="m4">
-            <span style="--c:#C8102E"><b>Sinh mệnh</b>10 lần thu nhập năm</span>
-            <span style="--c:#A0522D"><b>Bệnh hiểm nghèo</b>5 lần thu nhập năm</span>
-            <span style="--c:#C98A00"><b>Tai nạn</b>≥ mức bảo vệ sinh mệnh</span>
-            <span style="--c:#E8590C"><b>Y tế / Nằm viện</b>Không đụng tiền tiết kiệm</span>
-          </div></div></li>
-        <li><span>3</span><div><b>Đối chiếu con số</b><p>Hỏi quyền lợi đang có của từng mảnh, rồi tính <b style="white-space:nowrap">Nhu cầu − Hiện có = Phần&nbsp;thiếu</b>.</p></div></li>
-      </ol>
-      <div class="kclose"><small>CÂU CHỐT</small><p>“Phương án 1 lấp ngay phần thiếu lớn nhất, phương án 2 lấp đủ cả 4 mảnh. Anh/chị chọn phương án nào&nbsp;ạ?”</p></div>
+    <!-- 02 TRONG -->
+    <div class="kpn" data-c="2" style="--c:#E8590C" hidden id="k3">
+      <div class="kpt"><small>02 · Trong buổi trình bày · Bước 7–8–9</small><h3>5 nhịp trình bày &amp; chốt</h3><p>Nói ngắn, hỏi nhiều. Để khách tự chọn, không ép bán. Nhịp 2 dùng 1 trong 3 kịch bản bên&nbsp;dưới.</p></div>
+      <div class="krows">
+        <div class="krow" style="--c:#1D3557"><b>1 · Nhắc mục tiêu</b><div><p class="q">“Hôm trước anh/chị chia sẻ mục tiêu là … và lo nhất là … Hôm nay em mang 2 phương án để anh/chị&nbsp;chọn.”</p></div></div>
+        <div class="krow" style="--c:#C8102E"><b>2 · Trình bày giải&nbsp;pháp</b><div><p class="q">“Trước khi nói về con số, em xin cùng anh/chị nhìn lại bức tranh tài chính của gia đình&nbsp;mình.”</p><p class="cue">Chọn Kịch bản A, B hoặc C. Bảo vệ luôn đi&nbsp;trước.</p></div></div>
+        <div class="krow" style="--c:#12807A"><b>3 · Hai phương án</b><div><p class="q">“Phương án 1 theo đúng ngân sách anh/chị đưa ra. Phương án 2 là phương án em sẽ chọn nếu ở vị trí&nbsp;anh/chị.”</p></div></div>
+        <div class="krow" style="--c:#F4A300"><b>4 · Những cái “Có”&nbsp;nhỏ</b><div><p class="q">“Phần bảo vệ này anh/chị thấy đã an tâm chưa&nbsp;ạ?”</p><p class="q">“Mức phí này hợp với kế hoạch của mình chứ&nbsp;ạ?”</p></div></div>
+        <div class="krow" style="--c:#6B4FA0"><b>5 · Chốt thử</b><div><p class="q">“Giữa phương án 1 và phương án 2, anh/chị thích phương án nào hơn&nbsp;ạ?”</p><p class="cue">Khách còn băn khoăn: xem 6 tình huống ở mục&nbsp;03.</p></div></div>
+      </div>
+      <div class="kbox" style="--c:#14213D"><h4>Khung chung của cả 3 kịch bản</h4>
+        <div class="st4"><span style="--c:#1D3557">HỎI<small>Khách đang có gì</small></span><span style="--c:#E8590C">VẼ<small>Hình ảnh dễ nhớ</small></span><span style="--c:#C8102E">CON SỐ<small>Theo công thức</small></span><span style="--c:#12807A">CHỌN<small>Khách tự quyết</small></span></div>
+        <p class="kn">Không đọc thuộc lòng. Nắm ý từng nhịp, nói bằng lời của mình, dừng lại để khách trả&nbsp;lời.</p></div>
+
+      <div class="ksub">Nhịp 2 · Bước 7: chọn 1 trong 3 kịch&nbsp;bản</div>
+      <div class="ktabs" role="tablist">
+        <button type="button" class="kt on" role="tab" data-k="A" style="--c:#C8102E"><b>A</b><span>Tài khoản Đảm bảo</span></button>
+        <button type="button" class="kt" role="tab" data-k="B" style="--c:#E8590C"><b>B</b><span>Vòng tròn bảo vệ</span></button>
+        <button type="button" class="kt" role="tab" data-k="C" style="--c:#12807A"><b>C</b><span>Di sản cho con</span></button>
+      </div>
+
+      <div class="kp on" data-k="A" style="--c:#C8102E">
+        <span class="bcx">Nối PE Bootcamp 1 · Bán BH giá&nbsp;trị&nbsp;lớn</span>
+        <h4 class="kh">Tài khoản Đảm bảo</h4>
+        <p class="ksb">Vừa nói vừa vẽ 3 tài khoản. Dẫn khách tự thấy khoản bảo vệ bệnh hiểm nghèo là tài khoản quan trọng&nbsp;nhất.</p>
+        <div class="kuse"><div><small>DÙNG KHI</small>Khách thu nhập khá, đã có tiết kiệm hoặc đầu&nbsp;tư</div><div><small>CẦN MANG</small>Giấy, bút để vẽ · minh họa 2 phương&nbsp;án</div></div>
+        <div class="krows">
+          <div class="krow" style="--c:#1D3557"><b>1 · Hỏi &amp; ghi nhận</b><div><p class="q">“Trước khi nói về giải pháp, cho em hỏi: hiện gia đình mình đang có những tài khoản tài chính nào&nbsp;ạ?”</p><p class="cue">Dừng lại, ghi chú. Rồi ghi nhận: “Anh/chị là người biết lập kế hoạch, không phải ai cũng làm&nbsp;được.”</p></div></div>
+          <div class="krow" style="--c:#E8590C"><b>2 · Vẽ 3 tài khoản</b><div><p class="q">“Thường mình có 3 tài khoản: <b>Tiết kiệm</b> cho nhu cầu ngắn hạn, khẩn cấp. <b>Đầu tư</b> để tiền sinh sôi, nhưng có rủi ro. Và <b>Đảm bảo</b>, quan trọng nhất nhưng hay bị quên&nbsp;nhất.”</p><p class="cue">Nói chậm ở tài khoản thứ 3: “Tài khoản này không để kiếm tiền, mà để bảo vệ tất cả những gì anh/chị đã gầy&nbsp;dựng.”</p></div></div>
+          <div class="krow" style="--c:#C8102E"><b>3 · Tảng băng chìm</b><div><p class="q">“Viện phí chỉ là phần nổi, khoảng 10–20%. Phần chìm mới nặng: mất thu nhập, thuốc men, người thân nghỉ làm để chăm sóc, chi phí phục&nbsp;hồi.”</p><p class="cue">Khoản bảo vệ bệnh hiểm nghèo chi trả một lần khi được chẩn đoán, giúp gia đình trụ vững giai đoạn&nbsp;đó.</p></div></div>
+          <div class="krow" style="--c:#6B4FA0"><b>4 · Quy tắc 5X</b><div><p class="q">“Chuyên gia khuyến nghị mức bảo vệ bệnh hiểm nghèo ít nhất bằng <b>5 lần thu nhập năm</b>.”</p><p class="cue">Ví dụ: thu nhập 54 triệu/tháng → 5 × 54 triệu × 12 ≈ <b>3,24&nbsp;tỷ</b>.</p></div></div>
+        </div>
+        <div class="kclose"><small>CÂU CHỐT</small><p>“Anh/chị muốn chuẩn bị khoảng 3,2 tỷ, hay tròn 5 tỷ để gia đình mình vẫn đi tiếp đúng kế hoạch&nbsp;ạ?”</p></div>
+        <p class="kn">Nối 2 phương án: PA 1 ở mức khách chọn theo ngân sách, PA 2 ở mức đủ 5X. Khoản tiền này giúp: học phí cho con, điều trị tốt hơn, thay thế thu nhập khi phải nghỉ&nbsp;làm.</p>
+      </div>
+
+      <div class="kp" data-k="B" style="--c:#E8590C" hidden>
+        <span class="bcx">Nối PE Bootcamp 2 · Tối đa hóa giá&nbsp;trị&nbsp;bảo&nbsp;vệ</span>
+        <h4 class="kh">Vòng tròn bảo vệ 4 mảnh ghép</h4>
+        <p class="ksb">Kể chuyện “cỗ máy tạo ra tiền”, rồi cùng khách đặt quyền lợi đang có vào 4 mảnh ghép để thấy phần còn&nbsp;thiếu.</p>
+        <div class="kuse"><div><small>DÙNG KHI</small>Khách đã có bảo hiểm công ty hoặc hợp đồng cũ, nghĩ mình “đủ&nbsp;rồi”</div><div><small>CẦN MANG</small>Hình vòng tròn 4 mảnh ghép · số liệu từ buổi&nbsp;khám</div></div>
+        <div class="krows">
+          <div class="krow" style="--c:#1D3557"><b>1 · Cỗ máy tạo tiền</b><div><p class="q">“Nếu nhà mình có một cỗ máy mỗi năm tạo ra 600 triệu, anh/chị sẽ bảo vệ cỗ máy, hay chỉ bảo vệ số tiền nó tạo&nbsp;ra?”</p><p class="cue">Khách: “Bảo vệ cỗ máy.” TVV: “Thật ra anh/chị chính là cỗ máy&nbsp;đó.”</p></div></div>
+          <div class="krow" style="--c:#E8590C"><b>2 · Vẽ 4 mảnh ghép</b><div><p class="q">“Khi đủ 4 mảnh ghép, kế hoạch tài chính được bảo vệ vững chắc. Thiếu một mảnh, rủi ro có thể làm chệch mục tiêu của cả&nbsp;nhà.”</p>
+            <div class="m4">
+              <span style="--c:#C8102E"><b>Sinh mệnh</b>10 lần thu nhập năm: trả hết nợ, giữ nguồn sống cho gia&nbsp;đình</span>
+              <span style="--c:#A0522D"><b>Bệnh hiểm nghèo</b>5 lần thu nhập năm: thay thu nhập trong giai đoạn hồi&nbsp;phục</span>
+              <span style="--c:#C98A00"><b>Tai nạn</b>Bằng hoặc cao hơn số tiền bảo vệ sinh&nbsp;mệnh</span>
+              <span style="--c:#E8590C"><b>Y tế / Nằm viện</b>Hạn mức mỗi năm đủ để không phải dùng tiền tiết&nbsp;kiệm</span>
+            </div></div></div>
+          <div class="krow" style="--c:#C8102E"><b>3 · Đối chiếu con số</b><div><p class="q">“Nếu hôm nay anh/chị nhập viện, quyền lợi hiện có chi trả tối đa bao nhiêu một năm? Nếu bệnh nặng, công ty hỗ trợ thu nhập trong bao&nbsp;lâu?”</p><p class="cue">Ghi từng mảnh: <b style="white-space:normal">Nhu cầu −&nbsp;Quyền lợi hiện&nbsp;có =&nbsp;Phần&nbsp;thiếu</b>.</p></div></div>
+        </div>
+        <div class="kclose"><small>CÂU CHỐT</small><p>“Em đề xuất mình ưu tiên lấp mảnh … trước. Phương án 1 lấp ngay phần thiếu lớn nhất, phương án 2 lấp đủ cả 4 mảnh. Anh/chị chọn phương án nào&nbsp;ạ?”</p></div>
+      </div>
+
+      <div class="kp" data-k="C" style="--c:#12807A" hidden>
+        <span class="bcx">Nối PE Bootcamp 3 · ILP &amp;&nbsp;di&nbsp;sản</span>
+        <h4 class="kh">Chuyển đổi tư duy, để lại di sản</h4>
+        <p class="ksb">Dẫn khách từ “tiền làm việc cho hôm nay” sang “tiền làm việc cho thế hệ sau”, với kế hoạch vừa bảo vệ vừa tích lũy dài&nbsp;hạn.</p>
+        <div class="kuse"><div><small>DÙNG KHI</small>Khách có tích lũy, quan tâm tương lai con, tài sản để&nbsp;lại</div><div><small>CẦN MANG</small>Bảng minh họa chính thức của sản phẩm liên kết đầu&nbsp;tư</div></div>
+        <div class="krows">
+          <div class="krow" style="--c:#1D3557"><b>1 · Đổi góc nhìn</b><div><p class="q">“Phần lớn tiền của mình đang làm việc cho hôm nay. Anh/chị đã có phần tiền nào làm việc cho các con, kể cả khi mình không còn bên cạnh chưa&nbsp;ạ?”</p></div></div>
+          <div class="krow" style="--c:#12807A"><b>2 · 3 câu hỏi di sản</b><div><p class="q">“Anh/chị muốn để lại cho con điều gì? Vào lúc nào? Và điều gì đảm bảo nó chắc chắn đến tay&nbsp;con?”</p><p class="cue">Ghi lại đúng lời khách. Đây là mục tiêu để quay về khi&nbsp;chốt.</p></div></div>
+          <div class="krow" style="--c:#F4A300"><b>3 · Hai lớp trong một</b><div><p class="q">“Kế hoạch này có 2 lớp: lớp bảo vệ có hiệu lực ngay từ hôm nay, và lớp tích lũy dài hạn qua quỹ đầu tư. Người nhận là con, được ghi rõ từ&nbsp;đầu.”</p><p class="cue">Bảo vệ đi trước, tích lũy đi sau. Thời gian càng dài, kỷ luật càng quan&nbsp;trọng.</p></div></div>
+          <div class="krow" style="--c:#6B4FA0"><b>4 · Nói rõ rủi ro</b><div><p class="q">“Phần đầu tư thay đổi theo thị trường, không cam kết lợi nhuận. Vì vậy mình đi đường dài và chọn quỹ hợp với khẩu vị của&nbsp;anh/chị.”</p><p class="cue">Chỉ dùng số trên bảng minh họa chính thức, không hứa con&nbsp;số.</p></div></div>
+        </div>
+        <div class="kclose"><small>CÂU CHỐT</small><p>“Để di sản này bắt đầu từ năm nay, anh/chị muốn dành mức … hay … mỗi năm&nbsp;ạ?”</p></div>
+        <p class="kn">Nối 2 phương án: PA 1 giữ mức đóng thoải mái để duy trì lâu dài, PA 2 nâng lớp bảo vệ và thời gian tích lũy theo mục tiêu khách vừa&nbsp;nói.</p>
+      </div>
+      <button type="button" class="knext" data-c="3">Tiếp: 03 · Xử lý phản đối →</button>
     </div>
 
-    <div class="kp" data-k="C" style="--c:#12807A" hidden>
-      <div class="kp-h"><span class="bcx">Chuyên đề PE Bootcamp 3 · ILP &amp;&nbsp;di&nbsp;sản</span><p><b>Dùng khi:</b> khách có tích lũy, lo cho tương lai con, muốn tiền làm việc dài hạn cho thế hệ&nbsp;sau.</p></div>
-      <ol class="kst">
-        <li><span>1</span><div><b>Đổi góc nhìn</b><p class="say">“Phần lớn tiền của mình đang làm việc cho hôm nay. Anh/chị đã có phần tiền nào làm việc cho các con, kể cả khi mình không còn bên cạnh&nbsp;chưa?”</p></div></li>
-        <li><span>2</span><div><b>3 câu hỏi di sản</b><p>Để lại cho con điều gì? Vào lúc nào? Điều gì đảm bảo nó chắc chắn đến tay&nbsp;con?</p></div></li>
-        <li><span>3</span><div><b>Hai lớp trong một</b><p>Lớp bảo vệ có hiệu lực ngay, lớp tích lũy dài hạn qua quỹ đầu tư. Người nhận là con, ghi rõ từ&nbsp;đầu.</p></div></li>
-        <li><span>4</span><div><b>Nói rõ rủi ro</b><p>Phần đầu tư biến động theo thị trường, không cam kết lợi nhuận. Chỉ dùng số trên bảng minh họa chính&nbsp;thức.</p></div></li>
-      </ol>
-      <div class="kclose"><small>CÂU CHỐT</small><p>“Để di sản này bắt đầu từ năm nay, anh/chị muốn dành mức … hay … mỗi năm&nbsp;ạ?”</p></div>
+    <!-- 03 PHẢN ĐỐI -->
+    <div class="kpn" data-c="3" style="--c:#6B4FA0" hidden id="ob6">
+      <div class="kpt"><small>03 · Xử lý phản đối · Bước 9</small><h3>6 tình huống thường gặp khi chốt</h3><p>Phản đối là câu hỏi chưa được trả lời. Đi đủ 4 bước, không tranh&nbsp;luận.</p></div>
+      <div class="st4"><span style="--c:#1D3557">1 · ĐỒNG CẢM<small>Ghi nhận cảm xúc</small></span><span style="--c:#E8590C">2 · HỎI LẠI<small>Tìm lo lắng thật</small></span><span style="--c:#12807A">3 · GIẢI ĐÁP<small>Đúng điểm khách lo</small></span><span style="--c:#C8102E">4 · CHỐT LẠI<small>Mời khách chọn</small></span></div>
+      <div class="obs">
+        <details class="obx" style="--c:#1D3557"><summary>“Để anh/chị suy nghĩ thêm”</summary><dl>
+          <dt>Đồng cảm</dt><dd>“Dạ, việc quan trọng thì nên cân nhắc&nbsp;ạ.”</dd>
+          <dt>Hỏi lại</dt><dd>“Anh/chị đang cân nhắc nhất phần nào: quyền lợi, mức phí hay thời&nbsp;điểm?”</dd>
+          <dt>Giải đáp</dt><dd>Trả lời đúng phần đó, nhắc lại mục tiêu khách đã&nbsp;nói.</dd>
+          <dt>Chốt lại</dt><dd>“Phần đó ổn rồi thì mình bắt đầu với phương án …&nbsp;nhé?”</dd></dl></details>
+        <details class="obx" style="--c:#E8590C"><summary>“Phí cao quá / chưa có tiền”</summary><dl>
+          <dt>Đồng cảm</dt><dd>“Dạ, phí phải thoải mái thì mới duy trì lâu&nbsp;dài.”</dd>
+          <dt>Hỏi lại</dt><dd>“Mỗi tháng mức nào anh/chị thấy nhẹ nhàng&nbsp;ạ?”</dd>
+          <dt>Giải đáp</dt><dd>Quay về PA 1, giữ phần bảo vệ chính. Phí theo tuổi chỉ tăng, rủi ro không hẹn&nbsp;trước.</dd>
+          <dt>Chốt lại</dt><dd>“Mình bắt đầu ở mức … trước, sau nâng dần&nbsp;nhé?”</dd></dl></details>
+        <details class="obx" style="--c:#12807A"><summary>“Công ty đã mua bảo hiểm rồi”</summary><dl>
+          <dt>Đồng cảm</dt><dd>“Tốt quá ạ, công ty mình quan tâm nhân&nbsp;viên.”</dd>
+          <dt>Hỏi lại</dt><dd>“Quyền lợi đó chi trả tối đa bao nhiêu? Nghỉ việc hay chuyển việc thì còn không&nbsp;ạ?”</dd>
+          <dt>Giải đáp</dt><dd>Đặt quyền lợi vào 4 mảnh ghép (Kịch bản B), chỉ ra mảnh còn&nbsp;thiếu.</dd>
+          <dt>Chốt lại</dt><dd>“Mình chỉ lấp phần còn thiếu thôi, anh/chị thấy hợp lý chứ&nbsp;ạ?”</dd></dl></details>
+        <details class="obx" style="--c:#C8102E"><summary>“Phải hỏi ý vợ/chồng đã”</summary><dl>
+          <dt>Đồng cảm</dt><dd>“Dạ đúng ạ, chuyện gia đình nên cùng&nbsp;quyết.”</dd>
+          <dt>Hỏi lại</dt><dd>“Theo anh/chị, chị/anh nhà sẽ quan tâm nhất điều&nbsp;gì?”</dd>
+          <dt>Giải đáp</dt><dd>Chuẩn bị đúng điểm đó cho buổi&nbsp;sau.</dd>
+          <dt>Chốt lại</dt><dd>“Tối mai em trình bày ngắn cho cả hai, lúc 8 giờ tiện không&nbsp;ạ?”</dd></dl></details>
+        <details class="obx" style="--c:#6B4FA0"><summary>“Sợ khi cần lại khó bồi thường”</summary><dl>
+          <dt>Đồng cảm</dt><dd>“Em hiểu, nhiều người cũng lo như&nbsp;vậy.”</dd>
+          <dt>Hỏi lại</dt><dd>“Anh/chị từng nghe trường hợp nào khiến mình lo&nbsp;ạ?”</dd>
+          <dt>Giải đáp</dt><dd>Kê khai trung thực từ đầu là chìa khóa. Em đồng hành khi làm hồ sơ quyền&nbsp;lợi.</dd>
+          <dt>Chốt lại</dt><dd>“Hôm nay mình kê khai thật kỹ để sau này yên tâm&nbsp;nhé?”</dd></dl></details>
+        <details class="obx" style="--c:#C98A00"><summary>“Đã có hợp đồng khác rồi”</summary><dl>
+          <dt>Đồng cảm</dt><dd>“Vậy anh/chị rất có ý thức bảo vệ gia&nbsp;đình.”</dd>
+          <dt>Hỏi lại</dt><dd>“Anh/chị cho em xem cùng hợp đồng đó được không&nbsp;ạ?”</dd>
+          <dt>Giải đáp</dt><dd>Đặt vào 4 mảnh ghép, chỉ bổ sung phần thiếu, không trùng&nbsp;lặp.</dd>
+          <dt>Chốt lại</dt><dd>“Phần thiếu này mình bổ sung theo phương án …&nbsp;nhé?”</dd></dl></details>
+      </div>
+      <button type="button" class="knext" data-c="4">Tiếp: 04 · Sau buổi trình bày →</button>
     </div>
-  </div>
 
-  <div class="deep" id="ob6">
-    <h2 class="hero2" aria-label="Bước 9, xử lý phản đối, 6 tình huống thường gặp">
-      <span class="hp" style="--c:#6B4FA0;--c2:#8E6FD1">🛡 Bước 9 · Xử lý phản&nbsp;đối</span>
-      <span class="hp" style="--c:#12807A;--c2:#1BC5B5">6 tình huống thường&nbsp;gặp</span>
-    </h2>
-    <div class="st4"><span style="--c:#1D3557">1 · Đồng cảm</span><span style="--c:#E8590C">2 · Hỏi lại</span><span style="--c:#12807A">3 · Giải đáp</span><span style="--c:#C8102E">4 · Chốt lại</span></div>
-    <div class="obs">
-      <details class="obx" style="--c:#1D3557"><summary>“Để anh/chị suy nghĩ thêm”</summary><dl>
-        <dt>Đồng cảm</dt><dd>“Dạ, việc quan trọng thì nên cân nhắc&nbsp;ạ.”</dd>
-        <dt>Hỏi lại</dt><dd>“Anh/chị đang cân nhắc nhất phần nào: quyền lợi, mức phí hay thời&nbsp;điểm?”</dd>
-        <dt>Giải đáp</dt><dd>Trả lời đúng phần đó, nhắc lại mục tiêu khách đã&nbsp;nói.</dd>
-        <dt>Chốt lại</dt><dd>“Phần đó ổn rồi thì mình bắt đầu với phương án …&nbsp;nhé?”</dd></dl></details>
-      <details class="obx" style="--c:#E8590C"><summary>“Phí cao quá / chưa có tiền”</summary><dl>
-        <dt>Đồng cảm</dt><dd>“Dạ, phí phải thoải mái thì mới duy trì lâu&nbsp;dài.”</dd>
-        <dt>Hỏi lại</dt><dd>“Mỗi tháng mức nào anh/chị thấy nhẹ nhàng&nbsp;ạ?”</dd>
-        <dt>Giải đáp</dt><dd>Quay về phương án 1, giữ phần bảo vệ chính. Phí theo tuổi chỉ tăng, rủi ro không hẹn&nbsp;trước.</dd>
-        <dt>Chốt lại</dt><dd>“Mình bắt đầu ở mức … trước, sau nâng dần&nbsp;nhé?”</dd></dl></details>
-      <details class="obx" style="--c:#12807A"><summary>“Công ty đã mua bảo hiểm rồi”</summary><dl>
-        <dt>Đồng cảm</dt><dd>“Tốt quá ạ, công ty mình quan tâm nhân&nbsp;viên.”</dd>
-        <dt>Hỏi lại</dt><dd>“Quyền lợi đó chi trả tối đa bao nhiêu? Nghỉ việc hay chuyển việc thì còn không&nbsp;ạ?”</dd>
-        <dt>Giải đáp</dt><dd>Đặt quyền lợi vào 4 mảnh ghép (Kịch bản B), chỉ ra mảnh còn&nbsp;thiếu.</dd>
-        <dt>Chốt lại</dt><dd>“Mình chỉ lấp phần còn thiếu thôi, anh/chị thấy hợp lý chứ&nbsp;ạ?”</dd></dl></details>
-      <details class="obx" style="--c:#C8102E"><summary>“Phải hỏi ý vợ/chồng đã”</summary><dl>
-        <dt>Đồng cảm</dt><dd>“Dạ đúng ạ, chuyện gia đình nên cùng&nbsp;quyết.”</dd>
-        <dt>Hỏi lại</dt><dd>“Theo anh/chị, chị/anh nhà sẽ quan tâm nhất điều&nbsp;gì?”</dd>
-        <dt>Giải đáp</dt><dd>Chuẩn bị đúng điểm đó cho buổi&nbsp;sau.</dd>
-        <dt>Chốt lại</dt><dd>“Tối mai em trình bày ngắn cho cả hai, lúc 8 giờ tiện không&nbsp;ạ?”</dd></dl></details>
-      <details class="obx" style="--c:#6B4FA0"><summary>“Sợ khi cần lại khó bồi thường”</summary><dl>
-        <dt>Đồng cảm</dt><dd>“Em hiểu, nhiều người cũng lo như&nbsp;vậy.”</dd>
-        <dt>Hỏi lại</dt><dd>“Anh/chị từng nghe trường hợp nào khiến mình lo&nbsp;ạ?”</dd>
-        <dt>Giải đáp</dt><dd>Kê khai trung thực từ đầu là chìa khóa. Em đồng hành khi làm hồ sơ quyền&nbsp;lợi.</dd>
-        <dt>Chốt lại</dt><dd>“Hôm nay mình kê khai thật kỹ để sau này yên tâm&nbsp;nhé?”</dd></dl></details>
-      <details class="obx" style="--c:#C98A00"><summary>“Đã có hợp đồng khác rồi”</summary><dl>
-        <dt>Đồng cảm</dt><dd>“Vậy anh/chị rất có ý thức bảo vệ gia&nbsp;đình.”</dd>
-        <dt>Hỏi lại</dt><dd>“Anh/chị cho em xem cùng hợp đồng đó được không&nbsp;ạ?”</dd>
-        <dt>Giải đáp</dt><dd>Đặt vào 4 mảnh ghép, chỉ bổ sung phần thiếu, không trùng&nbsp;lặp.</dd>
-        <dt>Chốt lại</dt><dd>“Phần thiếu này mình bổ sung theo phương án …&nbsp;nhé?”</dd></dl></details>
+    <!-- 04 SAU -->
+    <div class="kpn" data-c="4" style="--c:#C8102E" hidden>
+      <div class="kpt"><small>04 · Sau buổi trình bày · Nối Bước 10</small><h3>Hoàn tất ngay, xin giới thiệu trước khi về</h3><p>Khách đồng ý thì hoàn tất trong buổi. Khách chưa quyết thì hẹn lại thật cụ thể. Dù kết quả thế nào cũng xin giới&nbsp;thiệu.</p></div>
+      <div class="kg2">
+        <div class="kbox" style="--c:#12807A"><h4>✓ Khách đồng ý</h4>
+          <p class="say">“Cảm ơn anh/chị đã tin em. Mình hoàn tất hồ sơ luôn để quyền lợi bắt đầu sớm nhất&nbsp;nhé.”</p>
+          <ul class="ck"><li>Hồ sơ đúng quy định, đủ chữ ký</li><li>Nhắn cảm ơn trong ngày</li><li>Hẹn ngày trao hợp đồng tận tay</li></ul></div>
+        <div class="kbox" style="--c:#E8590C"><h4>↻ Khách chưa quyết</h4>
+          <p class="say">“Anh/chị cần thêm thông tin gì để quyết định ạ? Em gọi lại anh/chị lúc …&nbsp;nhé.”</p>
+          <ul class="ck"><li>Hẹn lại giờ cụ thể trong 48 giờ</li><li>Ghi lại điều khách còn lo</li><li>Chuẩn bị câu trả lời cho buổi sau</li></ul></div>
+      </div>
+      <div class="kmust"><h4>🤝 Xin giới thiệu KHTN trước khi rời nhà khách <em>Không thể quên</em></h4>
+        <p class="say">“Anh/chị thấy buổi hôm nay có ích cho gia đình mình không ạ? Trong người thân, bạn bè, ai cũng đang lo cho gia đình như anh/chị? Anh/chị giới thiệu giúp em 3 người&nbsp;nhé.”</p>
+        <p class="say">“Anh/chị cho em xin số Zalo của … và cho phép em nói là anh/chị giới thiệu nhé. Em sẽ báo lại anh/chị sau khi liên&nbsp;hệ.”</p>
+        <ul class="ck"><li>Xin cả khi khách <b>chưa ký</b>: một buổi tư vấn tốt vẫn đáng được giới thiệu</li><li>Ghi ngay tên, số, mối quan hệ vào danh sách KHTN, nối lại vòng 15 → 10 → 5</li></ul></div>
+      <div class="kbox" style="--c:#F4A300"><h4>Báo số cuối ngày · mục tiêu mỗi TVV / tuần</h4>
+        <div class="kmini"><span style="--c:#1D3557"><b>5</b>Cuộc gặp</span><span style="--c:#E8590C"><b>3</b>Buổi trình bày</span><span style="--c:#C8102E"><b>1</b>Hợp đồng</span></div>
+        <p class="kn">Dữ liệu phễu chỉ để tham khảo, GA điều chỉnh theo thực tế, nhưng cần đủ số hoạt động để đạt mục&nbsp;tiêu.</p></div>
+      <button type="button" class="knext" data-c="1">↺ Xem lại từ 01 · Trước</button>
     </div>
   </div>
   <div class="note">Nguồn định hướng: Thầy Jim, GAD Executive+ Sales Process (26/11/2026). Kịch bản và các tình huống là tài liệu triển khai của Team SCD, tổng hợp từ các chuyên đề PE Bootcamp 2026, bổ trợ FNA của Công ty, không thay thế tài liệu huấn luyện chính&nbsp;thức.</div>
@@ -1278,7 +1405,14 @@ h2.hero{background:linear-gradient(92deg,var(--navy) 0%,#245E8C 55%,var(--teal) 
     document.querySelectorAll(".kp").forEach(function(p){ var on=p.dataset.k===b.dataset.k; p.hidden=!on; p.classList.toggle("on",on); });
     send("click",{note:"kịch bản "+b.dataset.k}); }); });
   document.querySelectorAll(".obx").forEach(function(d){ d.addEventListener("toggle",function(){ if(d.open) send("click",{note:"phản đối: "+d.querySelector("summary").textContent.trim()}); }); });
-  document.querySelectorAll(".jmp").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); var el=document.querySelector(a.getAttribute("href")); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); }); });
+  function kCh(c,scroll){ document.querySelectorAll(".kc").forEach(function(x){x.classList.toggle("on",x.dataset.c===String(c));});
+    document.querySelectorAll(".kpn").forEach(function(p){var on=p.dataset.c===String(c);p.hidden=!on;p.classList.toggle("on",on);});
+    if(scroll){var k=document.getElementById("kb"); if(k) k.scrollIntoView({behavior:"smooth",block:"start"});}
+    send("click",{note:"kịch bản chương "+c}); }
+  function kTab(k){ var b=document.querySelector('.kt[data-k="'+k+'"]'); if(b) b.click(); }
+  document.querySelectorAll(".kc,.knext").forEach(function(b){ b.addEventListener("click",function(){ kCh(b.dataset.c,true); }); });
+  document.querySelectorAll(".kgo").forEach(function(b){ b.addEventListener("click",function(){ kCh(2,false); kTab(b.dataset.k); var t=document.querySelector(".ktabs"); if(t) t.scrollIntoView({behavior:"smooth",block:"center"}); }); });
+  document.querySelectorAll(".jmp").forEach(function(a){ a.addEventListener("click",function(e){ e.preventDefault(); var id=a.getAttribute("href"); kCh(id==="#ob6"?3:2,true); }); });
   /* tải PDF: "sdt" = nhập số Zalo · "mo" = tải thẳng · "khoa" = tạm khóa (config.json) */
   var KEY_Z="s12_zalo", inZ=document.getElementById("inZalo"), zErr=document.getElementById("zErr"), zOk=document.getElementById("zOk");
   var savedZ=load(KEY_Z); if(savedZ&&inZ) inZ.value=savedZ;
