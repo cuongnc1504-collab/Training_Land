@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xây Hệ thống Bán hàng 12 bước · Template GA · Team SCD</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14213D">
+<meta property="og:title" content="Xây Hệ thống Bán hàng 12 bước cho GA"><meta property="og:description" content="Template 5 thành phần: Tên · Quy trình · Công cụ · Kịch bản · Tiêu chuẩn — nhập và xuất PDF.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700&display=swap">
+<style>:root{--navy:#14213D;--ink:#1E2A3A;--muted:#5B6576;--line:#E9E2D6;--bg:#FBF6EF;--red:#C8102E;--shadow:0 10px 28px -16px rgba(20,33,61,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.55;padding-bottom:84px}
+a{color:var(--red)}
+button{font:inherit;cursor:pointer}
+/* top */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,252,247,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tb{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px;padding:0 14px}
+.brand{font-weight:800;font-size:14.5px;color:var(--navy);text-decoration:none;white-space:nowrap}
+.brand b{color:var(--red)}
+.tb a.lk{font-size:12.5px;font-weight:700;text-decoration:none;white-space:nowrap}
+.stepper{max-width:1200px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:none}
+.stepper::-webkit-scrollbar{display:none}
+.stp{flex:1 0 auto;display:flex;align-items:center;gap:5px;border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:3px 10px 3px 3px;font-size:12px;font-weight:700;color:var(--muted)}
+.stp b{width:22px;height:22px;border-radius:50%;background:#EEF1F5;display:grid;place-items:center;font-size:11.5px;color:var(--navy)}
+.stp.done{border-color:#BFE3DA;color:#12807A}.stp.done b{background:#12807A;color:#fff}
+.stp.on{background:linear-gradient(120deg,#C8102E,#E8590C);border-color:transparent;color:#fff}.stp.on b{background:#fff;color:var(--red)}
+.prog{height:3px;background:#F0E9DE}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#12807A,#E8590C,#C8102E);transition:width .5s}
+/* layout */
+.main{max-width:1200px;margin:0 auto;padding:16px 14px;display:grid;grid-template-columns:1fr;gap:20px}
+.side{display:none}
+#screen{min-width:0}
+/* intro */
+.intro{background:radial-gradient(500px 300px at 110% -10%,rgba(232,89,12,.55),transparent 60%),radial-gradient(500px 340px at -10% 110%,rgba(18,128,122,.5),transparent 60%),linear-gradient(150deg,#14213D,#1D3557 55%,#7A1023);color:#fff;border-radius:20px;padding:22px 18px;box-shadow:var(--shadow)}
+.intro .k{font-size:11px;font-weight:800;letter-spacing:.12em;color:#FFD27A}
+.intro h1{font-size:28px;line-height:1.15;font-weight:900;margin:8px 0}
+.intro h1 em{font-style:normal;background:linear-gradient(90deg,#FFB443,#FF5A72);-webkit-background-clip:text;color:transparent}
+.intro p{opacity:.93;font-size:14.5px}
+.intro .c5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:14px 0}
+.intro .c5 div{background:#fff;color:var(--ink);border-radius:12px;padding:8px 4px;text-align:center;border-top:4px solid var(--c)}
+.intro .c5 b{display:grid;place-items:center;width:24px;height:24px;margin:0 auto 3px;border-radius:50%;background:var(--c);color:#fff;font-size:12.5px}
+.intro .c5 span{display:block;font-weight:800;font-size:12.5px;color:var(--c)}
+.intro .c5 small{display:block;font-size:10.5px;color:var(--muted);line-height:1.25}
+.quote{font-style:italic;font-weight:700;font-size:15px;border-left:4px solid #FFB443;padding-left:10px}
+.quote small{display:block;font-style:normal;font-weight:600;font-size:11.5px;opacity:.8}
+/* forms */
+.form,.scard{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;margin-top:12px}
+label{display:block;font-weight:700;font-size:13.5px;color:var(--navy);margin:12px 0 5px}
+input,select,textarea{display:block;width:100%;font:inherit;font-size:15.5px;border:1.5px solid var(--line);border-radius:12px;padding:9px 11px;margin-top:4px;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#E8590C;box-shadow:0 0 0 3px rgba(232,89,12,.15)}
+label input,label select{margin-top:5px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0 8px}
+.g2 label,.g3 label{margin-top:10px}
+.sw{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.sw input{width:20px;height:20px;margin:0;flex:none;accent-color:#C8102E}
+.small{font-size:12.5px;color:var(--muted);margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 11px;font-size:13.5px;font-weight:600;color:var(--ink);text-align:left;line-height:1.35;transition:.15s}
+.chip small{display:block;font-size:11.5px;color:var(--muted);font-weight:500}
+.chip i{font-style:normal;color:var(--muted);font-weight:600;font-size:12px}
+.chip.on{background:linear-gradient(120deg,#FFF1E6,#FFE3E8);border-color:#E8590C;color:#8A2E00;box-shadow:0 6px 14px -10px #E8590C}
+.chip.on small,.chip.on i{color:#8A2E00}
+.cust{margin-top:8px}
+.namebox{margin-top:10px;background:#14213D;color:#FFD27A;border-radius:12px;padding:10px 12px;font-size:15px}
+.namebox b{color:#fff}
+/* screen head */
+.sc-h{display:flex;gap:12px;align-items:center}
+.sc-n{flex:none;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#C8102E,#E8590C);color:#fff;font-weight:900;font-size:24px;display:grid;place-items:center;box-shadow:0 10px 18px -10px #C8102E}
+.sc-h small{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:var(--red);text-transform:uppercase}
+.sc-h h2{font-size:22px;line-height:1.2;color:var(--navy);font-weight:900}
+.sc-h p{font-size:13.5px;color:var(--muted)}
+.rule{margin:12px 0 4px;background:#EEF6F4;border:1px solid #CBE6DF;border-radius:14px;padding:10px 12px;font-size:14px}
+.rule b{display:block;color:#12807A;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.why{font-size:13.5px;color:var(--muted)}
+.tip{border:0;background:#FFF4D6;color:#8A5A00;border-radius:20px;padding:2px 10px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:1px}
+.tip.sm{padding:1px 8px;font-size:11.5px}
+.hint{background:#FFF8E6;border:1px dashed #F4A300;border-radius:12px;padding:9px 12px;font-size:13.5px;margin:6px 0}
+.tools-row{display:flex;gap:6px;align-items:center;margin:10px 0 2px}
+.tools-row .tip{margin-left:0;padding:5px 11px}
+.ghost{border:1.5px solid var(--line);background:#fff;border-radius:20px;padding:4px 11px;font-size:12.5px;font-weight:700;color:var(--navy)}
+.cheer{margin-top:16px;background:linear-gradient(120deg,#14213D,#1D3557);color:#fff;border-radius:14px;padding:11px 14px;font-weight:600;font-size:14px}
+/* phase block */
+.phb{margin-top:12px;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:10px 12px;background:#fff;box-shadow:var(--shadow)}
+.phb-h{font-size:15.5px;color:var(--c)}
+.phb-h small{display:block;color:var(--muted);font-weight:600;font-size:12px}
+.phb label{margin-top:8px}
+.srow,.trow{display:flex;flex-direction:column;gap:6px;border-top:1px dashed var(--line);margin-top:10px;padding-top:10px}
+.srow b,.trow b{font-size:14px;color:var(--navy)}
+.srow small,.trow small{display:block;font-size:12px;color:var(--muted)}
+.srow .chip,.trow .chip{padding:5px 9px;font-size:12.5px}
+.focus{margin-top:12px;background:#FFF1F2;border:2px dashed var(--red);border-radius:14px;padding:10px 12px;font-size:14px}
+.focus b{display:block;color:var(--red);margin-bottom:4px}
+.focus a{display:block;font-weight:700;text-decoration:none;padding:3px 0}
+.krow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
+.krow.on{background:linear-gradient(90deg,#FFF6E5,transparent);border-radius:8px}
+.kc{flex:1 1 200px;display:flex;gap:8px;align-items:flex-start;margin:0;font-weight:600}
+.kc input{width:20px;height:20px;flex:none;margin:1px 0 0;accent-color:#C8102E}
+.kc b{font-size:13.5px;color:var(--navy);font-weight:700}
+.see{border:1px solid var(--line);background:#fff;border-radius:10px;padding:3px 9px;font-size:12px;font-weight:700;color:var(--navy)}
+.krow q{flex:1 1 100%;display:block;font-style:italic;font-size:13.5px;background:#FFF6E5;border-left:4px solid #F4A300;border-radius:0 10px 10px 0;padding:7px 10px;quotes:"“" "”"}
+.krow q:before{content:open-quote}.krow q:after{content:close-quote}
+.mini{font-size:12.5px;color:var(--muted)}
+.mini textarea{font-size:14px}
+.h3{font-size:17px;color:var(--navy);margin:18px 0 0}
+.stdg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.std{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 10px;box-shadow:var(--shadow)}
+.std span{display:block;font-size:13px}
+.std input{font-size:22px;font-weight:900;text-align:center;padding:5px;color:var(--red)}
+.std small{display:block;text-align:center;font-weight:600;font-size:11.5px;color:var(--muted);margin-top:3px}
+.std .tot{display:block;text-align:center;font-size:12.5px;color:#12807A;margin-top:2px}
+.conv{margin-top:8px;font-size:13px;color:var(--muted);background:#F4F6F9;border-radius:12px;padding:8px 10px}
+.conv b{color:var(--navy)}
+/* finish */
+.fin-h{display:flex;gap:12px;align-items:center;background:linear-gradient(120deg,#12807A,#1BC5B5);color:#fff;border-radius:18px;padding:16px;font-size:34px}
+.fin-h h2{font-size:21px;line-height:1.2}
+.fin-h p{font-size:14px;opacity:.95}
+.fin-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:11px 16px;font-weight:800;font-size:15px;background:linear-gradient(120deg,#C8102E,#E8590C);color:#fff;box-shadow:0 10px 20px -12px #C8102E;text-decoration:none}
+.btn.ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.6}
+.nexts{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px}
+.nexts ol{margin:6px 0 0 18px}
+.docwrap{margin-top:14px;font-size:9.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(255,252,247,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px)}
+.nav-in{max-width:1200px;margin:0 auto;display:flex;gap:8px;padding:10px 14px}
+.nav .btn{flex:1}
+#prev{flex:0 0 auto}
+.reset{display:block;margin:20px auto 0;border:0;background:none;color:var(--muted);font-size:12.5px;text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#14213D;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;transition:.3s;z-index:40;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* gate */
+.gate{position:fixed;inset:0;z-index:60;background:radial-gradient(600px 400px at 100% 0,rgba(232,89,12,.6),transparent 60%),linear-gradient(150deg,#14213D,#1D3557 60%,#7A1023);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.gate-c{background:#fff;border-radius:22px;max-width:420px;width:100%;overflow:hidden;box-shadow:0 30px 80px -24px rgba(0,0,0,.6)}
+.gate-h{padding:22px 22px 16px;text-align:center;background:linear-gradient(135deg,#C8102E,#E8590C);color:#fff}
+.gate-h .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:#FFE3A3}
+.gate-h h2{font-size:21px;font-weight:900;margin:6px 0 4px}
+.gate-h p{font-size:13.5px;opacity:.95}
+.gate form{padding:14px 22px 20px}
+.gate .err{color:var(--red);font-size:13px;min-height:18px}
+.gate .btn{width:100%;margin-top:6px}
+.gate .pv{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+
+/* ===== document (preview + pdf) ===== */
+.doc{background:#fff;color:#1E2A3A;font-size:1em;line-height:1.45;padding:2.2em 2.2em 1.6em}
+.d-top{display:flex;justify-content:space-between;gap:1.6em;align-items:flex-start;background:linear-gradient(135deg,#14213D,#1D3557 55%,#7A1023);color:#fff;border-radius:1.2em;padding:1.6em 1.8em;margin-bottom:1.4em}
+.d-top small{font-size:.85em;font-weight:800;letter-spacing:.14em;color:#FFD27A}
+.d-top h1{font-size:2.1em;line-height:1.15;font-weight:900;margin:.25em 0}
+.d-top p{font-size:1.05em;opacity:.92}
+.d-stage{flex:none;text-align:center;background:#fff;color:#C8102E;border-radius:1em;padding:.7em 1em}
+.d-stage b{display:block;font-size:1.3em}
+.d-stage span{font-size:.85em;color:#5B6576;font-weight:700}
+.d-sec{border:1px solid #E9E2D6;border-left:.45em solid var(--c);border-radius:1em;margin-bottom:1.1em;overflow:hidden}
+.d-h{display:flex;align-items:center;gap:.7em;background:#F6F4F0;padding:.6em 1.1em;border-bottom:1px solid #EEE7DC}
+.d-h span{width:1.9em;height:1.9em;border-radius:50%;background:var(--c);color:#fff;font-weight:900;display:grid;place-items:center;font-size:1.05em}
+.d-h b{font-size:1.35em;color:var(--c)}
+.d-b{padding:.8em 1.2em 1em;font-size:1.02em}
+.d-b p{margin:.25em 0}
+.d-name{font-size:1.35em;font-weight:900;color:#14213D}
+.d-t{width:100%;border-collapse:collapse;font-size:.98em}
+.d-t th{background:#14213D;color:#fff;text-align:left;padding:.45em .7em;font-size:.92em}
+.d-t td{padding:.4em .7em;border-bottom:1px solid #EEE7DC;vertical-align:top}
+.d-ph{border-left:.35em solid var(--c);background:#FAF8F4;width:34%}
+.d-ph b{display:block;color:var(--c)}
+.d-ph small{display:block;color:#5B6576;font-size:.88em;line-height:1.35}
+.d-st{white-space:nowrap;width:1%}
+.d-t tr.fx td:not(.d-ph){background:#FFF1F2}
+.d-t em{font-style:normal;font-weight:800;color:#C8102E;font-size:.9em}
+.d-loop{font-size:.92em;color:#C8102E;font-weight:700;margin-top:.5em!important}
+.d-cols{display:grid;grid-template-columns:1fr 1fr;gap:.7em}
+.d-col{border-top:.3em solid var(--c);background:#FAFAFB;border-radius:.7em;padding:.6em .8em}
+.d-col b{color:var(--c)}
+.d-col p{font-size:.95em}
+.d-col .need{color:#8A2E00}
+.mut{color:#8a93a3}
+.d-x{font-size:.95em;margin-top:.6em!important}
+.d-k{border-left:.3em solid var(--c);padding:.2em .8em;margin-bottom:.6em}
+.d-k b{color:var(--c)}
+.d-k ul{margin:.2em 0 0 1.2em;font-size:.95em}
+.d-k li{margin:.15em 0}
+.d-k i{font-weight:700;color:#14213D}
+.d-std{display:grid;grid-template-columns:repeat(6,1fr);gap:.5em}
+.d-std div{text-align:center;border-top:.3em solid #B8892A;background:#FFF8E6;border-radius:.7em;padding:.5em .2em}
+.d-std b{display:block;font-size:1.7em;font-weight:900;color:#14213D;line-height:1.1}
+.d-std span{display:block;font-size:.85em;font-weight:700}
+.d-std small{display:block;font-size:.8em;color:#12807A;font-weight:700}
+.cad td:first-child{font-weight:700;width:28%}
+.d-t.pr{table-layout:fixed}
+.d-focus{border:2px dashed #C8102E;background:#FFF5F6;border-radius:1em;padding:.9em 1.2em;margin-bottom:1.1em}
+.d-focus>b{color:#C8102E;font-size:1.2em}
+.d-focus>div{display:flex;gap:.9em;margin-top:.6em}
+.d-focus span{flex:none;background:#C8102E;color:#fff;font-weight:800;border-radius:.6em;padding:.3em .6em;height:fit-content;font-size:.95em}
+.d-focus p b{display:block;color:#14213D}
+.d-focus p i{display:block;font-style:normal;color:#8A2E00;font-weight:600;font-size:.95em;margin-top:.15em}
+.d-sign{border:1px solid #E9E2D6;border-left:.45em solid #14213D;border-radius:1em;margin-bottom:1.1em;overflow:hidden}
+.d-sign .d-h b{color:#14213D}.d-sign .d-h span{background:#14213D}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin-top:1.2em}
+.sg div{border-bottom:1px dashed #8a93a3;padding-bottom:2.6em;position:relative}
+.sg b{display:block;font-size:.9em;color:#5B6576}
+.sg span{font-weight:700}
+.html2pdf__page-break{height:0}
+.docwrap .html2pdf__page-break{border-top:2px dashed #E9E2D6;margin:1.2em 0}
+.d-foot{display:flex;justify-content:space-between;gap:1.4em;font-size:.82em;color:#8a93a3;border-top:1px solid #E9E2D6;padding-top:.7em;margin-top:.4em}
+.d-foot b{color:#C8102E;font-style:italic;white-space:nowrap}
+.pdfhold{position:fixed;left:-10000px;top:0;width:794px;font-size:10.6px;background:#fff}
+@media (max-width:640px){
+  .intro h1{font-size:25px}
+  .intro .c5 small{display:none}.intro .c5 span{font-size:11.5px;white-space:nowrap}
+  .g3{grid-template-columns:1fr 1fr}
+  .tb a.lk span{display:none}
+  .stp span{display:none}.stp.on span{display:inline}
+  .stp{flex:0 0 auto;padding:3px}.stp.on{padding:3px 10px 3px 3px}
+}
+@media (min-width:980px){
+  body{font-size:16px}
+  .tb{padding:0 24px;height:52px}.brand{font-size:16px}
+  .stepper{padding:4px 24px 8px}
+  .main{grid-template-columns:minmax(0,1fr) 460px;padding:22px 24px;align-items:start}
+  .side{display:block;position:sticky;top:120px}
+  .side h4{font-size:12px;letter-spacing:.1em;color:var(--muted);margin-bottom:6px}
+  .side .docwrap{margin-top:0;font-size:8.6px;max-height:calc(100vh - 140px);overflow:auto}
+  .intro{padding:30px 28px}.intro h1{font-size:36px}
+  .srow,.trow{flex-direction:row;align-items:center;justify-content:space-between}
+  .srow>div,.trow>div{flex:1;min-width:0}
+  .stdg{grid-template-columns:repeat(3,1fr)}
+  .nav-in{padding:10px 24px}
+  #docM{display:none}
+}
+@media print{
+  body{padding:0;background:#fff}
+  .top,.nav,.side,.gate,#screen>*:not(.fin),.fin>*:not(.docwrap),.reset,.toast{display:none!important}
+  .main{display:block;padding:0}
+  .docwrap{display:block!important;border:0;box-shadow:none;font-size:10px}
+  #docM{display:block!important}
+  .avoid{break-inside:avoid}
+  @page{size:A4;margin:8mm}
+}
+@media (min-width:980px){.nav-in{padding-right:calc(460px + 48px)}.nav .btn{flex:1}#prev{flex:0 0 auto}}
+</style></head>
+<body>
+<header class="top"><div class="tb"><a class="brand" href="./">Xây Hệ thống Bán hàng <b>12 bước</b></a><a class="lk" href="../he-thong/" target="_blank">📘<span> Kho kịch bản 12 bước</span></a></div>
+<nav class="stepper" id="stepper" aria-label="Các bước"></nav><div class="prog"><i id="bar"></i></div></header>
+<div class="main"><section id="screen" aria-live="polite"></section>
+<aside class="side"><h4>👀 BẢN HỆ THỐNG CỦA GA · CẬP NHẬT KHI NHẬP</h4><div class="docwrap" id="docD"></div><button type="button" class="reset" id="reset">Làm lại từ đầu</button></aside></div>
+<div class="nav"><div class="nav-in"><button type="button" class="btn ghost" id="prev">← Quay lại</button><button type="button" class="btn" id="next">Tiếp →</button></div></div>
+<div class="toast" id="toast"></div>
+<script src="html2pdf.bundle.min.js" defer></script>
+<script>window.SBDATA={"steps": [{"n": 1, "t": "Xây dựng danh sách KHTN", "m": "Danh sách KHTN", "rem": "Chọn đúng người trước, rồi mới nhấc máy", "goal": "Mỗi tuần, mỗi TVV có 15 khách hàng tiềm năng ưu tiên đã được chấm điểm và có lý do để gọi.", "ph": 1}, {"n": 2, "t": "Tiếp cận để có cuộc hẹn", "m": "Tiếp cận xin hẹn", "rem": "Kết nối → Lý do → Giá trị → Xin hẹn 30 phút", "goal": "Biến danh sách thành lịch hẹn: mỗi cuộc gọi có chủ đích, xin 30 phút gặp, không bán qua điện thoại.", "ph": 1}, {"n": 3, "t": "Gặp gỡ khách hàng lần đầu", "m": "Gặp lần đầu", "rem": "Được tin → Được hiểu → Đồng ý tiếp", "goal": "Buổi gặp đầu tạo được niềm tin, giúp khách hiểu cách mình làm việc, và khách tự nguyện đồng ý làm KT SKTC.", "ph": 1}, {"n": 4, "t": "Thu thập thông tin khách hàng", "m": "Thu thập thông tin", "rem": "Niềm tin trước, dữ liệu sau", "goal": "Buổi KT SKTC mở đầu bằng niềm tin, rồi mới hỏi; mỗi phần hỏi đều có lý do vì khách.", "ph": 2}, {"n": 5, "t": "Phân tích nhu cầu", "m": "Phân tích nhu cầu", "rem": "Khen trước, khoảng trống sau", "goal": "Cùng khách nhìn thấy Hiện tại → Mục tiêu → Khoảng trống, và để khách tự chọn khoảng trống lo nhất.", "ph": 2}, {"n": 6, "t": "Xây dựng và đóng gói giải pháp", "m": "Đóng gói giải pháp", "rem": "Bảo vệ luôn đi trước", "goal": "Từ khoảng trống khách đã chọn, chuẩn bị 2 phương án theo thứ tự Bảo vệ → Tiết kiệm → Đầu tư, và chốt lịch trình bày.", "ph": 2}, {"n": 7, "t": "Trình bày giải pháp", "m": "Trình bày giải pháp", "rem": "Hỏi · Vẽ · Con số · Khách chọn", "goal": "Buổi trình bày mở bằng mục tiêu của khách, đi theo 1 trong 3 kịch bản, bảo vệ đi trước và kết thúc bằng 2 phương án để khách chọn.", "ph": 3}, {"n": 8, "t": "Chốt thử", "m": "Chốt thử", "rem": "Nhiều cái “Có” nhỏ → cái “Có” cuối", "goal": "Dẫn khách đi qua nhiều cái “Có” nhỏ để cái “Có” cuối đến tự nhiên, bằng câu hỏi lựa chọn giữa 2 phương án.", "ph": 3}, {"n": 9, "t": "Xử lý từ chối", "m": "Xử lý từ chối", "rem": "Đồng cảm → Hỏi lại → Giải đáp → Chốt lại", "goal": "Xem phản đối là câu hỏi chưa được trả lời: đi đủ 4 bước, không tranh luận, và luôn kết thúc bằng một lựa chọn cụ thể.", "ph": 3}, {"n": 10, "t": "Trao hợp đồng & xin giới thiệu", "m": "Trao hợp đồng", "rem": "Chúc mừng → Vì sao → Điểm chính → Xin giới thiệu", "goal": "Trao tận tay mọi hợp đồng mới, kể cả khi khách đã nhận qua email, và kết thúc buổi trao bằng xin giới thiệu.", "ph": 4}, {"n": 11, "t": "Đánh giá định kỳ & xin giới thiệu", "m": "Đánh giá định kỳ", "rem": "Gia đình đã lớn hơn hợp đồng", "goal": "Mỗi khách hàng được hẹn đánh giá trước 12 tháng, và khi hoàn cảnh thay đổi; mỗi buổi đánh giá là một buổi KT SKTC cho khách hàng hiện hữu.", "ph": 4}, {"n": 12, "t": "Chăm sóc khách hàng & xin giới thiệu", "m": "Chăm sóc khách hàng", "rem": "Khách hài lòng → mua thêm và giới thiệu", "goal": "Phân loại khách hàng, quyết định cách chăm sóc cho từng nhóm và giữ chuẩn phản hồi, để khách hài lòng, mua thêm và giới thiệu.", "ph": 4}], "phases": [{"n": 1, "name": "Có nguồn · có hẹn", "c": "#1D3557", "c2": "#2E6BD8", "goal": "Có buổi gặp và được khách cho phép kiểm tra sức khỏe tài chính.", "ic": "🧲", "steps": [1, 2, 3]}, {"n": 2, "name": "Khám sức khỏe tài chính", "c": "#12807A", "c2": "#1BC5B5", "goal": "Khoảng trống khách tự xác nhận và lịch trình bày trong 3–5 ngày.", "ic": "🩺", "steps": [4, 5, 6]}, {"n": 3, "name": "Trình bày để chốt", "c": "#E8590C", "c2": "#FFA53A", "goal": "Hợp đồng ký trong buổi, hoặc lịch hẹn lại cụ thể trong 48 giờ.", "ic": "🎤", "steps": [7, 8, 9]}, {"n": 4, "name": "Giữ khách · nhân nguồn", "c": "#C8102E", "c2": "#FF5A72", "goal": "Khách hài lòng, mua thêm và giới thiệu — tên mới quay về Bước 1.", "ic": "🤝", "steps": [10, 11, 12]}], "tools": {"1": [{"n": 1, "t": "Thẻ chấm 4C", "d": "C1 · Có kết nối: biết khách qua ai, qua đâu · C2 · Có lý do gọi: lời giới thiệu, mong muốn khách từng chia sẻ, câu hỏi về hợp đồng cũ"}, {"n": 1, "t": "Danh sách 15 KHTN của tuần", "d": "Ghi tên, nguồn (giới thiệu / hiện hữu / thân quen), điểm 4C, lý do gọi · Đánh dấu kết quả: đã trao đổi, đã xin hẹn, hẹn xác nhận"}, {"n": 1, "t": "Bảng 3 tầng ưu tiên", "d": "Tầng 1 người được giới thiệu: khả năng chốt cao · Tầng 2 KH hiện hữu: đã tin TVV, có sẵn thông tin"}, {"n": 2, "t": "Bộ mở lời 3 tình huống", "d": "Khách được giới thiệu · Khách đã có BHNT, muốn hiểu hợp đồng cũ"}, {"n": 2, "t": "Checklist hẹn thành công", "d": "Khách đồng ý + ngày giờ cụ thể + hình thức gặp + xác nhận lại · Nhắn xác nhận ngay sau cuộc gọi"}, {"n": 2, "t": "Phiếu ghi nhận sau cuộc gọi", "d": "Kết quả: đã trao đổi, hẹn xác nhận, hẹn gọi lại (được đồng ý), không tiếp tục · Ghi lý do hoặc băn khoăn của khách"}, {"n": 3, "t": "Thẻ 3Đ gặp lần đầu", "d": "Đ1 Được tin: câu chuyện “Vì sao” · Đ2 Được hiểu: KT SKTC như đi khám bác sĩ"}, {"n": 3, "t": "3 câu hỏi rà soát hợp đồng", "d": "Mục tiêu: khách muốn hợp đồng này làm được điều gì? · Hiện trạng: khách hiểu hợp đồng bảo vệ mình thế nào?"}, {"n": 2, "t": "Báo số cuối ngày", "d": "Gặp · Trình bày · HĐ → chép dán Zalo"}], "2": [{"n": 4, "t": "Thẻ 3 lời hứa + câu “vì sao”", "d": "3 lời hứa nói trước khi mở sổ · 3 câu chuyển ý cho Bảo vệ, Tiết kiệm, Đầu tư"}, {"n": 5, "t": "Bảng Hiện tại – Mục tiêu – Khoảng trống", "d": "Bảo vệ: thu nhập, sức khỏe của trụ cột · Tiết kiệm: học vấn cho con, tuổi nghỉ hưu"}, {"n": 6, "t": "Thẻ thứ tự giải pháp", "d": "Bảo vệ → Tiết kiệm → Đầu tư, xây từ đáy · Câu hẹn trình bày ở mặt sau"}, {"n": 6, "t": "Checklist chuẩn bị buổi trình bày", "d": "Xem lại mục tiêu và điều khách lo nhất (bảng khoảng trống) · Chọn 1 trong 3 kịch bản hợp với khách"}, {"n": 6, "t": "Chọn kịch bản theo khách", "d": "A · Tài khoản Đảm bảo: thu nhập khá, đã có tiết kiệm/đầu tư, chưa đủ bảo vệ bệnh hiểm nghèo · B · Vòng tròn bảo vệ: đã có bảo hiểm công ty hoặc hợp đồng cũ, nghĩ mình “đủ rồi”"}], "3": [{"n": 7, "t": "Khung chung của 3 kịch bản", "d": "HỎI khách đang có gì · VẼ hình ảnh dễ nhớ"}, {"n": 7, "t": "Kịch bản A · B · C", "d": "A Tài khoản Đảm bảo: 3 tài khoản, tảng băng chìm, quy tắc 5X · B Vòng tròn bảo vệ: cỗ máy tạo tiền, 4 mảnh ghép, đối chiếu con số"}, {"n": 8, "t": "Chuỗi câu “Có” nhỏ", "d": "Bảo vệ → Mức phí → Chọn phương án · Ghi chú điều khách còn băn khoăn để xử lý ở Bước 9"}, {"n": 9, "t": "Công thức 4 bước", "d": "Đồng cảm · Hỏi lại · Giải đáp · Chốt lại · Không tranh luận, không ép"}], "4": [{"n": 10, "t": "Checklist buổi trao hợp đồng", "d": "Bộ hợp đồng và tài liệu chính thức của Công ty · Bảng khoảng trống từ buổi khám, ghi chú mục tiêu của khách"}, {"n": 11, "t": "KT SKTC 4 bước cho khách hiện hữu", "d": "Chọn KH hiện hữu: rà toàn bộ danh sách, ai cũng là cơ hội · Hẹn và kiểm tra SKTC: 15–20 phút, trực tiếp hoặc online"}, {"n": 11, "t": "File Excel báo số cuối ngày · 7 số", "d": "SL khách hàng · Liên hệ · Hẹn · SKTC · Nhu cầu mới · HĐ mới · KHTN mới · MOA nhập 1 dòng / TVV / ngày, file tự cộng và tính tỉ lệ"}, {"n": 10, "t": "Xin giới thiệu VIPS", "d": "V · I · P · S – 4 bước xin giới thiệu"}, {"n": 12, "t": "Phân loại khách hàng A · B · C", "d": "Quyết định cách chăm sóc cho từng nhóm"}]}, "scripts": {"1": [{"n": 1, "lb": "Với người thân quen · xin trình bày thử", "q": "Khoa ơi, mình đang học quy trình tư vấn mới, cần luyện với người mình tin. Cho mình trình bày thử với vợ chồng ông 30 phút nhé? Không mua gì hết, chỉ cần góp ý thật lòng."}, {"n": 1, "lb": "Nhờ người giới thiệu “mở cửa” trước khi gọi", "q": "Anh Minh ơi, em chuẩn bị gọi anh Tuấn. Anh nhắn trước giúp em một câu để anh Tuấn biết em là ai nhé?"}, {"n": 2, "lb": "Khách được khách hàng cũ giới thiệu", "q": "Em chào anh Minh, em là Hùng, tư vấn viên Pru. Anh Tuấn đã hỏi ý kiến anh trước khi kết nối với em. Em xin phép trao đổi ngắn: nếu anh quan tâm, em muốn dành 30 phút cùng anh tìm hiểu cách xây dựng kế hoạch bảo vệ tài chính gia đình. Anh thấy mình có tiện gặp chiều thứ Tư hoặc sáng thứ Năm không ạ?"}, {"n": 2, "lb": "Khách đã có BHNT, muốn hiểu hợp đồng cũ", "q": "Em chào anh Minh, em là Hùng, tư vấn viên Pru. Theo trao đổi trước đây, anh muốn hiểu rõ hơn quyền lợi hợp đồng đang có. Em xin 30 phút cùng anh xem tài liệu chính thức, làm rõ những điểm anh băn khoăn. Nếu anh muốn, mình có thể rà soát nhu cầu bảo vệ sau. Anh tiện chiều thứ Tư hay sáng thứ Năm ạ?"}, {"n": 2, "lb": "Khách đã từng tiếp cận, chưa quyết định", "q": "Anh Minh ơi, em Hùng đây ạ. Lần trước anh chia sẻ mong muốn gia đình vẫn ổn định nếu thu nhập bị gián đoạn. Em xin 30 phút cùng anh xem lại kế hoạch bảo vệ hiện tại so với mong muốn đó, xem còn điều gì cần làm rõ. Anh thấy chiều thứ Tư hay sáng thứ Năm thuận tiện hơn ạ?"}, {"n": 2, "lb": "Gọi người được giới thiệu · “ứng tuyển”", "q": "Chào anh Tuấn, em là Lan. Gần đây em có làm việc với anh Minh, chắc anh Minh có nhắn anh rồi ạ? … Em gọi để xin anh một buổi trao đổi. Em muốn được “ứng tuyển” vào vị trí Cố vấn Bảo hiểm Cá nhân của gia đình anh. Anh thấy thế nào ạ?"}, {"n": 2, "lb": "Tin nhắn xác nhận lịch", "q": "Chào anh [Tên], em [TVV] xác nhận lịch mình gặp [thứ/ngày – giờ] tại [địa điểm]. Cảm ơn anh đã dành thời gian cho em ạ."}, {"n": 3, "lb": "Script nhớ nhanh · “Vì sao” → bác sĩ → xin phép", "q": "Trước khi bắt đầu, em xin phép giới thiệu đôi chút về bản thân… [Vì sao em làm nghề]. Em làm việc giống như bác sĩ: trước hết cần tìm hiểu, phân tích rồi mới đề xuất. Anh chị là người quyết định. Anh/chị thấy cách làm này thế nào ạ?"}, {"n": 3, "lb": "Rà soát hợp đồng · hỏi về mục tiêu", "q": "Anh còn nhớ lúc làm hợp đồng này, điều anh mong muốn nó làm được cho gia đình mình là gì không ạ?"}, {"n": 3, "lb": "Rà soát hợp đồng · hỏi về hiện trạng", "q": "Theo anh hiểu, hợp đồng này đang bảo vệ mình và gia đình trong những trường hợp nào? Có phần nào anh còn chưa rõ không ạ?"}, {"n": 3, "lb": "Rà soát hợp đồng · hỏi về tương lai và xin hẹn khám", "q": "So với lúc làm hợp đồng, cuộc sống gia đình mình giờ có gì thay đổi không ạ? Và trong 5–10 năm tới, anh mong muốn điều gì nhất cho gia đình? … Nếu anh thấy hữu ích, mình dành 30 phút làm kiểm tra sức khỏe tài chính để xem kế hoạch hiện tại đang đi tới mục tiêu đó ra sao. Anh tiện chiều thứ Tư hay sáng thứ Năm ạ?"}], "2": [{"n": 4, "lb": "3 lời hứa", "q": "Trước khi bắt đầu, em xin hứa với anh/chị 3 điều: mọi thông tin được bảo mật, kể cả với người giới thiệu; anh/chị chia sẻ càng đúng thì em phân tích càng chính xác; và em chỉ đề xuất điều em sẽ chọn nếu ở vị trí anh/chị."}, {"n": 4, "lb": "Chuyển ý · Bảo vệ", "q": "Phần này để mình chắc rằng kế hoạch của gia đình vẫn đi tiếp, dù có chuyện gì xảy ra."}, {"n": 4, "lb": "Chuyển ý · Tiết kiệm", "q": "Phần này để mục tiêu cho con, cho tuổi nghỉ hưu có con số rõ ràng."}, {"n": 4, "lb": "Chuyển ý · Đầu tư", "q": "Phần này để tiền nhàn rỗi của anh/chị làm việc hiệu quả hơn."}, {"n": 4, "lb": "Câu hỏi mẫu · gia đình có em bé", "q": "Có bé rồi, điều anh chị mong nhất cho con trong 15–20 năm tới là gì ạ? … Nếu chẳng may thu nhập của anh bị gián đoạn, nhà mình đang có gì để giữ được điều đó cho bé ạ? … Mỗi tháng nhà mình dành được khoảng bao nhiêu để lo cho mục tiêu đó mà vẫn thoải mái chi tiêu ạ?"}, {"n": 5, "lb": "Ghi nhận trước", "q": "Trước hết, nhà mình đang làm rất tốt việc tiết kiệm đều đặn. Không phải gia đình nào cũng làm được."}, {"n": 5, "lb": "Để khách tự chọn ưu tiên", "q": "Trong các khoảng trống này, điều gì làm anh/chị lo nhất nếu chưa có giải pháp?"}, {"n": 6, "lb": "Câu hẹn trình bày (cuối buổi KT SKTC)", "q": "Em xin 3 ngày để chuẩn bị 2 phương án: một theo ngân sách anh/chị đưa ra, một là phương án em sẽ chọn nếu ở vị trí anh/chị. Thứ … hay thứ … tiện cho anh/chị hơn ạ?"}, {"n": 6, "lb": "Tin nhắn xác nhận (trước 1 ngày)", "q": "Mai em gặp anh/chị lúc … để trình bày 2 phương án như mình đã trao đổi. Nếu tiện, anh/chị mời cả chị/anh nhà cùng nghe nhé."}], "3": [{"n": 7, "lb": "Nhịp 1 · Nhắc mục tiêu", "q": "Hôm trước anh/chị chia sẻ mục tiêu là … và lo nhất là … Hôm nay em mang 2 phương án để anh/chị chọn."}, {"n": 7, "lb": "Nhịp 2 · Vào giải pháp", "q": "Trước khi nói về con số, em xin cùng anh/chị nhìn lại bức tranh tài chính của gia đình mình."}, {"n": 7, "lb": "Nhịp 3 · Hai phương án", "q": "Phương án 1 theo đúng ngân sách anh/chị đưa ra. Phương án 2 là phương án em sẽ chọn nếu ở vị trí anh/chị."}, {"n": 7, "lb": "Kịch bản A · Tài khoản Đảm bảo", "q": "Thường mình có 3 tài khoản: Tiết kiệm cho nhu cầu ngắn hạn, khẩn cấp. Đầu tư để tiền sinh sôi, nhưng có rủi ro. Và Đảm bảo, quan trọng nhất nhưng hay bị quên nhất. Tài khoản này không để kiếm tiền, mà để bảo vệ tất cả những gì anh/chị đã gầy dựng."}, {"n": 7, "lb": "Kịch bản B · Vòng tròn bảo vệ 4 mảnh ghép", "q": "Nếu nhà mình có một cỗ máy mỗi năm tạo ra 600 triệu, anh/chị sẽ bảo vệ cỗ máy, hay chỉ bảo vệ số tiền nó tạo ra? … Thật ra anh/chị chính là cỗ máy đó."}, {"n": 7, "lb": "Kịch bản C · Di sản cho con", "q": "Phần lớn tiền của mình đang làm việc cho hôm nay. Anh/chị đã có phần tiền nào làm việc cho các con, kể cả khi mình không còn bên cạnh chưa ạ? … Anh/chị muốn để lại cho con điều gì? Vào lúc nào? Và điều gì đảm bảo nó chắc chắn đến tay con?"}, {"n": 8, "lb": "Cái “Có” nhỏ · bảo vệ", "q": "Phần bảo vệ này anh/chị thấy đã an tâm chưa ạ?"}, {"n": 8, "lb": "Cái “Có” nhỏ · mức phí", "q": "Mức phí này hợp với kế hoạch của mình chứ ạ?"}, {"n": 8, "lb": "Chốt thử · chọn phương án", "q": "Giữa phương án 1 và phương án 2, anh/chị thích phương án nào hơn ạ?"}, {"n": 8, "lb": "Khi khách chọn", "q": "Dạ, phương án 1 đã giữ được phần quan trọng nhất cho gia đình. Mình hoàn tất hồ sơ luôn hôm nay để quyền lợi bắt đầu sớm nhất nhé?"}, {"n": 9, "lb": "Khách đồng ý · hoàn tất ngay", "q": "Cảm ơn anh/chị đã tin em. Mình hoàn tất hồ sơ luôn để quyền lợi bắt đầu sớm nhất nhé."}, {"n": 9, "lb": "Khách chưa quyết · hẹn lại", "q": "Anh/chị cần thêm thông tin gì để quyết định ạ? Em gọi lại anh/chị lúc … nhé."}, {"n": 9, "lb": "Xin giới thiệu trước khi về", "q": "Anh/chị thấy buổi hôm nay có ích cho gia đình mình không ạ? Trong người thân, bạn bè, ai cũng đang lo cho gia đình như anh/chị? Anh/chị giới thiệu giúp em 3 người nhé."}], "4": [{"n": 10, "lb": "Hẹn buổi trao", "q": "Chúc mừng anh/chị, hợp đồng của mình đã phát hành. Em muốn trao tận tay và dành khoảng 20 phút để mình cùng xem lại những điểm quan trọng nhất. Thứ … hay thứ … tiện cho anh/chị ạ?"}, {"n": 10, "lb": "Mở đầu buổi trao", "q": "Chúc mừng anh/chị đã hoàn thành một việc rất quan trọng cho gia đình. Hôm trước anh/chị chia sẻ điều lo nhất là …, và hợp đồng này là để giữ đúng điều đó."}, {"n": 10, "lb": "Khi khách đã nhận qua email", "q": "Dạ, em vẫn xin 15 phút, trực tiếp hoặc online, để mình cùng xem lại vài điểm quan trọng, khi cần anh/chị biết ngay phải làm gì ạ."}, {"n": 11, "lb": "Gọi hẹn · chăm sóc trước, đề xuất sau", "q": "Chào chị Hoa, em là Lan, tư vấn viên phụ trách hợp đồng của chị. Cả năm qua chị và gia đình vẫn khỏe chứ ạ? … Cuối năm em đang gặp lại từng khách hàng để rà soát hợp đồng: quyền lợi đang có, thông tin người thụ hưởng, và kiểm tra sức khỏe tài chính của gia đình. Chị cho em 30 phút được không ạ?"}, {"n": 11, "lb": "Khi khách nói “chị vẫn đóng đều mà”", "q": "Dạ, chính vì chị đóng đều nên em muốn chắc chắn hợp đồng vẫn theo kịp gia đình mình. Mấy năm qua nhà mình có thay đổi gì không chị, thu nhập, con cái, nhà cửa?"}, {"n": 11, "lb": "Trong buổi đánh giá · chỉ ra khoảng trống mới", "q": "Khi chị mua, thu nhập của chị là […]. Giờ chị lên vị trí mới, nếu chẳng may có chuyện, số tiền bảo vệ hiện tại giữ được cuộc sống cho bé trong bao lâu ạ? … Hợp đồng cũ không sai, chỉ là gia đình mình đã lớn hơn nó."}, {"n": 11, "lb": "Xin giới thiệu sau buổi đánh giá", "q": "Chị có đồng nghiệp nào cũng vừa lên vị trí mới không ạ?"}, {"n": 12, "lb": "Lời chúc cuối năm", "q": "Chúc anh/chị và gia đình năm mới bình an, mạnh khỏe. Cảm ơn anh/chị đã tin tưởng em trong năm qua. Có việc gì cần về hợp đồng, anh/chị cứ nhắn em nhé."}, {"n": 12, "lb": "Hẹn gặp khách nhóm A", "q": "Cuối năm em muốn ghé gửi lời cảm ơn anh/chị đã đồng hành cùng em, và hỏi thăm gia đình mình. Anh/chị tiện trưa thứ … hay sáng thứ … ạ?"}, {"n": 10, "lb": "VIPS · Xin giới thiệu trước khi rời nhà khách", "q": "Anh/chị thấy buổi hôm nay có ích cho gia đình mình không ạ? Trong người thân, bạn bè, ai cũng đang lo cho gia đình như anh/chị? Anh/chị giới thiệu giúp em 3 người nhé."}, {"n": 10, "lb": "VIPS · Xin số và xin phép nhắc tên người giới thiệu", "q": "Anh/chị cho em xin số Zalo của … và cho phép em nói là anh/chị giới thiệu nhé. Em sẽ báo lại anh/chị sau khi liên hệ."}, {"n": 10, "lb": "VIPS · Nhờ người giới thiệu “mở cửa”", "q": "Tuấn ơi, Lan là bạn tư vấn của anh, vừa giúp nhà anh xem lại kế hoạch tài chính, anh thấy rất đáng. Em có em bé rồi, nói chuyện với Lan 30 phút nhé."}, {"n": 10, "lb": "VIPS · Sau buổi trình bày thử với người thân", "q": "Mình nhờ ông một việc: ông có biết 2–3 người bạn vừa có em bé, mới mua nhà hay lên chức không? Ông nhắn giúp một câu để mình gọi nhé."}]}};</script>
+<script>(function(){
+"use strict";
+var D=window.SBDATA, ENDPOINT="https://script.google.com/macros/s/AKfycbyvc6QmVYdeyCPVMOUilf4wh0aJxMtR3BcmI2x-HdzaPuuM1_TWFEyCy7kzSNkWtNTeAw/exec";
+var PAGE="sales-12-buoc/SB", KU="s12_user", KS="sb_state_v1";
+function ld(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
+var user=ld(KU);
+function send(ev,ex){ if(!user) return; try{ var b=new URLSearchParams(Object.assign({event:ev,gad:user.gad,ga:user.ga,page:PAGE,ua:navigator.userAgent.slice(0,150)},ex||{})); fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:b,keepalive:true}).catch(function(){}); }catch(e){} }
+
+/* ---------- state ---------- */
+var DEF={gad:"",ga:"",tvv:"",moa:"",stage:"build",start:"",
+  nameOpt:0,nameCustom:"",addGa:true,goalOpt:0,goalCustom:"",owner:"GAD",operator:"MOA",
+  ph:{1:{own:"MOA",meet:"Họp MOA"},2:{own:"MOA",meet:"Họp MOA"},3:{own:"ExCo bán hàng",meet:"Họp SB"},4:{own:"MOA",meet:"Review tuần"}},
+  st:{}, tools:{}, toolsCustom:"", scripts:{}, scriptCustom:{1:"",2:"",3:"",4:""}, drill:"Mỗi buổi họp MOA",
+  std:{khtn:15,hen:10,gap:5,tb:3,hd:1,gt:3},
+  cad:{sb:["T4","T6"],moa:"T2",moaT:"08:30",eod:"17:30",bao:"20:00",jfw:2,sd:2,rv:"T7",vinh:true},
+  step:0, done:false};
+var S=Object.assign(JSON.parse(JSON.stringify(DEF)),ld(KS)||{});
+if(user){ if(!S.gad) S.gad=user.gad; if(!S.ga) S.ga=user.ga; }
+function save(){ sv(KS,S); renderDoc(); }
+
+var NAMES=["Hệ thống Bán hàng 12 bước","Hành trình Khách hàng 12 bước","Vòng tròn Bán hàng 12 bước","12 bước Chốt – Giữ – Nhân nguồn","Hệ thống Bán hàng Chuẩn"];
+var GOALS=["Mỗi TVV hoạt động có ít nhất 1 hợp đồng mỗi tuần, đều đặn suốt năm",
+  "Mỗi khách hàng được phục vụ đủ 12 bước, hài lòng và giới thiệu thêm 3 người",
+  "Tăng số TVV có hợp đồng mỗi tháng, giảm phụ thuộc vào vài cá nhân giỏi",
+  "Cả GA nói cùng một ngôn ngữ bán hàng, MOA kèm được TVV ở bất kỳ bước nào"];
+var STAGES={build:["Xây","Build","Đang dựng khung, thử ở 1–2 nhóm"],work:["Chạy","Work","Cả GA đang chạy, còn chỉnh sửa"],inst:["Thành nếp","Institute","Đã thành thói quen, đo được, tự vận hành"]};
+var ROLES=["GAD","ExCo bán hàng","ExCo đào tạo","MOA","TVV","Nhân viên GA"];
+var MEETS=["Họp SB","Họp MOA","15 phút cuối ngày","Review tuần","Skill Drill"];
+var DAYS=["T2","T3","T4","T5","T6","T7","CN"];
+var STATUS={ok:["✅","Chạy đều"],mid:["🟡","Chưa đều"],no:["⭕","Chưa có"]};
+var STD=[["khtn","Danh sách KHTN","tên"],["hen","Hẹn gặp","cuộc"],["gap","Cuộc gặp","buổi"],["tb","Buổi trình bày","buổi"],["hd","Hợp đồng","HĐ"],["gt","Tên giới thiệu","tên"]];
+var SCR=["Bắt đầu","Tên","Quy trình","Công cụ","Kịch bản","Tiêu chuẩn","Hoàn thành"];
+
+function sysName(){ var b=S.nameOpt===-1?(S.nameCustom||"Hệ thống Bán hàng 12 bước"):NAMES[S.nameOpt]; return b+(S.addGa&&S.ga?" – "+S.ga:""); }
+function goal(){ return S.goalOpt===-1?(S.goalCustom||GOALS[0]):GOALS[S.goalOpt]; }
+function tvv(){ return Math.max(0,parseInt(S.tvv,10)||0); }
+function fmt(n){ return Number(n).toLocaleString("vi-VN"); }
+function toolKey(p,i){ return p+"_"+i; }
+
+/* ---------- gate ---------- */
+function gate(){
+  var g=document.createElement("div"); g.className="gate";
+  g.innerHTML='<div class="gate-c"><div class="gate-h"><div class="k">TEAM SCD · GAD EXECUTIVE+</div><h2>Xây Hệ thống Bán hàng 12 bước</h2><p>Template 5 thành phần: Tên · Quy trình · Công cụ · Kịch bản · Tiêu&nbsp;chuẩn</p></div>'
+   +'<form id="gF" novalidate><label>Tên GAD<input id="gG" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A"></label><label>Tên GA<input id="gA" placeholder="Ví dụ: GA Sài Gòn 1"></label><div class="err" id="gE"></div><button class="btn" type="submit">Bắt đầu xây hệ thống →</button><p class="pv">🔒 Tên và GA được ghi nhận để Team SCD đồng hành, hỗ trợ GA kịp&nbsp;thời.</p></form></div>';
+  document.body.appendChild(g); document.body.style.overflow="hidden";
+  $("#gF").onsubmit=function(e){ e.preventDefault(); var a=$("#gG").value.trim(), b=$("#gA").value.trim();
+    if(a.length<2||b.length<2){ $("#gE").textContent="Vui lòng nhập đầy đủ Tên GAD và Tên GA."; return; }
+    user={gad:a,ga:b}; sv(KU,user); S.gad=a; S.ga=b; save(); g.remove(); document.body.style.overflow=""; send("view",{note:"lần đầu"}); go(S.step); };
+}
+
+/* ---------- helpers for UI ---------- */
+function chips(name,opts,cur,multi){ return '<div class="chips" data-ch="'+name+'"'+(multi?' data-multi="1"':'')+'>'+opts.map(function(o){ var v=o[0], on=multi?(cur.indexOf(v)>=0):(cur===v); return '<button type="button" class="chip'+(on?' on':'')+'" data-v="'+esc(v)+'">'+o[1]+'</button>'; }).join("")+'</div>'; }
+function sel(path,opts,cur){ return '<select data-p="'+path+'">'+opts.map(function(o){return '<option'+(o===cur?' selected':'')+'>'+esc(o)+'</option>';}).join("")+'</select>'; }
+function tipBox(id,html){ return '<div class="hint" id="'+id+'" hidden>'+html+'</div>'; }
+function head(n,title,sub,principle,why){
+  return '<div class="sc-h"><span class="sc-n">'+n+'</span><div><small>Thành phần '+n+'/5</small><h2>'+title+'</h2><p>'+sub+'</p></div></div>'
+   +'<div class="rule"><b>📐 Nguyên tắc</b>'+principle+'</div>'+(why?'<p class="why">'+why+'</p>':'');
+}
+function cheer(t){ return '<div class="cheer">💪 '+t+'</div>'; }
+
+/* ---------- screens ---------- */
+function scr0(){
+  var stg=Object.keys(STAGES).map(function(k){return [k,'<b>'+STAGES[k][0]+'</b> <i>'+STAGES[k][1]+'</i><small>'+STAGES[k][2]+'</small>'];});
+  return '<div class="intro"><span class="k">TEMPLATE · HỆ THỐNG BÁN HÀNG 12 BƯỚC</span><h1>Xây hệ thống bán hàng<br>cho <em>GA của mình</em></h1>'
+   +'<p>Một hệ thống đủ <b>5 thành phần</b> như Thầy Jim đã dạy. Anh/chị chỉ cần chọn và nhập số — template tự ghép thành bản hệ thống 1 trang để in, gửi đội và theo&nbsp;dõi.</p>'
+   +'<div class="c5">'+[["1","Tên","Cả đội cùng gọi"],["2","Quy trình","12 bước · ai làm gì"],["3","Công cụ","Dụng cụ dùng đều"],["4","Kịch bản","Lời nói chuẩn"],["5","Tiêu chuẩn","Con số & nhịp"]].map(function(x,i){return '<div style="--c:'+["#1D3557","#12807A","#E8590C","#C8102E","#B8892A"][i]+'"><b>'+x[0]+'</b><span>'+x[1]+'</span><small>'+x[2]+'</small></div>';}).join("")+'</div>'
+   +'<div class="quote">“Đuổi theo hoạt động, không đuổi theo kết quả.” <small>Tinh thần GAD Executive+ 2026</small></div></div>'
+   +'<div class="form"><div class="g2"><label>Tên GAD<input data-p="gad" value="'+esc(S.gad)+'" placeholder="Nguyễn Văn A"></label><label>Tên GA<input data-p="ga" value="'+esc(S.ga)+'" placeholder="GA Sài Gòn 1"></label></div>'
+   +'<div class="g2"><label>Số TVV hoạt động<input data-p="tvv" type="number" inputmode="numeric" min="0" value="'+esc(S.tvv)+'" placeholder="Ví dụ 25"></label><label>Số MOA / trưởng nhóm<input data-p="moa" type="number" inputmode="numeric" min="0" value="'+esc(S.moa)+'" placeholder="Ví dụ 5"></label></div>'
+   +'<label>Hệ thống của GA đang ở giai đoạn nào?</label>'+chips("stage",stg,S.stage)
+   +'<label>Ngày bắt đầu áp dụng<input data-p="start" type="date" value="'+esc(S.start)+'"></label>'
+   +'<p class="small">⏱ Khoảng 10 phút. Dữ liệu tự lưu trên máy này — có thể dừng và quay lại bất cứ&nbsp;lúc&nbsp;nào.</p></div>';
+}
+function scr1(){
+  var nm=NAMES.map(function(n,i){return [String(i),n];}); nm.push(["-1","✏️ Tự đặt tên"]);
+  var gl=GOALS.map(function(g,i){return [String(i),g];}); gl.push(["-1","✏️ Mục tiêu của GA"]);
+  return head(1,"Tên hệ thống","Đặt một cái tên để cả GA cùng gọi, cùng nhớ, cùng&nbsp;làm","Hệ thống có tên thì được nhắc tới mỗi ngày — trong họp MOA, trên nhóm Zalo, khi khen một TVV làm đúng&nbsp;bước.")
+   +'<label>Chọn tên hệ thống <button type="button" class="tip" data-t="t1">💡 Gợi ý</button></label>'+tipBox("t1","Chọn tên ngắn, dễ đọc to trong buổi họp. Thêm tên GA ở cuối để đội thấy đây là hệ thống của chính GA mình, không phải của Công&nbsp;ty.")
+   +chips("nameOpt",nm,String(S.nameOpt))
+   +'<input class="cust" data-p="nameCustom" value="'+esc(S.nameCustom)+'" placeholder="Nhập tên riêng của GA"'+(S.nameOpt===-1?'':' hidden')+'>'
+   +'<label class="sw"><input type="checkbox" data-p="addGa"'+(S.addGa?' checked':'')+'> Thêm tên GA vào cuối</label>'
+   +'<div class="namebox">📛 <b id="nmPrev">'+esc(sysName())+'</b></div>'
+   +'<label>Mục tiêu của hệ thống (vì sao GA cần) <button type="button" class="tip" data-t="t2">💡 Gợi ý</button></label>'+tipBox("t2","Mục tiêu nói về <b>hoạt động đều đặn</b> của cả đội, không chỉ một con số doanh thu. Ví dụ: “Mỗi TVV hoạt động có ít nhất 1 hợp đồng mỗi tuần”.")
+   +chips("goalOpt",gl,String(S.goalOpt))
+   +'<textarea class="cust" data-p="goalCustom" rows="2" placeholder="Viết mục tiêu của GA"'+(S.goalOpt===-1?'':' hidden')+'>'+esc(S.goalCustom)+'</textarea>'
+   +'<div class="g2"><label>Người sở hữu hệ thống'+sel("owner",ROLES,S.owner)+'</label><label>Người vận hành hằng ngày'+sel("operator",ROLES,S.operator)+'</label></div>'
+   +cheer("Đặt tên là bước đầu tiên để biến cách bán hàng của vài người giỏi thành cách làm của cả&nbsp;GA.");
+}
+function scr2(){
+  var h=head(2,"Quy trình 12 bước","Ai phụ trách từng chặng, theo dõi ở đâu, và GA đang làm tốt bước&nbsp;nào","Quy trình chỉ rõ: bước nào trước, bước nào sau, ai làm, theo dõi ở cuộc họp nào. Bước 10–12 xin giới thiệu và quay về Bước&nbsp;1.")
+   +'<div class="tools-row"><button type="button" class="tip" data-t="t3">💡 Gợi ý</button><button type="button" class="ghost sm" id="fill2">✨ Điền gợi ý phụ trách</button></div>'
+   +tipBox("t3","Chấm thật lòng: ✅ cả đội làm đều · 🟡 có làm nhưng chưa đều · ⭕ chưa có. Template sẽ đánh dấu <b>2 bước yếu nhất</b> làm trọng tâm — đừng sửa cả 12 bước cùng&nbsp;lúc.");
+  D.phases.forEach(function(p){
+    h+='<div class="phb" style="--c:'+p.c+';--c2:'+p.c2+'"><div class="phb-h">'+p.ic+' <b>'+esc(p.name)+'</b><small>Bước '+p.steps[0]+'–'+p.steps[2]+' · 🎯 '+esc(p.goal)+'</small></div>'
+      +'<div class="g2"><label>Phụ trách'+sel("ph."+p.n+".own",ROLES,S.ph[p.n].own)+'</label><label>Theo dõi ở'+sel("ph."+p.n+".meet",MEETS,S.ph[p.n].meet)+'</label></div>';
+    p.steps.forEach(function(n){ var s=D.steps[n-1];
+      h+='<div class="srow"><div><b>'+n+' · '+esc(s.t)+'</b><small>💡 '+esc(s.rem)+'</small></div>'+chips("st."+n,Object.keys(STATUS).map(function(k){return [k,STATUS[k][0]+' '+STATUS[k][1]];}),S.st[n]||"")+'</div>'; });
+    h+='</div>';
+  });
+  return h+'<div class="focus" id="focus"></div>'+cheer("Không cần hoàn hảo cả 12 bước. Chọn đúng 2 bước để tập trung là đã đi được nửa&nbsp;đường.");
+}
+function scr3(){
+  var h=head(3,"Công cụ","Đánh dấu công cụ GA đã có và công cụ cần làm thêm cho từng&nbsp;chặng","Công cụ giúp người bình thường làm được việc đều đặn: thẻ, bảng, checklist, file báo số. Ít mà dùng đều tốt hơn nhiều mà bỏ&nbsp;xó.")
+   +'<div class="tools-row"><button type="button" class="tip" data-t="t4">💡 Gợi ý</button><button type="button" class="ghost sm" id="fill3">✨ Chọn bộ tối thiểu</button></div>'
+   +tipBox("t4","Bộ tối thiểu cho GA mới bắt đầu: <b>Thẻ 4C</b>, <b>Danh sách 15 KHTN</b>, <b>Bảng khoảng trống</b>, <b>Kịch bản A·B·C</b>, <b>Xin giới thiệu VIPS</b> và <b>Báo số cuối ngày</b>. Đủ 6 món này là cả vòng 12 bước đã có công&nbsp;cụ.");
+  D.phases.forEach(function(p){
+    h+='<div class="phb" style="--c:'+p.c+';--c2:'+p.c2+'"><div class="phb-h">'+p.ic+' <b>'+esc(p.name)+'</b></div>';
+    (D.tools[p.n]||[]).forEach(function(t,i){ var k=toolKey(p.n,i);
+      h+='<div class="trow"><div><b>'+esc(t.t)+'</b><small>Bước '+t.n+' · '+esc(t.d)+'</small></div>'+chips("tools."+k,[["co","✔ Đã có"],["can","＋ Cần làm"]],S.tools[k]||"")+'</div>'; });
+    h+='</div>';
+  });
+  return h+'<label>Công cụ riêng của GA (mỗi dòng một công cụ)<textarea data-p="toolsCustom" rows="3" placeholder="Ví dụ: Bảng thi đua tuần · Sổ tay MOA">'+esc(S.toolsCustom)+'</textarea></label>'
+   +cheer("Mỗi công cụ là một lần anh/chị không phải dặn lại cùng một điều. Hệ thống tốt giúp GAD nhẹ&nbsp;việc.");
+}
+function scr4(){
+  var h=head(4,"Kịch bản","Chọn kịch bản chuẩn của GA cho từng chặng và nhịp luyện&nbsp;tập","Kịch bản là lời nói chuẩn để ai cũng nói được. Nắm ý, nói bằng lời của mình, luyện đến khi thành phản&nbsp;xạ.")
+   +'<div class="tools-row"><button type="button" class="tip" data-t="t5">💡 Gợi ý</button><button type="button" class="ghost sm" id="fill4">✨ Chọn kịch bản cốt lõi</button></div>'
+   +tipBox("t5","Mỗi chặng chọn 2–3 kịch bản cốt lõi là đủ. Kịch bản có sẵn trong <a href=\"../he-thong/#kho\" target=\"_blank\">Kho kịch bản 12 bước</a>. Bấm “Xem” để đọc câu mẫu trước khi&nbsp;chọn.");
+  D.phases.forEach(function(p){
+    h+='<div class="phb" style="--c:'+p.c+';--c2:'+p.c2+'"><div class="phb-h">'+p.ic+' <b>'+esc(p.name)+'</b></div>';
+    (D.scripts[p.n]||[]).forEach(function(x,i){ var k=p.n+"_"+i, on=!!S.scripts[k];
+      h+='<div class="krow'+(on?' on':'')+'"><label class="kc"><input type="checkbox" data-sc="'+k+'"'+(on?' checked':'')+'><span><b>B'+x.n+' · '+esc(x.lb)+'</b></span></label><button type="button" class="see" data-q="'+k+'">Xem</button><q hidden id="q'+k+'">'+esc(x.q)+'</q></div>'; });
+    h+='<label class="mini">Kịch bản riêng của GA cho chặng này (nếu có) <button type="button" class="tip sm" data-ins="'+p.n+'">💡 Chèn mẫu</button><textarea data-p="scriptCustom.'+p.n+'" rows="2" placeholder="Câu nói đội mình hay dùng…">'+esc(S.scriptCustom[p.n])+'</textarea></label></div>';
+  });
+  return h+'<label>Nhịp luyện kịch bản (Skill Drill)</label>'+chips("drill",[["Mỗi buổi họp MOA","Mỗi buổi họp MOA"],["2 lần / tuần","2 lần / tuần"],["15 phút mỗi sáng","15 phút mỗi sáng"],["Trước mỗi buổi hẹn quan trọng","Trước buổi hẹn quan trọng"]],S.drill)
+   +cheer("Một câu nói đúng, luyện đủ nhiều, sẽ chốt được nhiều hợp đồng hơn mười câu hay mà không ai&nbsp;nhớ.");
+}
+function scr5(){
+  var n=tvv();
+  var h=head(5,"Tiêu chuẩn","Con số hoạt động mỗi TVV / tuần và nhịp vận hành của&nbsp;GA","Không đo thì không quản được. Tiêu chuẩn gồm con số hoạt động (đuổi theo hoạt động) và nhịp họp cố định mỗi&nbsp;tuần.")
+   +'<div class="tools-row"><button type="button" class="tip" data-t="t6">💡 Gợi ý</button><button type="button" class="ghost sm" id="fill5">↺ Về phễu chuẩn 15·10·5·3·1</button></div>'
+   +tipBox("t6","Phễu chuẩn mỗi TVV / tuần: <b>15 danh sách → 10 hẹn → 5 gặp → 3 trình bày → 1 HĐ</b>, cộng 3 tên giới thiệu. GA mới bắt đầu có thể hạ nhẹ, nhưng giữ đủ hoạt động để đạt mục&nbsp;tiêu.");
+  h+='<div class="stdg">'+STD.map(function(x){ return '<label class="std"><span>'+x[1]+'</span><input type="number" inputmode="numeric" min="0" data-p="std.'+x[0]+'" value="'+esc(S.std[x[0]])+'"><small>'+x[2]+' / TVV / tuần</small><b class="tot" data-tot="'+x[0]+'">'+(n?fmt(S.std[x[0]]*n)+' cả GA':'Chưa nhập số TVV')+'</b></label>'; }).join("")+'</div>'
+   +'<div class="conv" id="conv"></div>'
+   +'<h3 class="h3">🗓 Nhịp vận hành tuần</h3>'
+   +'<label>Họp SB các ngày</label>'+chips("cad.sb",DAYS.map(function(d){return [d,d];}),S.cad.sb,true)
+   +'<div class="g2"><label>Họp MOA vào'+sel("cad.moa",DAYS,S.cad.moa)+'</label><label>Giờ họp MOA<input type="time" data-p="cad.moaT" value="'+esc(S.cad.moaT)+'"></label></div>'
+   +'<div class="g2"><label>15 phút cuối ngày lúc<input type="time" data-p="cad.eod" value="'+esc(S.cad.eod)+'"></label><label>Báo số Zalo trước<input type="time" data-p="cad.bao" value="'+esc(S.cad.bao)+'"></label></div>'
+   +'<div class="g3"><label>JFW / MOA / tuần<input type="number" min="0" inputmode="numeric" data-p="cad.jfw" value="'+esc(S.cad.jfw)+'"></label><label>Skill Drill / tuần<input type="number" min="0" inputmode="numeric" data-p="cad.sd" value="'+esc(S.cad.sd)+'"></label><label>Review tuần'+sel("cad.rv",DAYS,S.cad.rv)+'</label></div>'
+   +'<label class="sw"><input type="checkbox" data-p="cad.vinh"'+(S.cad.vinh?' checked':'')+'> Vinh danh TVV nhiều buổi trình bày & nhiều lời giới thiệu cuối tuần</label>'
+   +cheer("Con số không để áp lực — con số để biết ai đang cần anh/chị kèm thêm, và ai xứng đáng được khen hôm&nbsp;nay.");
+  return h;
+}
+function scr6(){
+  return '<div class="fin"><div class="fin-h">🎉<div><h2>Hệ thống của GA đã sẵn sàng!</h2><p>Kiểm tra bản 5 thành phần, rồi tải PDF để in, dán ở văn phòng GA và gửi đội&nbsp;MOA.</p></div></div>'
+   +'<div class="fin-a"><button type="button" class="btn" id="pdf">⬇ Tải PDF</button><button type="button" class="btn ghost" id="prt">🖨 In</button><button type="button" class="btn ghost" id="zl">Chép tóm tắt gửi Zalo</button></div>'
+   +'<p class="small" id="pdfMsg"></p>'
+   +'<div class="nexts"><b>Bước tiếp theo gợi ý</b><ol><li>Đọc bản hệ thống trong buổi họp SB gần nhất, thống nhất tên gọi với cả đội.</li><li>Chọn 2 bước trọng tâm, dùng kịch bản và bài tập của 2 bước đó trong họp MOA tuần này.</li><li>Báo số mỗi ngày, cuối tuần so với tiêu chuẩn và vinh danh.</li></ol></div>'
+   +'<div class="docwrap" id="docM"></div></div>';
+}
+var SCREENS=[scr0,scr1,scr2,scr3,scr4,scr5,scr6];
+
+/* ---------- doc (preview + pdf) ---------- */
+function focusSteps(){ var rank={no:0,mid:1,ok:2}, arr=[]; for(var n=1;n<=12;n++){ if(S.st[n]) arr.push([n,rank[S.st[n]]]); }
+  arr.sort(function(a,b){return a[1]-b[1]||a[0]-b[0];}); return arr.filter(function(x){return x[1]<2;}).slice(0,2).map(function(x){return x[0];}); }
+function docHTML(){
+  var n=tvv(), f=focusSteps(), stg=STAGES[S.stage]||STAGES.build, today=new Date().toLocaleDateString("vi-VN");
+  var h='<div class="doc"><div class="d-top"><div><small>HỆ THỐNG BÁN HÀNG · 5 THÀNH PHẦN</small><h1>'+esc(sysName())+'</h1><p>GAD '+esc(S.gad||"…")+' · '+esc(S.ga||"…")+(n?' · '+n+' TVV hoạt động':'')+(S.moa?' · '+esc(S.moa)+' MOA':'')+'</p></div><div class="d-stage"><b>'+stg[0]+'</b><span>'+stg[1]+'</span></div></div>';
+  h+='<div class="d-sec avoid" style="--c:#1D3557"><div class="d-h"><span>1</span><b>Tên</b></div><div class="d-b"><p class="d-name">'+esc(sysName())+'</p><p><b>Mục tiêu:</b> '+esc(goal())+'</p><p><b>Sở hữu:</b> '+esc(S.owner)+' · <b>Vận hành hằng ngày:</b> '+esc(S.operator)+(S.start?' · <b>Áp dụng từ:</b> '+new Date(S.start).toLocaleDateString("vi-VN"):'')+'</p></div></div>';
+  h+='<div class="d-sec" style="--c:#12807A"><div class="d-h"><span>2</span><b>Quy trình 12 bước</b></div><div class="d-b"><table class="d-t pr"><colgroup><col style="width:31%"><col style="width:49%"><col style="width:20%"></colgroup><tr><th>Chặng</th><th>Bước</th><th>Trạng thái</th></tr>';
+  D.phases.forEach(function(p){ p.steps.forEach(function(sn,i){ var s=D.steps[sn-1], st=S.st[sn]?STATUS[S.st[sn]]:null;
+    h+='<tr class="avoid'+(f.indexOf(sn)>=0?' fx':'')+'">'+(i===0?'<td rowspan="3" class="d-ph" style="--c:'+p.c+'"><b>'+p.ic+' '+esc(p.name)+'</b><small>'+esc(S.ph[p.n].own)+' phụ trách<br>Theo dõi: '+esc(S.ph[p.n].meet)+'</small></td>':'')
+      +'<td><b>'+sn+'.</b> '+esc(s.t)+(f.indexOf(sn)>=0?' <em>★ Trọng tâm</em>':'')+'</td><td class="d-st">'+(st?st[0]+' '+st[1]:'—')+'</td></tr>'; }); });
+  h+='</table><p class="d-loop">↺ Bước 10–12 xin giới thiệu → người được giới thiệu quay về Bước 1.</p></div></div>';
+  if(f.length){ h+='<div class="d-focus avoid"><b>★ Trọng tâm 90 ngày tới</b>'+f.map(function(sn){ var st=D.steps[sn-1]; return '<div><span>Bước '+sn+'</span><p><b>'+esc(st.t)+'</b>'+esc(st.goal)+'<i>💡 '+esc(st.rem)+'</i></p></div>'; }).join("")+'</div>'; }
+  h+='<div class="html2pdf__page-break"></div>';
+  h+='<div class="d-sec" style="--c:#E8590C"><div class="d-h"><span>3</span><b>Công cụ</b></div><div class="d-b d-cols">';
+  D.phases.forEach(function(p){ var have=[],need=[]; (D.tools[p.n]||[]).forEach(function(t,i){ var v=S.tools[toolKey(p.n,i)]; if(v==="co") have.push(t.t); else if(v==="can") need.push(t.t); });
+    h+='<div class="d-col avoid" style="--c:'+p.c+'"><b>'+p.ic+' '+esc(p.name)+'</b>'+(have.length?'<p>✔ '+have.map(esc).join(' · ')+'</p>':'')+(need.length?'<p class="need">＋ Cần làm: '+need.map(esc).join(' · ')+'</p>':'')+(!have.length&&!need.length?'<p class="mut">Chưa chọn</p>':'')+'</div>'; });
+  var tc=(S.toolsCustom||"").split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
+  h+='</div>'+(tc.length?'<p class="d-x"><b>Công cụ riêng của GA:</b> '+tc.map(esc).join(' · ')+'</p>':'')+'</div>';
+  h+='<div class="d-sec" style="--c:#C8102E"><div class="d-h"><span>4</span><b>Kịch bản</b></div><div class="d-b">';
+  D.phases.forEach(function(p){ var ks=[]; (D.scripts[p.n]||[]).forEach(function(x,i){ if(S.scripts[p.n+"_"+i]) ks.push(x); });
+    var cu=(S.scriptCustom[p.n]||"").trim();
+    if(ks.length||cu){ h+='<div class="d-k avoid" style="--c:'+p.c+'"><b>'+p.ic+' '+esc(p.name)+'</b><ul>'+ks.map(function(x){return '<li><i>B'+x.n+' · '+esc(x.lb)+':</i> “'+esc(x.q.length>125?x.q.slice(0,122)+"…":x.q)+'”</li>';}).join("")+(cu?'<li><i>Kịch bản riêng của GA:</i> “'+esc(cu)+'”</li>':'')+'</ul></div>'; } });
+  h+='<p class="d-x"><b>Nhịp luyện:</b> '+esc(S.drill)+' · Kho kịch bản đầy đủ: sales-12-buoc/he-thong</p></div></div>';
+  h+='<div class="html2pdf__page-break"></div>';
+  h+='<div class="d-sec avoid" style="--c:#B8892A"><div class="d-h"><span>5</span><b>Tiêu chuẩn</b></div><div class="d-b"><div class="d-std">'+STD.map(function(x){return '<div><b>'+fmt(S.std[x[0]])+'</b><span>'+x[1]+'</span>'+(n?'<small>'+fmt(S.std[x[0]]*n)+' cả GA</small>':'')+'</div>';}).join("")+'</div><p class="mut" style="margin:4px 0 8px">Mỗi TVV / tuần'+(n?' · cả GA = × '+n+' TVV':'')+'</p>'
+    +'<table class="d-t cad"><tr><th>Nhịp</th><th>Lịch</th></tr><tr><td>Họp SB</td><td>'+(S.cad.sb.length?S.cad.sb.join(", "):"—")+'</td></tr><tr><td>Họp MOA</td><td>'+esc(S.cad.moa)+' · '+esc(S.cad.moaT)+'</td></tr><tr><td>15 phút cuối ngày</td><td>'+esc(S.cad.eod)+' mỗi ngày: MOA báo số → ExCo gỡ vướng → GAD chốt việc ngày mai</td></tr><tr><td>Báo số Zalo</td><td>Trước '+esc(S.cad.bao)+' mỗi ngày</td></tr><tr><td>JFW</td><td>'+esc(S.cad.jfw)+' buổi / MOA / tuần</td></tr><tr><td>Skill Drill</td><td>'+esc(S.cad.sd)+' lần / tuần</td></tr><tr><td>Review tuần</td><td>'+esc(S.cad.rv)+(S.cad.vinh?' · vinh danh TVV nhiều buổi trình bày & lời giới thiệu':'')+'</td></tr></table></div></div>';
+  h+='<div class="d-sign avoid"><div class="d-h" style="--c:#14213D"><span>✓</span><b>Cam kết vận hành</b></div><div class="d-b"><p>Chúng tôi cùng vận hành hệ thống này mỗi tuần, đo bằng tiêu chuẩn ở trên và rà soát lại sau 90&nbsp;ngày.</p><div class="sg"><div><b>GAD</b><span>'+esc(S.gad||"")+'</span></div><div><b>'+esc(S.operator)+' đại diện</b><span>&nbsp;</span></div><div><b>Ngày rà soát lại</b><span>'+(S.start?new Date(new Date(S.start).getTime()+90*864e5).toLocaleDateString("vi-VN"):"&nbsp;")+'</span></div></div></div></div>';
+  h+='<div class="d-foot"><span>Team SCD · GAD Executive+ · Theo Quy trình Bán hàng 12 bước và hệ thống 5 thành phần của Thầy Jim · Lập ngày '+today+'</span><b>“Đuổi theo hoạt động, không đuổi theo kết quả.”</b></div></div>';
+  return h;
+}
+function renderDoc(){ var html=docHTML(); var a=$("#docD"); if(a){ a.innerHTML=html; nbsp(a); } var b=$("#docM"); if(b){ b.innerHTML=html; nbsp(b); } }
+
+/* ---------- navigation ---------- */
+function go(i){
+  i=Math.max(0,Math.min(6,i)); if(i>0 && (!S.gad||!S.ga)){ i=0; }
+  S.step=i; sv(KS,S);
+  $("#screen").innerHTML=SCREENS[i](); nbsp($("#screen")); bind();
+  $$(".stp").forEach(function(b,k){ b.classList.toggle("on",k===i); b.classList.toggle("done",k<i); });
+  $("#prev").hidden=i===0; $("#next").textContent=i===0?"Bắt đầu Thành phần 1 →":(i<5?"Tiếp: "+SCR[i+1]+" →":(i===5?"Hoàn thành & xem bản PDF →":"Sửa lại từ đầu ↺"));
+  $("#bar").style.width=(i/6*100)+"%";
+  renderDoc(); if(i===2) focusBox(); if(i===5) conv();
+  window.scrollTo({top:0,behavior:"smooth"});
+  send("click",{note:"SB màn "+i+" · "+SCR[i]});
+  if(i===6 && !S.done){ S.done=true; sv(KS,S); }
+}
+function setPath(p,v){ var ks=p.split("."), o=S; for(var k=0;k<ks.length-1;k++){ o=o[ks[k]]; } o[ks[ks.length-1]]=v; }
+function getPath(p){ return p.split(".").reduce(function(o,k){return o&&o[k];},S); }
+function focusBox(){ var f=focusSteps(), el=$("#focus"); if(!el) return;
+  el.innerHTML=f.length?'<b>★ 2 bước trọng tâm của GA</b>'+f.map(function(n){return '<a href="../buoc-'+(n<10?"0":"")+n+'/" target="_blank">Bước '+n+' · '+esc(D.steps[n-1].t)+' →</a>';}).join(""):'<span>Chấm trạng thái các bước để thấy 2 bước trọng&nbsp;tâm.</span>'; }
+function conv(){ var el=$("#conv"); if(!el) return; var s=S.std;
+  function r(a,b){ return a>0?Math.round(b/a*100)+"%":"—"; }
+  el.innerHTML='Tỉ lệ chuyển đổi: hẹn/danh sách <b>'+r(s.khtn,s.hen)+'</b> · gặp/hẹn <b>'+r(s.hen,s.gap)+'</b> · trình bày/gặp <b>'+r(s.gap,s.tb)+'</b> · HĐ/trình bày <b>'+r(s.tb,s.hd)+'</b>';
+  var n=tvv(); $$("[data-tot]").forEach(function(b){ b.textContent=n?fmt((S.std[b.dataset.tot]||0)*n)+" cả GA":"Chưa nhập số TVV"; }); }
+function bind(){
+  $$("#screen [data-p]").forEach(function(el){
+    var ev=(el.tagName==="SELECT"||el.type==="checkbox"||el.type==="date"||el.type==="time")?"change":"input";
+    el.addEventListener(ev,function(){ var v=el.type==="checkbox"?el.checked:el.value; if(el.type==="number") v=v===""?"":Math.max(0,+v);
+      setPath(el.dataset.p,v); save(); var nm=$("#nmPrev"); if(nm) nm.textContent=sysName(); if(S.step===5) conv(); });
+  });
+  $$("#screen .chips").forEach(function(c){ var name=c.dataset.ch, multi=!!c.dataset.multi;
+    $$(".chip",c).forEach(function(b){ b.onclick=function(){ var v=b.dataset.v;
+      if(multi){ var arr=getPath(name)||[]; var i=arr.indexOf(v); if(i>=0) arr.splice(i,1); else arr.push(v); arr.sort(function(a,b){return DAYS.indexOf(a)-DAYS.indexOf(b);}); setPath(name,arr); b.classList.toggle("on"); }
+      else { var cur=getPath(name); if(name==="nameOpt"||name==="goalOpt"){ v=+v; } if(cur===v && name.indexOf("st.")!==0 && name.indexOf("tools.")!==0 && name!=="stage" && name!=="drill" && name!=="nameOpt" && name!=="goalOpt"){ } 
+        if((name.indexOf("st.")===0||name.indexOf("tools.")===0) && cur===v){ v=""; }
+        setPath(name,v); $$(".chip",c).forEach(function(x){ x.classList.toggle("on", String(x.dataset.v)===String(v)); }); }
+      if(name==="nameOpt"){ var ci=$('[data-p="nameCustom"]'); ci.hidden=S.nameOpt!==-1; if(!ci.hidden) ci.focus(); $("#nmPrev").textContent=sysName(); }
+      if(name==="goalOpt"){ var gi=$('[data-p="goalCustom"]'); gi.hidden=S.goalOpt!==-1; if(!gi.hidden) gi.focus(); }
+      save(); if(name.indexOf("st.")===0) focusBox(); }; });
+  });
+  $$("#screen .tip[data-t]").forEach(function(b){ b.onclick=function(){ var t=$("#"+b.dataset.t); t.hidden=!t.hidden; if(!t.hidden) send("click",{note:"SB gợi ý "+b.dataset.t}); }; });
+  $$("#screen [data-sc]").forEach(function(cb){ cb.onchange=function(){ S.scripts[cb.dataset.sc]=cb.checked; if(!cb.checked) delete S.scripts[cb.dataset.sc]; cb.closest(".krow").classList.toggle("on",cb.checked); save(); }; });
+  $$("#screen .see").forEach(function(b){ b.onclick=function(){ var q=$("#q"+b.dataset.q); q.hidden=!q.hidden; b.textContent=q.hidden?"Xem":"Ẩn"; }; });
+  $$("#screen [data-ins]").forEach(function(b){ b.onclick=function(){ var p=b.dataset.ins, first=null; (D.scripts[p]||[]).some(function(x){ first=x; return true; });
+    var ta=$('[data-p="scriptCustom.'+p+'"]'); if(first && !ta.value.trim()){ ta.value=first.q; S.scriptCustom[p]=first.q; save(); } ta.focus(); }; });
+  var f2=$("#fill2"); if(f2) f2.onclick=function(){ S.ph={1:{own:"MOA",meet:"Họp MOA"},2:{own:"MOA",meet:"Họp MOA"},3:{own:"ExCo bán hàng",meet:"Họp SB"},4:{own:"MOA",meet:"Review tuần"}}; save(); go(2); };
+  var f3=$("#fill3"); if(f3) f3.onclick=function(){ var want=["Thẻ chấm 4C","Danh sách 15 KHTN của tuần","Bảng Hiện tại – Mục tiêu – Khoảng trống","Kịch bản A · B · C","Xin giới thiệu VIPS","Báo số cuối ngày"];
+    D.phases.forEach(function(p){ (D.tools[p.n]||[]).forEach(function(t,i){ var k=toolKey(p.n,i); if(want.indexOf(t.t)>=0 && !S.tools[k]) S.tools[k]="can"; }); }); save(); go(3); };
+  var f4=$("#fill4"); if(f4) f4.onclick=function(){ D.phases.forEach(function(p){ (D.scripts[p.n]||[]).forEach(function(x,i){ if(i<2) S.scripts[p.n+"_"+i]=true; }); }); save(); go(4); };
+  var f5=$("#fill5"); if(f5) f5.onclick=function(){ S.std={khtn:15,hen:10,gap:5,tb:3,hd:1,gt:3}; save(); go(5); };
+  var pdf=$("#pdf"); if(pdf) pdf.onclick=makePdf;
+  var prt=$("#prt"); if(prt) prt.onclick=function(){ send("download",{note:"SB in"}); window.print(); };
+  var zl=$("#zl"); if(zl) zl.onclick=function(){ copy(summary()); zl.textContent="✓ Đã chép"; setTimeout(function(){zl.textContent="Chép tóm tắt gửi Zalo";},1500); send("click",{note:"SB chép Zalo"}); };
+}
+function summary(){ var f=focusSteps(), n=tvv();
+  return "📋 "+sysName()+"\n1. Tên · Mục tiêu: "+goal()+"\n2. Quy trình: 12 bước, 4 chặng"+(f.length?" · trọng tâm: "+f.map(function(x){return "B"+x+" "+D.steps[x-1].t;}).join(", "):"")
+   +"\n3. Công cụ: "+Object.keys(S.tools).filter(function(k){return S.tools[k];}).length+" công cụ đã chọn"
+   +"\n4. Kịch bản: "+Object.keys(S.scripts).length+" kịch bản cốt lõi · luyện "+S.drill
+   +"\n5. Tiêu chuẩn / TVV / tuần: "+S.std.khtn+" DS → "+S.std.hen+" hẹn → "+S.std.gap+" gặp → "+S.std.tb+" trình bày → "+S.std.hd+" HĐ · +"+S.std.gt+" giới thiệu"+(n?" ("+n+" TVV)":"")
+   +"\n🗓 SB "+S.cad.sb.join(", ")+" · MOA "+S.cad.moa+" "+S.cad.moaT+" · báo số trước "+S.cad.bao; }
+function copy(t){ try{ var ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }catch(e){} try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).catch(function(){}); }catch(e){} }
+function slug(t){ return t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""); }
+function makePdf(){
+  var msg=$("#pdfMsg"), btn=$("#pdf"); send("download",{note:"SB PDF · "+summary().replace(/\n/g," | ").slice(0,850)});
+  if(!window.html2pdf){ msg.textContent="Trình duyệt chưa tải được công cụ PDF — bấm “In” rồi chọn “Lưu thành PDF”."; return; }
+  btn.disabled=true; btn.textContent="Đang tạo PDF…";
+  var holder=document.createElement("div"); holder.className="pdfhold"; holder.innerHTML=docHTML(); document.body.appendChild(holder); holder.firstChild.style.fontSize="10.8px"; holder.firstChild.style.width="740px";
+  window.html2pdf().set({margin:[8,8,10,8],filename:"He_thong_Ban_hang_"+slug(S.ga||"GA")+".pdf",image:{type:"jpeg",quality:0.95},html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},pagebreak:{mode:["css","legacy"],avoid:[".avoid","tr"]}})
+   .from(holder.firstChild).save().then(function(){ holder.remove(); btn.disabled=false; btn.textContent="⬇ Tải PDF"; msg.textContent="✓ Đã tải PDF. Gửi file cho đội MOA và in dán ở văn phòng GA nhé!"; })
+   .catch(function(){ holder.remove(); btn.disabled=false; btn.textContent="⬇ Tải PDF"; msg.textContent="Chưa tạo được PDF — bấm “In” rồi chọn “Lưu thành PDF”."; });
+}
+
+function nbsp(root){ if(!root) return; var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,null), n, list=[]; while((n=w.nextNode())) list.push(n);
+  list.forEach(function(t){ var p=t.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA|OPTION|SELECT)$/.test(p.tagName)) return; var v=t.nodeValue; if(!/\S\s+\S+\s+\S/.test(v)) return;
+    var words=v.trim().split(/\s+/).length; v=v.replace(/\s+(\S+)\s*$/,function(m,a){ return "\u00a0"+a+(m.match(/\s*$/)[0]); }); if(words>=8) v=v.replace(/\s+(\S+\u00a0\S+)\s*$/,function(m,a){ return "\u00a0"+a+(m.match(/\s*$/)[0]); }); t.nodeValue=v; }); }
+/* ---------- boot ---------- */
+$("#stepper").innerHTML=SCR.map(function(t,i){ return '<button type="button" class="stp" data-i="'+i+'"><b>'+(i===0?"★":(i===6?"✓":i))+'</b><span>'+t+'</span></button>'; }).join("");
+$$(".stp").forEach(function(b){ b.onclick=function(){ go(+b.dataset.i); }; });
+$("#prev").onclick=function(){ go(S.step-1); };
+$("#next").onclick=function(){ if(S.step===0 && (!S.gad||!S.ga)){ alertBox("Nhập Tên GAD và Tên GA trước nhé."); return; } if(S.step===6){ go(0); return; } go(S.step+1); };
+$("#reset").onclick=function(e){ e.preventDefault(); if(confirmReset()){ var g=S.gad, a=S.ga; S=JSON.parse(JSON.stringify(DEF)); S.gad=g; S.ga=a; save(); go(0); } };
+function confirmReset(){ var b=$("#reset"); if(b.dataset.c){ delete b.dataset.c; b.textContent="Làm lại từ đầu"; return true; } b.dataset.c="1"; b.textContent="Bấm lần nữa để xóa dữ liệu"; setTimeout(function(){ delete b.dataset.c; b.textContent="Làm lại từ đầu"; },3000); return false; }
+function alertBox(t){ var m=$("#toast"); m.textContent=t; m.classList.add("on"); setTimeout(function(){m.classList.remove("on");},2400); }
+if(user&&user.gad&&user.ga){ send("view",{note:"quay lại"}); go(S.step||0); } else { go(0); gate(); }
+})();
+</script>
+</body></html>
