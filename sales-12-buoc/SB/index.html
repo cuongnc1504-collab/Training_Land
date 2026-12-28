@@ -235,6 +235,42 @@ label input,label select{margin-top:5px}
   @page{size:A4;margin:8mm}
 }
 @media (min-width:980px){.nav-in{padding-right:calc(460px + 48px)}.nav .btn{flex:1}#prev{flex:0 0 auto}}
+
+/* completeness */
+.stp.warn b{background:#F4A300;color:#fff}
+.stp.warn:after{content:"!";font-weight:900;color:#B86E00;margin-left:2px}
+.miss-hl{outline:2.5px solid #F4A300;outline-offset:3px;border-radius:12px;animation:mh 1.2s ease 2}
+@keyframes mh{50%{outline-color:#C8102E}}
+.mdl{position:fixed;inset:0;z-index:70;background:rgba(20,33,61,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px;opacity:0;transition:opacity .2s}
+.mdl.on{opacity:1}
+.mdl-c{background:#fff;border-radius:20px;max-width:520px;width:100%;max-height:86vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);transform:translateY(20px);transition:transform .25s}
+.mdl.on .mdl-c{transform:none}
+.mdl-h{background:linear-gradient(120deg,#F4A300,#E8590C);color:#fff;padding:14px 16px;font-size:16px}
+.mdl-b{padding:12px 16px;overflow:auto}
+.mi{border-left:4px solid #C8102E;background:#FFF5F6;border-radius:0 12px 12px 0;padding:8px 10px;margin-bottom:8px}
+.mi.warn{border-color:#F4A300;background:#FFF8E6}
+.mi b{display:block;font-size:14px;color:#14213D}
+.mi i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#8a93a3}
+.mi p{font-size:13.5px;margin-top:3px;color:#4a3a2a}
+.mdl-n{font-size:12.5px;color:#5B6576;padding:0 16px}
+.mdl-a{display:flex;gap:8px;padding:12px 16px 16px}
+.mdl-a .btn{flex:1;padding:11px 10px;font-size:14.5px}
+@media (min-width:700px){.mdl{align-items:center}}
+.comp{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow)}
+.cp-h{display:flex;gap:12px;align-items:center}
+.cp-h b{display:block;color:#14213D;font-size:15.5px}
+.cp-h small{display:block;color:#5B6576;font-size:12.5px}
+.ring{flex:none;width:58px;height:58px;border-radius:50%;background:conic-gradient(#12807A calc(var(--p)*1%),#EEF1F5 0);display:grid;place-items:center}
+.ring b{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:15px!important;color:#12807A!important}
+.cp-r{border-top:1px dashed var(--line);margin-top:10px;padding-top:8px}
+.cp-t{display:flex;justify-content:space-between;align-items:center}
+.cp-t b{color:#14213D;font-size:14.5px}
+.cp-r p{font-size:13.5px;margin-top:5px;color:#8A1D2E}
+.cp-r p.warn{color:#8A5A00}
+.cp-r p small{display:block;color:#5B6576;font-size:12.5px}
+.d-stage em{display:block;font-style:normal;font-size:.8em;font-weight:800;color:#12807A;margin-top:.2em}
+.d-w{margin-left:auto;font-style:normal;font-weight:800;font-size:.9em;color:#C8102E;background:#FFF1F2;border-radius:1em;padding:.15em .7em}
+.d-ok{margin-left:auto;font-style:normal;font-weight:800;font-size:.9em;color:#12807A}
 </style></head>
 <body>
 <header class="top"><div class="tb"><a class="brand" href="./">Xây Hệ thống Bán hàng <b>12 bước</b></a><a class="lk" href="../he-thong/" target="_blank">📘<span> Kho kịch bản 12 bước</span></a></div>
@@ -266,7 +302,7 @@ var DEF={gad:"",ga:"",tvv:"",moa:"",stage:"build",start:"",
   step:0, done:false};
 var S=Object.assign(JSON.parse(JSON.stringify(DEF)),ld(KS)||{});
 if(user){ if(!S.gad) S.gad=user.gad; if(!S.ga) S.ga=user.ga; }
-function save(){ sv(KS,S); renderDoc(); }
+function save(){ sv(KS,S); renderDoc(); if(typeof markStepper==="function"){ markStepper(); } }
 
 var NAMES=["Hệ thống Bán hàng 12 bước","Hành trình Khách hàng 12 bước","Vòng tròn Bán hàng 12 bước","12 bước Chốt – Giữ – Nhân nguồn","Hệ thống Bán hàng Chuẩn"];
 var GOALS=["Mỗi TVV hoạt động có ít nhất 1 hợp đồng mỗi tuần, đều đặn suốt năm",
@@ -392,9 +428,11 @@ function scr5(){
   return h;
 }
 function scr6(){
-  return '<div class="fin"><div class="fin-h">🎉<div><h2>Hệ thống của GA đã sẵn sàng!</h2><p>Kiểm tra bản 5 thành phần, rồi tải PDF để in, dán ở văn phòng GA và gửi đội&nbsp;MOA.</p></div></div>'
+  var sc=compScore();
+  return '<div class="fin"><div class="fin-h">'+(sc===5?'🎉':'🧩')+'<div><h2>'+(sc===5?'Hệ thống của GA đã sẵn sàng!':'Bản hệ thống đã có — còn '+(5-sc)+' thành phần cần bổ&nbsp;sung')+'</h2><p>'+(sc===5?'Tải PDF để in, dán ở văn phòng GA và gửi đội&nbsp;MOA.':'Vẫn tải PDF được ngay. Xem danh sách bên dưới để bổ sung cho hệ thống chạy trơn&nbsp;tru.')+'</p></div></div>'
    +'<div class="fin-a"><button type="button" class="btn" id="pdf">⬇ Tải PDF</button><button type="button" class="btn ghost" id="prt">🖨 In</button><button type="button" class="btn ghost" id="zl">Chép tóm tắt gửi Zalo</button></div>'
    +'<p class="small" id="pdfMsg"></p>'
+   +'<div class="comp" id="comp"></div>'
    +'<div class="nexts"><b>Bước tiếp theo gợi ý</b><ol><li>Đọc bản hệ thống trong buổi họp SB gần nhất, thống nhất tên gọi với cả đội.</li><li>Chọn 2 bước trọng tâm, dùng kịch bản và bài tập của 2 bước đó trong họp MOA tuần này.</li><li>Báo số mỗi ngày, cuối tuần so với tiêu chuẩn và vinh danh.</li></ol></div>'
    +'<div class="docwrap" id="docM"></div></div>';
 }
@@ -405,43 +443,115 @@ function focusSteps(){ var rank={no:0,mid:1,ok:2}, arr=[]; for(var n=1;n<=12;n++
   arr.sort(function(a,b){return a[1]-b[1]||a[0]-b[0];}); return arr.filter(function(x){return x[1]<2;}).slice(0,2).map(function(x){return x[0];}); }
 function docHTML(){
   var n=tvv(), f=focusSteps(), stg=STAGES[S.stage]||STAGES.build, today=new Date().toLocaleDateString("vi-VN");
-  var h='<div class="doc"><div class="d-top"><div><small>HỆ THỐNG BÁN HÀNG · 5 THÀNH PHẦN</small><h1>'+esc(sysName())+'</h1><p>GAD '+esc(S.gad||"…")+' · '+esc(S.ga||"…")+(n?' · '+n+' TVV hoạt động':'')+(S.moa?' · '+esc(S.moa)+' MOA':'')+'</p></div><div class="d-stage"><b>'+stg[0]+'</b><span>'+stg[1]+'</span></div></div>';
-  h+='<div class="d-sec avoid" style="--c:#1D3557"><div class="d-h"><span>1</span><b>Tên</b></div><div class="d-b"><p class="d-name">'+esc(sysName())+'</p><p><b>Mục tiêu:</b> '+esc(goal())+'</p><p><b>Sở hữu:</b> '+esc(S.owner)+' · <b>Vận hành hằng ngày:</b> '+esc(S.operator)+(S.start?' · <b>Áp dụng từ:</b> '+new Date(S.start).toLocaleDateString("vi-VN"):'')+'</p></div></div>';
-  h+='<div class="d-sec" style="--c:#12807A"><div class="d-h"><span>2</span><b>Quy trình 12 bước</b></div><div class="d-b"><table class="d-t pr"><colgroup><col style="width:31%"><col style="width:49%"><col style="width:20%"></colgroup><tr><th>Chặng</th><th>Bước</th><th>Trạng thái</th></tr>';
+  var h='<div class="doc"><div class="d-top"><div><small>HỆ THỐNG BÁN HÀNG · 5 THÀNH PHẦN</small><h1>'+esc(sysName())+'</h1><p>GAD '+esc(S.gad||"…")+' · '+esc(S.ga||"…")+(n?' · '+n+' TVV hoạt động':'')+(S.moa?' · '+esc(S.moa)+' MOA':'')+'</p></div><div class="d-stage"><b>'+stg[0]+'</b><span>'+stg[1]+'</span><em>Hoàn chỉnh '+compScore()+'/5</em></div></div>';
+  h+='<div class="d-sec avoid" style="--c:#1D3557"><div class="d-h"><span>1</span><b>Tên</b>'+secWarn(1)+'</div><div class="d-b"><p class="d-name">'+esc(sysName())+'</p><p><b>Mục tiêu:</b> '+esc(goal())+'</p><p><b>Sở hữu:</b> '+esc(S.owner)+' · <b>Vận hành hằng ngày:</b> '+esc(S.operator)+(S.start?' · <b>Áp dụng từ:</b> '+new Date(S.start).toLocaleDateString("vi-VN"):'')+'</p></div></div>';
+  h+='<div class="d-sec" style="--c:#12807A"><div class="d-h"><span>2</span><b>Quy trình 12 bước</b>'+secWarn(2)+'</div><div class="d-b"><table class="d-t pr"><colgroup><col style="width:31%"><col style="width:49%"><col style="width:20%"></colgroup><tr><th>Chặng</th><th>Bước</th><th>Trạng thái</th></tr>';
   D.phases.forEach(function(p){ p.steps.forEach(function(sn,i){ var s=D.steps[sn-1], st=S.st[sn]?STATUS[S.st[sn]]:null;
     h+='<tr class="avoid'+(f.indexOf(sn)>=0?' fx':'')+'">'+(i===0?'<td rowspan="3" class="d-ph" style="--c:'+p.c+'"><b>'+p.ic+' '+esc(p.name)+'</b><small>'+esc(S.ph[p.n].own)+' phụ trách<br>Theo dõi: '+esc(S.ph[p.n].meet)+'</small></td>':'')
       +'<td><b>'+sn+'.</b> '+esc(s.t)+(f.indexOf(sn)>=0?' <em>★ Trọng tâm</em>':'')+'</td><td class="d-st">'+(st?st[0]+' '+st[1]:'—')+'</td></tr>'; }); });
   h+='</table><p class="d-loop">↺ Bước 10–12 xin giới thiệu → người được giới thiệu quay về Bước 1.</p></div></div>';
   if(f.length){ h+='<div class="d-focus avoid"><b>★ Trọng tâm 90 ngày tới</b>'+f.map(function(sn){ var st=D.steps[sn-1]; return '<div><span>Bước '+sn+'</span><p><b>'+esc(st.t)+'</b>'+esc(st.goal)+'<i>💡 '+esc(st.rem)+'</i></p></div>'; }).join("")+'</div>'; }
   h+='<div class="html2pdf__page-break"></div>';
-  h+='<div class="d-sec" style="--c:#E8590C"><div class="d-h"><span>3</span><b>Công cụ</b></div><div class="d-b d-cols">';
+  h+='<div class="d-sec" style="--c:#E8590C"><div class="d-h"><span>3</span><b>Công cụ</b>'+secWarn(3)+'</div><div class="d-b d-cols">';
   D.phases.forEach(function(p){ var have=[],need=[]; (D.tools[p.n]||[]).forEach(function(t,i){ var v=S.tools[toolKey(p.n,i)]; if(v==="co") have.push(t.t); else if(v==="can") need.push(t.t); });
     h+='<div class="d-col avoid" style="--c:'+p.c+'"><b>'+p.ic+' '+esc(p.name)+'</b>'+(have.length?'<p>✔ '+have.map(esc).join(' · ')+'</p>':'')+(need.length?'<p class="need">＋ Cần làm: '+need.map(esc).join(' · ')+'</p>':'')+(!have.length&&!need.length?'<p class="mut">Chưa chọn</p>':'')+'</div>'; });
   var tc=(S.toolsCustom||"").split(/\n+/).map(function(x){return x.trim();}).filter(Boolean);
   h+='</div>'+(tc.length?'<p class="d-x"><b>Công cụ riêng của GA:</b> '+tc.map(esc).join(' · ')+'</p>':'')+'</div>';
-  h+='<div class="d-sec" style="--c:#C8102E"><div class="d-h"><span>4</span><b>Kịch bản</b></div><div class="d-b">';
+  h+='<div class="d-sec" style="--c:#C8102E"><div class="d-h"><span>4</span><b>Kịch bản</b>'+secWarn(4)+'</div><div class="d-b">';
   D.phases.forEach(function(p){ var ks=[]; (D.scripts[p.n]||[]).forEach(function(x,i){ if(S.scripts[p.n+"_"+i]) ks.push(x); });
     var cu=(S.scriptCustom[p.n]||"").trim();
     if(ks.length||cu){ h+='<div class="d-k avoid" style="--c:'+p.c+'"><b>'+p.ic+' '+esc(p.name)+'</b><ul>'+ks.map(function(x){return '<li><i>B'+x.n+' · '+esc(x.lb)+':</i> “'+esc(x.q.length>125?x.q.slice(0,122)+"…":x.q)+'”</li>';}).join("")+(cu?'<li><i>Kịch bản riêng của GA:</i> “'+esc(cu)+'”</li>':'')+'</ul></div>'; } });
   h+='<p class="d-x"><b>Nhịp luyện:</b> '+esc(S.drill)+' · Kho kịch bản đầy đủ: sales-12-buoc/he-thong</p></div></div>';
   h+='<div class="html2pdf__page-break"></div>';
-  h+='<div class="d-sec avoid" style="--c:#B8892A"><div class="d-h"><span>5</span><b>Tiêu chuẩn</b></div><div class="d-b"><div class="d-std">'+STD.map(function(x){return '<div><b>'+fmt(S.std[x[0]])+'</b><span>'+x[1]+'</span>'+(n?'<small>'+fmt(S.std[x[0]]*n)+' cả GA</small>':'')+'</div>';}).join("")+'</div><p class="mut" style="margin:4px 0 8px">Mỗi TVV / tuần'+(n?' · cả GA = × '+n+' TVV':'')+'</p>'
+  h+='<div class="d-sec avoid" style="--c:#B8892A"><div class="d-h"><span>5</span><b>Tiêu chuẩn</b>'+secWarn(5)+'</div><div class="d-b"><div class="d-std">'+STD.map(function(x){return '<div><b>'+fmt(S.std[x[0]])+'</b><span>'+x[1]+'</span>'+(n?'<small>'+fmt(S.std[x[0]]*n)+' cả GA</small>':'')+'</div>';}).join("")+'</div><p class="mut" style="margin:4px 0 8px">Mỗi TVV / tuần'+(n?' · cả GA = × '+n+' TVV':'')+'</p>'
     +'<table class="d-t cad"><tr><th>Nhịp</th><th>Lịch</th></tr><tr><td>Họp SB</td><td>'+(S.cad.sb.length?S.cad.sb.join(", "):"—")+'</td></tr><tr><td>Họp MOA</td><td>'+esc(S.cad.moa)+' · '+esc(S.cad.moaT)+'</td></tr><tr><td>15 phút cuối ngày</td><td>'+esc(S.cad.eod)+' mỗi ngày: MOA báo số → ExCo gỡ vướng → GAD chốt việc ngày mai</td></tr><tr><td>Báo số Zalo</td><td>Trước '+esc(S.cad.bao)+' mỗi ngày</td></tr><tr><td>JFW</td><td>'+esc(S.cad.jfw)+' buổi / MOA / tuần</td></tr><tr><td>Skill Drill</td><td>'+esc(S.cad.sd)+' lần / tuần</td></tr><tr><td>Review tuần</td><td>'+esc(S.cad.rv)+(S.cad.vinh?' · vinh danh TVV nhiều buổi trình bày & lời giới thiệu':'')+'</td></tr></table></div></div>';
   h+='<div class="d-sign avoid"><div class="d-h" style="--c:#14213D"><span>✓</span><b>Cam kết vận hành</b></div><div class="d-b"><p>Chúng tôi cùng vận hành hệ thống này mỗi tuần, đo bằng tiêu chuẩn ở trên và rà soát lại sau 90&nbsp;ngày.</p><div class="sg"><div><b>GAD</b><span>'+esc(S.gad||"")+'</span></div><div><b>'+esc(S.operator)+' đại diện</b><span>&nbsp;</span></div><div><b>Ngày rà soát lại</b><span>'+(S.start?new Date(new Date(S.start).getTime()+90*864e5).toLocaleDateString("vi-VN"):"&nbsp;")+'</span></div></div></div></div>';
   h+='<div class="d-foot"><span>Team SCD · GAD Executive+ · Theo Quy trình Bán hàng 12 bước và hệ thống 5 thành phần của Thầy Jim · Lập ngày '+today+'</span><b>“Đuổi theo hoạt động, không đuổi theo kết quả.”</b></div></div>';
   return h;
 }
+function secWarn(i){ var n=check(i).filter(function(x){return x.lv==="miss";}).length; return n?'<i class="d-w">⚠ còn thiếu '+n+' mục</i>':'<i class="d-ok">✓ đủ</i>'; }
 function renderDoc(){ var html=docHTML(); var a=$("#docD"); if(a){ a.innerHTML=html; nbsp(a); } var b=$("#docM"); if(b){ b.innerHTML=html; nbsp(b); } }
 
+
+/* ---------- completeness ---------- */
+var CNAME=["Bắt đầu","Tên","Quy trình","Công cụ","Kịch bản","Tiêu chuẩn"];
+function check(i){
+  var m=[]; function add(sel,t,c,lv){ m.push({sel:sel,t:t,c:c,lv:lv||"miss"}); }
+  if(i===0){
+    if(!S.gad) add('[data-p="gad"]',"Chưa có Tên GAD","Bản hệ thống không có người đứng tên — khó giao trách nhiệm.");
+    if(!S.ga) add('[data-p="ga"]',"Chưa có Tên GA","Không gắn được tên GA vào hệ thống và file PDF.");
+    if(!tvv()) add('[data-p="tvv"]',"Chưa nhập số TVV hoạt động","Không tính được tiêu chuẩn cả GA — GAD không biết mỗi tuần GA cần bao nhiêu danh sách, cuộc gặp, buổi trình bày.");
+    if(!(+S.moa)) add('[data-p="moa"]',"Chưa nhập số MOA / trưởng nhóm","Không chia được việc kèm cặp (JFW) và phụ trách chặng cho từng MOA.","warn");
+    if(!S.start) add('[data-p="start"]',"Chưa chọn ngày bắt đầu áp dụng","Không có mốc để rà soát hệ thống sau 90 ngày.","warn");
+  }
+  if(i===1){
+    if(S.nameOpt===-1 && !S.nameCustom.trim()) add('[data-p="nameCustom"]',"Chọn “Tự đặt tên” nhưng chưa nhập tên","Hệ thống sẽ tạm lấy tên mặc định — đội chưa có tên riêng để cùng gọi.");
+    if(S.goalOpt===-1 && !S.goalCustom.trim()) add('[data-p="goalCustom"]',"Chọn “Mục tiêu của GA” nhưng chưa viết mục tiêu","Không có mục tiêu thì đội không biết hệ thống chạy để đạt điều gì — dễ bỏ giữa chừng.");
+    if(S.owner===S.operator && S.owner==="GAD") add('[data-p="operator"]',"GAD vừa sở hữu vừa vận hành hằng ngày","Mọi việc dồn về GAD, hệ thống dừng khi GAD bận. Nên giao MOA hoặc ExCo vận hành hằng ngày.","warn");
+  }
+  if(i===2){
+    var miss=[]; for(var n=1;n<=12;n++){ if(!S.st[n]) miss.push(n); }
+    if(miss.length) add('[data-ch="st.'+miss[0]+'"]',"Còn "+miss.length+" bước chưa chấm trạng thái (B"+miss.join(", B")+")","Chưa xác định đúng 2 bước trọng tâm — GA có thể dồn sức sai chỗ, bước yếu vẫn yếu.");
+    else if(!focusSteps().length) add(null,"Cả 12 bước đều “Chạy đều”","Không còn bước trọng tâm. Hãy kiểm tra lại bằng số liệu báo số — nếu đúng, GA đang ở giai đoạn Thành nếp.","warn");
+  }
+  if(i===3){
+    D.phases.forEach(function(p){ var any=(D.tools[p.n]||[]).some(function(t,k){ return !!S.tools[toolKey(p.n,k)]; });
+      if(!any) add('[data-ch="tools.'+p.n+'_0"]',"Chặng “"+p.name+"” chưa có công cụ nào","TVV làm theo cảm tính ở Bước "+p.steps[0]+"–"+p.steps[2]+", MOA khó kèm và khó đo."); });
+  }
+  if(i===4){
+    D.phases.forEach(function(p){ var any=(D.scripts[p.n]||[]).some(function(x,k){ return !!S.scripts[p.n+"_"+k]; }) || !!(S.scriptCustom[p.n]||"").trim();
+      if(!any) add('[data-sc="'+p.n+'_0"]',"Chặng “"+p.name+"” chưa có kịch bản chuẩn","Mỗi TVV nói một kiểu ở Bước "+p.steps[0]+"–"+p.steps[2]+" — khó luyện, khó nhân rộng cách làm hay."); });
+  }
+  if(i===5){
+    STD.forEach(function(x){ if(!(+S.std[x[0]])) add('[data-p="std.'+x[0]+'"]',"Chưa có tiêu chuẩn “"+x[1]+"”","Không đo được hoạt động ở khâu này — không biết TVV nào cần kèm thêm."); });
+    var s=S.std; if(+s.hen>+s.khtn||+s.gap>+s.hen||+s.tb>+s.gap||+s.hd>+s.tb) add('[data-p="std.hen"]',"Phễu đang bị ngược (số sau lớn hơn số trước)","Tiêu chuẩn không thực tế — đội sẽ không tin con số. Kiểm tra lại thứ tự 15 → 10 → 5 → 3 → 1.","warn");
+    if(!S.cad.sb.length) add('[data-ch="cad.sb"]',"Chưa chọn ngày họp SB","Không có nhịp rà soát số cố định — hệ thống dễ trôi sau 2–3 tuần.");
+    if(!(+S.cad.jfw)) add('[data-p="cad.jfw"]',"JFW = 0","MOA không đi cùng TVV — khó phát hiện TVV đang vướng ở bước nào.","warn");
+    if(!(+S.cad.sd)) add('[data-p="cad.sd"]',"Skill Drill = 0","Kịch bản không được luyện — biết nhưng không làm được trước mặt khách.","warn");
+  }
+  return m;
+}
+function compScore(){ var ok=0; for(var i=1;i<=5;i++){ if(!check(i).some(function(x){return x.lv==="miss";})) ok++; } return ok; }
+function markStepper(){ $$(".stp").forEach(function(b,k){ if(k>5){ return; } var m=check(k), miss=m.filter(function(x){return x.lv==="miss";}).length;
+  b.classList.toggle("warn",!!(miss>0 && (k<S.step || (S.visited&&S.visited[k])))); b.title=miss?("Còn thiếu "+miss+" mục"):""; }); }
+function modal(title,items,okText,onOk,onEdit,editText){
+  var o=document.createElement("div"); o.className="mdl";
+  o.innerHTML='<div class="mdl-c" role="dialog" aria-modal="true"><div class="mdl-h">⚠️ <b>'+esc(title)+'</b></div><div class="mdl-b">'+items.map(function(x){ return '<div class="mi '+x.lv+'"><b>'+(x.lv==="miss"?"Còn thiếu: ":"Lưu ý: ")+esc(x.t)+'</b>'+(x.scr!=null?'<i>Thành phần '+(x.scr===0?"Bắt đầu":x.scr+" · "+CNAME[x.scr])+'</i>':'')+'<p>👉 Nếu để vậy: '+esc(x.c)+'</p></div>'; }).join("")+'</div>'
+   +'<p class="mdl-n">Không bắt buộc điền đủ — anh/chị vẫn có thể đi tiếp và quay lại bổ sung bất cứ&nbsp;lúc&nbsp;nào.</p>'
+   +'<div class="mdl-a"><button type="button" class="btn ghost" data-a="e">'+(editText||"✏️ Sửa lại")+'</button><button type="button" class="btn" data-a="o">'+okText+'</button></div></div>';
+  document.body.appendChild(o); setTimeout(function(){ o.classList.add("on"); },10);
+  function close(){ o.remove(); }
+  $('[data-a="e"]',o).onclick=function(){ close(); onEdit&&onEdit(); };
+  $('[data-a="o"]',o).onclick=function(){ close(); onOk&&onOk(); };
+  o.addEventListener("click",function(e){ if(e.target===o) close(); });
+}
+function highlight(list){ $$(".miss-hl").forEach(function(e){e.classList.remove("miss-hl");});
+  var first=null; list.forEach(function(x){ if(!x.sel) return; var el=$(x.sel); if(!el) return; var box=el.closest("label,.chips,.krow,.trow,.srow,.std")||el; box.classList.add("miss-hl"); if(!first) first=box; });
+  if(first){ first.scrollIntoView({behavior:"smooth",block:"center"}); var inp=first.querySelector("input,select,textarea"); if(inp) setTimeout(function(){ try{inp.focus({preventScroll:true});}catch(e){} },400); } }
+function allMissing(){ var out=[]; for(var i=0;i<=5;i++){ check(i).forEach(function(x){ x.scr=i; out.push(x); }); } return out; }
+function compPanel(){
+  var el=$("#comp"); if(!el) return; var sc=compScore(), html='<div class="cp-h"><div class="ring" style="--p:'+(sc/5*100)+'"><b>'+sc+'/5</b></div><div><b>'+(sc===5?"Đủ 5 thành phần — hệ thống hoàn chỉnh!":"Hệ thống đã hoàn chỉnh "+sc+"/5 thành phần")+'</b><small>'+(sc===5?"Tải PDF và đọc to trong buổi họp SB gần nhất nhé.":"Các mục còn trống vẫn xuất được PDF — bổ sung để hệ thống chạy trơn tru hơn.")+'</small></div></div>';
+  for(var i=0;i<=5;i++){ var m=check(i); if(!m.length) continue;
+    html+='<div class="cp-r"><div class="cp-t"><b>'+(i===0?"★ Bắt đầu":i+" · "+CNAME[i])+'</b><button type="button" class="ghost sm" data-goto="'+i+'">✏️ Sửa</button></div>'+m.map(function(x){ return '<p class="'+x.lv+'">'+(x.lv==="miss"?"⚠ ":"ℹ ")+esc(x.t)+'<small>Nếu để vậy: '+esc(x.c)+'</small></p>'; }).join("")+'</div>'; }
+  el.innerHTML=html; nbsp(el);
+  $$("[data-goto]",el).forEach(function(b){ b.onclick=function(){ var k=+b.dataset.goto; go(k); setTimeout(function(){ highlight(check(k)); },350); }; });
+}
+function tryNext(){
+  var i=S.step, m=check(i);
+  if(i===0 && (!S.gad||!S.ga)){ highlight(m); alertBox("Nhập Tên GAD và Tên GA trước nhé."); return; }
+  if(!S.visited) S.visited={}; S.visited[i]=true; sv(KS,S);
+  if(m.length){ modal((i===0?"Phần Bắt đầu":"Thành phần "+i+" · "+CNAME[i])+" còn "+m.length+" mục cần xem",m,i<5?"👉 OK, làm tiếp":"👉 OK, sang Hoàn thành",function(){ send("click",{note:"SB thiếu ở màn "+i+" · vẫn đi tiếp"}); go(i+1); },function(){ highlight(m); }); }
+  else go(i+1);
+}
 /* ---------- navigation ---------- */
 function go(i){
   i=Math.max(0,Math.min(6,i)); if(i>0 && (!S.gad||!S.ga)){ i=0; }
   S.step=i; sv(KS,S);
   $("#screen").innerHTML=SCREENS[i](); nbsp($("#screen")); bind();
   $$(".stp").forEach(function(b,k){ b.classList.toggle("on",k===i); b.classList.toggle("done",k<i); });
-  $("#prev").hidden=i===0; $("#next").textContent=i===0?"Bắt đầu Thành phần 1 →":(i<5?"Tiếp: "+SCR[i+1]+" →":(i===5?"Hoàn thành & xem bản PDF →":"Sửa lại từ đầu ↺"));
+  $("#prev").hidden=i===0; $("#next").textContent=i===0?"Bắt đầu Thành phần 1 →":(i<5?"Tiếp: "+SCR[i+1]+" →":(i===5?"Hoàn thành & xem bản PDF →":"↺ Về màn Bắt đầu"));
   $("#bar").style.width=(i/6*100)+"%";
-  renderDoc(); if(i===2) focusBox(); if(i===5) conv();
+  renderDoc(); if(i===2) focusBox(); if(i===5) conv(); markStepper(); if(i===6) compPanel();
   window.scrollTo({top:0,behavior:"smooth"});
   send("click",{note:"SB màn "+i+" · "+SCR[i]});
   if(i===6 && !S.done){ S.done=true; sv(KS,S); }
@@ -480,7 +590,9 @@ function bind(){
     D.phases.forEach(function(p){ (D.tools[p.n]||[]).forEach(function(t,i){ var k=toolKey(p.n,i); if(want.indexOf(t.t)>=0 && !S.tools[k]) S.tools[k]="can"; }); }); save(); go(3); };
   var f4=$("#fill4"); if(f4) f4.onclick=function(){ D.phases.forEach(function(p){ (D.scripts[p.n]||[]).forEach(function(x,i){ if(i<2) S.scripts[p.n+"_"+i]=true; }); }); save(); go(4); };
   var f5=$("#fill5"); if(f5) f5.onclick=function(){ S.std={khtn:15,hen:10,gap:5,tb:3,hd:1,gt:3}; save(); go(5); };
-  var pdf=$("#pdf"); if(pdf) pdf.onclick=makePdf;
+  var pdf=$("#pdf"); if(pdf) pdf.onclick=function(){ var all=allMissing(), miss=all.filter(function(x){return x.lv==="miss";});
+    if(all.length){ modal("Hệ thống còn "+miss.length+" mục thiếu"+(all.length>miss.length?" và "+(all.length-miss.length)+" lưu ý":""),all,"👉 OK, vẫn xuất PDF",makePdf,function(){ var k=all[0].scr; go(k); setTimeout(function(){ highlight(check(k)); },350); },"✏️ Sửa lại mục đầu tiên"); }
+    else makePdf(); };
   var prt=$("#prt"); if(prt) prt.onclick=function(){ send("download",{note:"SB in"}); window.print(); };
   var zl=$("#zl"); if(zl) zl.onclick=function(){ copy(summary()); zl.textContent="✓ Đã chép"; setTimeout(function(){zl.textContent="Chép tóm tắt gửi Zalo";},1500); send("click",{note:"SB chép Zalo"}); };
 }
@@ -509,7 +621,7 @@ function nbsp(root){ if(!root) return; var w=document.createTreeWalker(root,Node
 $("#stepper").innerHTML=SCR.map(function(t,i){ return '<button type="button" class="stp" data-i="'+i+'"><b>'+(i===0?"★":(i===6?"✓":i))+'</b><span>'+t+'</span></button>'; }).join("");
 $$(".stp").forEach(function(b){ b.onclick=function(){ go(+b.dataset.i); }; });
 $("#prev").onclick=function(){ go(S.step-1); };
-$("#next").onclick=function(){ if(S.step===0 && (!S.gad||!S.ga)){ alertBox("Nhập Tên GAD và Tên GA trước nhé."); return; } if(S.step===6){ go(0); return; } go(S.step+1); };
+$("#next").onclick=function(){ if(S.step===6){ go(0); return; } tryNext(); };
 $("#reset").onclick=function(e){ e.preventDefault(); if(confirmReset()){ var g=S.gad, a=S.ga; S=JSON.parse(JSON.stringify(DEF)); S.gad=g; S.ga=a; save(); go(0); } };
 function confirmReset(){ var b=$("#reset"); if(b.dataset.c){ delete b.dataset.c; b.textContent="Làm lại từ đầu"; return true; } b.dataset.c="1"; b.textContent="Bấm lần nữa để xóa dữ liệu"; setTimeout(function(){ delete b.dataset.c; b.textContent="Làm lại từ đầu"; },3000); return false; }
 function alertBox(t){ var m=$("#toast"); m.textContent=t; m.classList.add("on"); setTimeout(function(){m.classList.remove("on");},2400); }
