@@ -186,6 +186,74 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:14px 16px 2
   .sh h2{font-size:20px}
 }
 @media print{.top,.gate,.cp,.ktool{display:none!important}}
+/* ===== wheel animation ===== */
+.wheel .arc{stroke-dasharray:100;stroke-dashoffset:100}
+.wheel.go .arc{transition:stroke-dashoffset 1s cubic-bezier(.6,.1,.3,1);transition-delay:calc(var(--d)*.28s);stroke-dashoffset:0}
+.wheel .wn{opacity:0;transform-box:fill-box;transform-origin:center}
+.wheel.go .wn{animation:wpop .55s cubic-bezier(.2,.9,.3,1.4) forwards;animation-delay:calc(var(--i)*.08s + .25s)}
+@keyframes wpop{0%{opacity:0;transform:scale(.3)}100%{opacity:1;transform:scale(1)}}
+.wheel .core,.wheel .num{transition:fill .35s,stroke .35s}
+.wheel .wn.on .core{fill:var(--c)}
+.wheel .wn.on .num{fill:#fff}
+.wheel .wn.on .lab{fill:var(--c)}
+.wheel .halo{transform-box:fill-box;transform-origin:center}
+.wheel .wn.on .halo{animation:halo 1.3s ease-out infinite}
+@keyframes halo{0%{opacity:.45;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+.wheel .loopar{animation:march 1s linear infinite}
+.wheel .loopar.flash{stroke-width:5;filter:drop-shadow(0 0 4px #FF5A72)}
+@keyframes march{to{stroke-dashoffset:-18}}
+#wc text{transition:opacity .3s}
+#wc.fade text{opacity:0}
+#runner{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.wheel .arc{stroke-dashoffset:0}.wheel .wn{opacity:1;animation:none!important}.wheel .loopar{animation:none}#runner{display:none}}
+/* side panel next to wheel */
+.vside{margin-top:12px}
+.vph{display:grid;gap:8px;margin-bottom:12px}
+.vph a{display:flex;gap:10px;align-items:center;text-decoration:none;color:#fff;border-radius:14px;padding:10px 12px;background:linear-gradient(120deg,var(--c),var(--c2));box-shadow:0 12px 22px -16px var(--c);transition:transform .2s}
+.vph a:hover{transform:translateX(4px)}
+.vph span{font-size:24px}
+.vph b{display:block;font-size:15px}
+.vph small{font-size:12.5px;opacity:.95;line-height:1.35;display:block}
+/* ===== laptop layout ===== */
+@media (min-width:900px){
+  body{font-size:16px}
+  .wrap{max-width:1180px;padding:0 28px}
+  .tb{max-width:1180px;margin:0 auto;padding:0 28px;height:52px}
+  .brand{font-size:16px}
+  .rail{max-width:1180px;padding:6px 28px 9px;gap:3px}
+  .rail a{flex:1 0 auto;justify-content:center;font-size:11.5px;padding:3px 7px 3px 3px;white-space:nowrap;gap:4px}
+  .rail a b{width:20px;height:20px;font-size:11px}
+  .hero{padding:56px 0 50px}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:end}
+  .hero h1{font-size:52px}
+  .hero .lead{font-size:17.5px;grid-column:1}
+  .hero .k,.hero h1{grid-column:1}
+  .hp{grid-column:2;grid-row:1/4;grid-template-columns:1fr;align-self:center;margin:0}
+  .hp a{font-size:16px;padding:14px 16px}
+  .ha{grid-column:1}
+  .sec{margin-top:52px}
+  .sh h2{font-size:28px}
+  .sh p{font-size:15px}
+  .vgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:center}
+  .vside{margin-top:0}
+  .fun{grid-template-columns:repeat(6,1fr)}
+  .thrs{grid-template-columns:repeat(4,1fr)}
+  .line{padding-left:0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+  .line:before,.st:before{display:none}
+  .phh{grid-column:1/-1;margin:14px 0 0}
+  .phh:before{display:none}
+  .phh:first-child{margin-top:0}
+  .st{margin:0;display:flex;flex-direction:column}
+  .st .st-a{margin-top:auto;padding-top:10px}
+  .st:not(:nth-of-type(3n)):after{content:"➜";position:absolute;right:-15px;top:30px;z-index:2;width:22px;height:22px;border-radius:50%;background:#C8102E;color:#fff;font-size:12px;display:grid;place-items:center;box-shadow:0 4px 10px -4px #C8102E}
+  .hand{grid-template-columns:1fr}
+  .loop{margin:16px 0 0;text-align:center}
+  .khos{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+  .bcard{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;padding:20px}
+  .bout{margin-top:0;position:sticky;top:110px}
+  .c5{grid-template-columns:repeat(5,1fr)}
+  .dl{padding:22px}
+}
 </style></head>
 <body data-page="sales-12-buoc/he-thong">
 <header class="top"><div class="wrap tb"><a class="brand" href="#top">Hệ thống Bán hàng <b>12 bước</b></a><span class="who" id="who"></span></div>
@@ -201,9 +269,10 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:14px 16px 2
 
 <div class="wrap">
 <section class="sec" id="vong"><div class="sh"><span>01</span><div><h2>Một vòng khép kín</h2><p>Bấm vào số bước để đến thẻ của bước&nbsp;đó</p></div></div>
-  <div class="card wcard"><svg class="wheel" viewBox="0 0 480 480" role="img" aria-label="Vòng 12 bước"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C8102E"/></marker></defs><path d="M211.4,92.8 A150,150 0 0 1 381.8,191.2" fill="none" stroke="#1D3557" stroke-width="16" stroke-linecap="round" opacity=".9"/><path d="M387.2,211.4 A150,150 0 0 1 288.8,381.8" fill="none" stroke="#12807A" stroke-width="16" stroke-linecap="round" opacity=".9"/><path d="M268.6,387.2 A150,150 0 0 1 98.2,288.8" fill="none" stroke="#E8590C" stroke-width="16" stroke-linecap="round" opacity=".9"/><path d="M92.8,268.6 A150,150 0 0 1 191.2,98.2" fill="none" stroke="#C8102E" stroke-width="16" stroke-linecap="round" opacity=".9"/><path d="M194.4,137.7 A112,112 0 0 1 230.2,128.4" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#ah)"/><a href="#b1" class="wn" data-n="1"><title>Bước 1 · Xây dựng danh sách KHTN</title><circle cx="240.0" cy="90.0" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text x="240.0" y="96.5" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">1</text><text x="240.0" y="59.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2A3445">DS KHTN</text></a><a href="#b2" class="wn" data-n="2"><title>Bước 2 · Tiếp cận để có cuộc hẹn</title><circle cx="315.0" cy="110.1" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text x="315.0" y="116.6" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">2</text><text x="344.0" y="114.6" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Xin hẹn</text></a><a href="#b3" class="wn" data-n="3"><title>Bước 3 · Gặp gỡ khách hàng lần đầu</title><circle cx="369.9" cy="165.0" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text x="369.9" y="171.5" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">3</text><text x="398.9" y="169.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Gặp đầu</text></a><a href="#b4" class="wn" data-n="4"><title>Bước 4 · Thu thập thông tin khách hàng</title><circle cx="390.0" cy="240.0" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text x="390.0" y="246.5" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">4</text><text x="419.0" y="244.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Thu thập</text></a><a href="#b5" class="wn" data-n="5"><title>Bước 5 · Phân tích nhu cầu</title><circle cx="369.9" cy="315.0" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text x="369.9" y="321.5" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">5</text><text x="398.9" y="319.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Phân tích</text></a><a href="#b6" class="wn" data-n="6"><title>Bước 6 · Xây dựng và đóng gói giải pháp</title><circle cx="315.0" cy="369.9" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text x="315.0" y="376.4" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">6</text><text x="344.0" y="374.4" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Giải pháp</text></a><a href="#b7" class="wn" data-n="7"><title>Bước 7 · Trình bày giải pháp</title><circle cx="240.0" cy="390.0" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text x="240.0" y="396.5" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">7</text><text x="240.0" y="432.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2A3445">Trình bày</text></a><a href="#b8" class="wn" data-n="8"><title>Bước 8 · Chốt thử</title><circle cx="165.0" cy="369.9" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text x="165.0" y="376.4" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">8</text><text x="136.0" y="374.4" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Chốt thử</text></a><a href="#b9" class="wn" data-n="9"><title>Bước 9 · Xử lý từ chối</title><circle cx="110.1" cy="315.0" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text x="110.1" y="321.5" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">9</text><text x="81.1" y="319.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Từ chối</text></a><a href="#b10" class="wn" data-n="10"><title>Bước 10 · Trao hợp đồng &amp; xin giới thiệu</title><circle cx="90.0" cy="240.0" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text x="90.0" y="246.5" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">10</text><text x="61.0" y="244.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Trao HĐ</text></a><a href="#b11" class="wn" data-n="11"><title>Bước 11 · Đánh giá định kỳ &amp; xin giới thiệu</title><circle cx="110.1" cy="165.0" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text x="110.1" y="171.5" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">11</text><text x="81.1" y="169.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Đánh giá</text></a><a href="#b12" class="wn" data-n="12"><title>Bước 12 · Chăm sóc khách hàng &amp; xin giới thiệu</title><circle cx="165.0" cy="110.1" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text x="165.0" y="116.6" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">12</text><text x="136.0" y="114.6" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Chăm sóc</text></a><text x="240" y="218" text-anchor="middle" font-size="13" font-weight="800" fill="#C8102E" letter-spacing="1.5">VÒNG KHÉP KÍN</text><text x="240" y="252" text-anchor="middle" font-size="34" font-weight="900" fill="#14213D">12 bước</text><text x="240" y="274" text-anchor="middle" font-size="13" font-weight="600" fill="#5b6576">một hệ thống bán hàng</text><text x="240" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C8102E">↺ Bước 10–12 xin giới thiệu → Bước 1</text></svg></div>
+  <div class="vgrid"><div class="card wcard"><svg class="wheel" id="wheel" viewBox="0 0 480 480" role="img" aria-label="Vòng 12 bước"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C8102E"/></marker><filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter><radialGradient id="cg" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#FFF7EC"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs><circle cx="240" cy="240" r="104" fill="url(#cg)"/><circle cx="240" cy="240" r="150" fill="none" stroke="#EEF1F5" stroke-width="16"/><path class="arc" style="--d:0" pathLength="100" d="M211.4,92.8 A150,150 0 0 1 381.8,191.2" fill="none" stroke="#1D3557" stroke-width="16" stroke-linecap="round"/><path class="arc" style="--d:1" pathLength="100" d="M387.2,211.4 A150,150 0 0 1 288.8,381.8" fill="none" stroke="#12807A" stroke-width="16" stroke-linecap="round"/><path class="arc" style="--d:2" pathLength="100" d="M268.6,387.2 A150,150 0 0 1 98.2,288.8" fill="none" stroke="#E8590C" stroke-width="16" stroke-linecap="round"/><path class="arc" style="--d:3" pathLength="100" d="M92.8,268.6 A150,150 0 0 1 191.2,98.2" fill="none" stroke="#C8102E" stroke-width="16" stroke-linecap="round"/><path class="loopar" id="loopar" d="M194.4,137.7 A112,112 0 0 1 230.2,128.4" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#ah)"/><g id="runner" filter="url(#glow)" opacity="0"><circle class="rt" r="3.5" fill="#FFB443" opacity="0.25"/><circle class="rt" r="4.5" fill="#FFB443" opacity="0.4"/><circle class="rt" r="5.5" fill="#FFB443" opacity="0.6"/><circle class="rh" r="8" fill="#FFB443" stroke="#fff" stroke-width="2.5"/></g><a href="#b1" class="wn" data-n="1" style="--c:#1D3557;--i:0"><title>Bước 1 · Xây dựng danh sách KHTN</title><circle class="halo" cx="240.0" cy="90.0" r="23" fill="#1D3557" opacity="0"/><circle class="core" cx="240.0" cy="90.0" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text class="num" x="240.0" y="96.5" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">1</text><text class="lab" x="240.0" y="59.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2A3445">DS KHTN</text></a><a href="#b2" class="wn" data-n="2" style="--c:#1D3557;--i:1"><title>Bước 2 · Tiếp cận để có cuộc hẹn</title><circle class="halo" cx="315.0" cy="110.1" r="23" fill="#1D3557" opacity="0"/><circle class="core" cx="315.0" cy="110.1" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text class="num" x="315.0" y="116.6" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">2</text><text class="lab" x="344.0" y="114.6" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Xin hẹn</text></a><a href="#b3" class="wn" data-n="3" style="--c:#1D3557;--i:2"><title>Bước 3 · Gặp gỡ khách hàng lần đầu</title><circle class="halo" cx="369.9" cy="165.0" r="23" fill="#1D3557" opacity="0"/><circle class="core" cx="369.9" cy="165.0" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text class="num" x="369.9" y="171.5" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">3</text><text class="lab" x="398.9" y="169.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Gặp đầu</text></a><a href="#b4" class="wn" data-n="4" style="--c:#12807A;--i:3"><title>Bước 4 · Thu thập thông tin khách hàng</title><circle class="halo" cx="390.0" cy="240.0" r="23" fill="#12807A" opacity="0"/><circle class="core" cx="390.0" cy="240.0" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text class="num" x="390.0" y="246.5" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">4</text><text class="lab" x="419.0" y="244.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Thu thập</text></a><a href="#b5" class="wn" data-n="5" style="--c:#12807A;--i:4"><title>Bước 5 · Phân tích nhu cầu</title><circle class="halo" cx="369.9" cy="315.0" r="23" fill="#12807A" opacity="0"/><circle class="core" cx="369.9" cy="315.0" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text class="num" x="369.9" y="321.5" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">5</text><text class="lab" x="398.9" y="319.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Phân tích</text></a><a href="#b6" class="wn" data-n="6" style="--c:#12807A;--i:5"><title>Bước 6 · Xây dựng và đóng gói giải pháp</title><circle class="halo" cx="315.0" cy="369.9" r="23" fill="#12807A" opacity="0"/><circle class="core" cx="315.0" cy="369.9" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text class="num" x="315.0" y="376.4" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">6</text><text class="lab" x="344.0" y="374.4" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Giải pháp</text></a><a href="#b7" class="wn" data-n="7" style="--c:#E8590C;--i:6"><title>Bước 7 · Trình bày giải pháp</title><circle class="halo" cx="240.0" cy="390.0" r="23" fill="#E8590C" opacity="0"/><circle class="core" cx="240.0" cy="390.0" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text class="num" x="240.0" y="396.5" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">7</text><text class="lab" x="240.0" y="432.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2A3445">Trình bày</text></a><a href="#b8" class="wn" data-n="8" style="--c:#E8590C;--i:7"><title>Bước 8 · Chốt thử</title><circle class="halo" cx="165.0" cy="369.9" r="23" fill="#E8590C" opacity="0"/><circle class="core" cx="165.0" cy="369.9" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text class="num" x="165.0" y="376.4" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">8</text><text class="lab" x="136.0" y="374.4" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Chốt thử</text></a><a href="#b9" class="wn" data-n="9" style="--c:#E8590C;--i:8"><title>Bước 9 · Xử lý từ chối</title><circle class="halo" cx="110.1" cy="315.0" r="23" fill="#E8590C" opacity="0"/><circle class="core" cx="110.1" cy="315.0" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text class="num" x="110.1" y="321.5" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">9</text><text class="lab" x="81.1" y="319.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Từ chối</text></a><a href="#b10" class="wn" data-n="10" style="--c:#C8102E;--i:9"><title>Bước 10 · Trao hợp đồng &amp; xin giới thiệu</title><circle class="halo" cx="90.0" cy="240.0" r="23" fill="#C8102E" opacity="0"/><circle class="core" cx="90.0" cy="240.0" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text class="num" x="90.0" y="246.5" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">10</text><text class="lab" x="61.0" y="244.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Trao HĐ</text></a><a href="#b11" class="wn" data-n="11" style="--c:#C8102E;--i:10"><title>Bước 11 · Đánh giá định kỳ &amp; xin giới thiệu</title><circle class="halo" cx="110.1" cy="165.0" r="23" fill="#C8102E" opacity="0"/><circle class="core" cx="110.1" cy="165.0" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text class="num" x="110.1" y="171.5" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">11</text><text class="lab" x="81.1" y="169.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Đánh giá</text></a><a href="#b12" class="wn" data-n="12" style="--c:#C8102E;--i:11"><title>Bước 12 · Chăm sóc khách hàng &amp; xin giới thiệu</title><circle class="halo" cx="165.0" cy="110.1" r="23" fill="#C8102E" opacity="0"/><circle class="core" cx="165.0" cy="110.1" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text class="num" x="165.0" y="116.6" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">12</text><text class="lab" x="136.0" y="114.6" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Chăm sóc</text></a><g id="wc"><text x="240" y="200" text-anchor="middle" font-size="12" font-weight="800" fill="#C8102E" letter-spacing="1.5">VÒNG KHÉP KÍN · 12 BƯỚC</text><text id="wcN" x="240" y="244" text-anchor="middle" font-size="38" font-weight="900" fill="#14213D">12 bước</text><text id="wcT" x="240" y="268" text-anchor="middle" font-size="15" font-weight="800" fill="#14213D">một hệ thống bán hàng</text><text id="wcP" x="240" y="288" text-anchor="middle" font-size="12" font-weight="700" fill="#5b6576">4 chặng · 1 vòng</text></g><text x="240" y="316" text-anchor="middle" font-size="11" font-weight="700" fill="#C8102E">↺ 10–12 xin giới thiệu → về Bước 1</text></svg></div>
+  <div class="vside"><div class="vph"><a href="#gd1" style="--c:#1D3557;--c2:#2E6BD8"><span>🧲</span><div><b>Có nguồn · có hẹn</b><small>Bước 1–3 · Có buổi gặp và được khách cho phép kiểm tra sức khỏe tài chính.</small></div></a><a href="#gd2" style="--c:#12807A;--c2:#1BC5B5"><span>🩺</span><div><b>Khám sức khỏe tài chính</b><small>Bước 4–6 · Khoảng trống khách tự xác nhận và lịch trình bày trong 3–5 ngày.</small></div></a><a href="#gd3" style="--c:#E8590C;--c2:#FFA53A"><span>🎤</span><div><b>Trình bày để chốt</b><small>Bước 7–9 · Hợp đồng ký trong buổi, hoặc lịch hẹn lại cụ thể trong 48 giờ.</small></div></a><a href="#gd4" style="--c:#C8102E;--c2:#FF5A72"><span>🤝</span><div><b>Giữ khách · nhân nguồn</b><small>Bước 10–12 · Khách hài lòng, mua thêm và giới thiệu — tên mới quay về Bước 1.</small></div></a></div>
   <div class="fun"><div style="--c:#1D3557"><b>15</b><span>Danh sách<br><i>B1</i></span></div><div style="--c:#1D3557"><b>10</b><span>Hẹn gặp<br><i>B2</i></span></div><div style="--c:#12807A"><b>5</b><span>Cuộc gặp<br><i>B3–6</i></span></div><div style="--c:#E8590C"><b>3</b><span>Trình bày<br><i>B7–9</i></span></div><div style="--c:#C8102E"><b>1</b><span>Hợp đồng<br><i>B10</i></span></div><div class="pl" style="--c:#B8892A"><b>+3</b><span>Giới thiệu<br><i>B10–12</i></span></div></div>
-  <p class="fcap">Phễu chuẩn mỗi TVV / tuần. Số liệu để tham khảo, GA điều chỉnh theo thực&nbsp;tế.</p>
+  <p class="fcap">Phễu chuẩn mỗi TVV / tuần. Số liệu để tham khảo, GA điều chỉnh theo thực&nbsp;tế.</p></div></div>
 </section>
 
 <section class="sec" id="soi"><div class="sh"><span>02</span><div><h2>🧵 Sợi chỉ đỏ</h2><p>4 thứ TVV mang theo xuyên nhiều bước — làm tốt bước trước, bước sau nhẹ&nbsp;hẳn</p></div></div>
@@ -391,7 +460,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:14px 16px 2
 </section>
 
 <section class="sec" id="xay"><div class="sh"><span>05</span><div><h2>🛠 GA tự xây hệ thống</h2><p>Hệ thống đủ 5 thành phần: Tên · Quy trình · Công cụ · Kịch bản · Tiêu&nbsp;chuẩn</p></div></div>
-  <div class="card bcard">
+  <div class="card bcard"><div class="bl">
     <div class="c5"><span style="--c:#1D3557"><b>Tên</b>Hệ thống Bán hàng 12&nbsp;bước</span><span style="--c:#12807A"><b>Quy trình</b>12 bước · 4&nbsp;chặng</span><span style="--c:#E8590C"><b>Công cụ</b>Thẻ, bảng, báo&nbsp;số</span><span style="--c:#C8102E"><b>Kịch bản</b>Kho kịch bản ở mục&nbsp;04</span><span style="--c:#B8892A"><b>Tiêu chuẩn</b>Phễu 15·10·5·3·1</span></div>
     <label class="tv">Số TVV hoạt động của GA<input id="bTvv" type="number" inputmode="numeric" min="0" max="999" placeholder="Ví dụ 20"></label>
     <div class="bstd" id="bStd"></div>
@@ -403,10 +472,10 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:14px 16px 2
   <label>Ai phụ trách<select data-k="own3"><option>MOA</option><option>GAD</option><option>ExCo bán hàng</option><option>ExCo đào tạo</option><option>TVV</option></select></label>
   <label>Theo dõi ở<select data-k="rit3"><option>Họp MOA</option><option>Họp SB đầu tuần</option><option>15 phút cuối ngày</option><option>Cuối tuần</option></select></label></div><div class="bp" style="--c:#C8102E"><div class="bp-h">🤝 <b>Giữ khách · nhân nguồn</b><small>Bước 10–12</small></div>
   <label>Ai phụ trách<select data-k="own4"><option>MOA</option><option>GAD</option><option>ExCo bán hàng</option><option>ExCo đào tạo</option><option>TVV</option></select></label>
-  <label>Theo dõi ở<select data-k="rit4"><option>Họp MOA</option><option>Họp SB đầu tuần</option><option>15 phút cuối ngày</option><option>Cuối tuần</option></select></label></div></div>
-    <div class="bout"><div class="bo-h">📋 Hệ thống Bán hàng 12 bước – <span id="bGa">GA của tôi</span></div><pre id="bOut"></pre>
+  <label>Theo dõi ở<select data-k="rit4"><option>Họp MOA</option><option>Họp SB đầu tuần</option><option>15 phút cuối ngày</option><option>Cuối tuần</option></select></label></div></div></div>
+    <div class="br"><div class="bout"><div class="bo-h">📋 Hệ thống Bán hàng 12 bước – <span id="bGa">GA của tôi</span></div><pre id="bOut"></pre>
       <div class="bo-a"><button type="button" class="btn" id="bCopy">Chép gửi Zalo</button><button type="button" class="btn ghost" id="bSend">Gửi Team SCD</button></div>
-      <p class="small">Lựa chọn được lưu trên máy này. “Gửi Team SCD” giúp Team SCD biết GA đã xây xong và hỗ trợ khi triển&nbsp;khai.</p></div>
+      <p class="small">Lựa chọn được lưu trên máy này. “Gửi Team SCD” giúp Team SCD biết GA đã xây xong và hỗ trợ khi triển&nbsp;khai.</p></div></div>
   </div>
 </section>
 
@@ -421,7 +490,7 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:14px 16px 2
 </div></main>
 <footer>Hệ thống Bán hàng 12 bước · Team SCD · Cần hỗ&nbsp;trợ: Zalo 0945&nbsp;789&nbsp;292</footer>
 
-<script>(function(){
+<script>window.WDATA=[{"n": 1, "t": "Danh sách KHTN", "p": "Có nguồn · có hẹn", "c": "#1D3557"}, {"n": 2, "t": "Tiếp cận xin hẹn", "p": "Có nguồn · có hẹn", "c": "#1D3557"}, {"n": 3, "t": "Gặp lần đầu", "p": "Có nguồn · có hẹn", "c": "#1D3557"}, {"n": 4, "t": "Thu thập thông tin", "p": "Khám sức khỏe tài chính", "c": "#12807A"}, {"n": 5, "t": "Phân tích nhu cầu", "p": "Khám sức khỏe tài chính", "c": "#12807A"}, {"n": 6, "t": "Đóng gói giải pháp", "p": "Khám sức khỏe tài chính", "c": "#12807A"}, {"n": 7, "t": "Trình bày giải pháp", "p": "Trình bày để chốt", "c": "#E8590C"}, {"n": 8, "t": "Chốt thử", "p": "Trình bày để chốt", "c": "#E8590C"}, {"n": 9, "t": "Xử lý từ chối", "p": "Trình bày để chốt", "c": "#E8590C"}, {"n": 10, "t": "Trao hợp đồng", "p": "Giữ khách · nhân nguồn", "c": "#C8102E"}, {"n": 11, "t": "Đánh giá định kỳ", "p": "Giữ khách · nhân nguồn", "c": "#C8102E"}, {"n": 12, "t": "Chăm sóc khách hàng", "p": "Giữ khách · nhân nguồn", "c": "#C8102E"}];(function(){
   var ENDPOINT="https://script.google.com/macros/s/AKfycbyvc6QmVYdeyCPVMOUilf4wh0aJxMtR3BcmI2x-HdzaPuuM1_TWFEyCy7kzSNkWtNTeAw/exec";
   var PAGE=document.body.getAttribute("data-page"), KU="s12_user", KB="s12_ht_build";
   function ld(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
@@ -480,6 +549,34 @@ footer{text-align:center;font-size:12.5px;color:var(--muted);padding:14px 16px 2
   build(); window.__b=build;
   document.getElementById("bCopy").onclick=function(){ copy(document.getElementById("bOut").textContent); this.textContent="✓ Đã chép"; var t=this; setTimeout(function(){t.textContent="Chép gửi Zalo";},1500); send("click",{note:"chép hệ thống GA"}); };
   document.getElementById("bSend").onclick=function(){ send("system",{note:document.getElementById("bOut").textContent.replace(/\n/g," | ").slice(0,900)}); this.textContent="✓ Đã gửi Team SCD"; this.disabled=true; };
+
+  /* ===== wheel motion ===== */
+  (function(){
+    var svg=document.getElementById("wheel"); if(!svg||!window.WDATA) return;
+    var nodes=[].slice.call(svg.querySelectorAll(".wn")), runner=document.getElementById("runner"), wc=document.getElementById("wc"),
+        N=document.getElementById("wcN"), T=document.getElementById("wcT"), P=document.getElementById("wcP"), loop=document.getElementById("loopar");
+    var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var STEP=1500, cx=240, cy=240, R=150, t0=0, cur=0, hold=0, started=false, raf=0, visible=false;
+    function show(n){ if(n===cur) return; cur=n; nodes.forEach(function(g){ g.classList.toggle("on", +g.dataset.n===n); });
+      var d=WDATA[n-1]; wc.classList.add("fade");
+      setTimeout(function(){ N.textContent="Bước "+n; N.setAttribute("fill",d.c); T.textContent=d.t; P.textContent=d.p; P.setAttribute("fill",d.c); wc.classList.remove("fade"); },220);
+      if(n===1){ loop.classList.add("flash"); setTimeout(function(){loop.classList.remove("flash");},900); } }
+    function tick(now){
+      raf=requestAnimationFrame(tick); if(!visible) return;
+      if(hold && now<hold) return; if(hold){ t0=now-(cur-1)*STEP; hold=0; }
+      var t=(now-t0)%(STEP*12), pos=t/STEP, ang=(-90+pos*30)*Math.PI/180;
+      var circ=runner.querySelectorAll("circle");
+      for(var k=0;k<circ.length;k++){ var lag=(circ.length-1-k)*0.09, a2=(-90+(pos-lag)*30)*Math.PI/180; circ[k].setAttribute("cx",cx+R*Math.cos(a2)); circ[k].setAttribute("cy",cy+R*Math.sin(a2)); }
+      show(Math.floor(pos+0.15)%12+1);
+    }
+    function start(){ if(started) return; started=true; svg.classList.add("go");
+      if(reduce){ return; }
+      setTimeout(function(){ runner.setAttribute("opacity","1"); t0=performance.now(); raf=requestAnimationFrame(tick); },1900); }
+    var io=("IntersectionObserver" in window)? new IntersectionObserver(function(es){ es.forEach(function(e){ visible=e.isIntersecting; if(visible) start(); }); },{threshold:.35}) : null;
+    if(io) io.observe(svg); else { visible=true; start(); }
+    nodes.forEach(function(g){ g.addEventListener("mouseenter",function(){ var n=+g.dataset.n; hold=performance.now()+3500; show(n); });
+      g.addEventListener("touchstart",function(){ hold=performance.now()+3500; show(+g.dataset.n); },{passive:true}); });
+  })();
   document.getElementById("dlPdf").addEventListener("click",function(){ send("download",{note:"bộ kịch bản 12 bước PDF"}); });
 })();
 </script></body></html>
