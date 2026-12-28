@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hệ thống Bán hàng 12 bước · Team SCD</title>
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14213D">
+<meta property="og:title" content="Hệ thống Bán hàng 12 bước · Team SCD"><meta property="og:description" content="12 bước của Thầy Jim nối thành một hệ thống: kịch bản, công cụ và cách GA tự xây hệ thống bán hàng.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700&display=swap">
+<style>:root{--navy:#14213D;--ink:#1E2A3A;--muted:#5B6576;--line:#E9E2D6;--bg:#FBF6EF;--red:#C8102E;--shadow:0 10px 28px -16px rgba(20,33,61,.35)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:15.5px;line-height:1.55}
+a{color:inherit}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+/* top + rail */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,252,247,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tb{display:flex;align-items:center;justify-content:space-between;gap:10px;height:46px}
+.brand{font-weight:700;font-size:14.5px;text-decoration:none;color:var(--navy);white-space:nowrap}
+.brand b{color:var(--red)}
+.who{font-size:11.5px;color:var(--muted);text-align:right;line-height:1.2}
+.who a{color:var(--red);font-weight:700}
+.rail{display:flex;gap:4px;overflow-x:auto;padding:5px 10px 7px;scrollbar-width:none;max-width:820px;margin:0 auto}
+.rail::-webkit-scrollbar{display:none}
+.rail a{flex:0 0 auto;display:flex;align-items:center;gap:5px;text-decoration:none;border:1.5px solid color-mix(in srgb,var(--c) 30%,#fff);background:#fff;border-radius:20px;padding:3px 9px 3px 4px;font-size:12px;font-weight:600;color:var(--ink);transition:.2s}
+.rail a b{width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);display:grid;place-items:center;font-size:12px}
+.rail a.on{background:var(--c);border-color:var(--c);color:#fff}
+.rail a.on b{background:#fff}
+/* hero */
+.hero{background:radial-gradient(700px 380px at 105% -10%,rgba(232,89,12,.55),transparent 60%),radial-gradient(600px 400px at -10% 110%,rgba(18,128,122,.55),transparent 60%),linear-gradient(150deg,#14213D,#1D3557 55%,#7A1023);color:#fff;padding:34px 0 30px}
+.hero .k{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FFD27A;background:rgba(255,255,255,.1);border-radius:20px;padding:5px 11px}
+.hero h1{font-size:34px;line-height:1.12;font-weight:900;margin:12px 0 10px;letter-spacing:-.5px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#FFB443,#FF5A72);-webkit-background-clip:text;color:transparent}
+.hero .lead{font-size:15.5px;opacity:.93;max-width:600px}
+.hp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}
+.hp a{text-decoration:none;color:#fff;font-weight:700;font-size:14px;border-radius:14px;padding:10px 12px;background:linear-gradient(120deg,var(--c),var(--c2));box-shadow:0 10px 20px -12px rgba(0,0,0,.6);border:1.5px solid rgba(255,255,255,.35)}
+.ha{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font:inherit;font-weight:800;font-size:14px;border:0;cursor:pointer;border-radius:12px;padding:10px 14px;background:var(--c,var(--red));color:#fff}
+.btn.ghost{background:#fff;color:var(--c,var(--red));border:1.5px solid color-mix(in srgb,var(--c,var(--red)) 35%,#fff)}
+.btn.big{padding:12px 16px;font-size:15px;background:#fff;color:var(--navy)}
+.btn.big.light{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+/* sections */
+.sec{margin-top:30px;scroll-margin-top:96px}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.sh>span{flex:none;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--red),#FF5A72);border-radius:12px;padding:6px 9px;box-shadow:0 8px 16px -10px var(--red)}
+.sh h2{font-size:22px;line-height:1.2;color:var(--navy);font-weight:900}
+.sh p{color:var(--muted);font-size:14px;margin-top:2px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:14px}
+.small{font-size:12.5px;color:var(--muted)}
+/* wheel */
+.wcard{padding:8px}
+.wheel{display:block;width:100%;max-width:460px;margin:0 auto}
+.wheel .wn{cursor:pointer}.wheel .wn:hover circle{fill:#FFF4E6}
+.fun{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:12px}
+.fun div{background:#fff;border-radius:12px;border-top:4px solid var(--c);padding:7px 2px;text-align:center;box-shadow:var(--shadow)}
+.fun b{display:block;font-size:22px;font-weight:900;color:var(--c);line-height:1.1}
+.fun span{font-size:11px;font-weight:700;line-height:1.25;display:block}
+.fun i{font-style:normal;color:var(--muted);font-weight:600}
+.fun .pl{background:#FFF8E6}
+.fcap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+/* threads */
+.thrs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.thr{background:#fff;border-radius:16px;border:1px solid var(--line);border-left:6px solid var(--c);padding:12px;box-shadow:var(--shadow)}
+.thr-h{font-size:15.5px;color:var(--c)}
+.thr-s{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:8px 0 6px}
+.thr-s a{text-decoration:none;font-weight:800;font-size:12.5px;color:#fff;background:var(--c);border-radius:8px;padding:3px 7px}
+.thr-s i{font-style:normal;color:var(--red);font-weight:900}
+.thr p{font-size:13.5px;color:var(--muted)}
+/* line of stations */
+.line{position:relative;padding-left:22px}
+.line:before{content:"";position:absolute;left:8px;top:10px;bottom:10px;width:4px;border-radius:4px;background:repeating-linear-gradient(180deg,var(--red) 0 10px,#FFB3BE 10px 16px)}
+.phh{position:relative;display:flex;gap:12px;align-items:center;margin:18px 0 10px;border-radius:16px;padding:12px 14px;color:#fff;background:linear-gradient(120deg,var(--c),var(--c2));box-shadow:0 14px 26px -16px var(--c);scroll-margin-top:100px}
+.phh:first-child{margin-top:0}
+.phh:before{content:"";position:absolute;left:-22px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:var(--c);border:4px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.phi{font-size:26px;flex:none}
+.phh small{font-size:11.5px;font-weight:700;letter-spacing:.05em;opacity:.92;text-transform:uppercase}
+.phh h3{font-size:19px;font-weight:900;line-height:1.2}
+.phh p{font-size:13.5px;opacity:.95;margin-top:2px}
+.st{position:relative;background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:12px 14px;margin-bottom:12px;box-shadow:var(--shadow);scroll-margin-top:100px}
+.st:before{content:"";position:absolute;left:-19px;top:22px;width:14px;height:14px;border-radius:50%;background:#fff;border:4px solid var(--c)}
+.st.hl{animation:hl 1.4s ease}
+@keyframes hl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--c) 60%,transparent)}100%{box-shadow:0 0 0 14px transparent}}
+.st-h{display:flex;gap:10px;align-items:center}
+.st-n{flex:none;width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--c),var(--c2));color:#fff;font-weight:900;font-size:20px;display:grid;place-items:center}
+.st-h small{font-size:11.5px;font-weight:700;color:var(--c);text-transform:uppercase;letter-spacing:.04em}
+.st-h h3{font-size:17.5px;line-height:1.25;color:var(--navy);font-weight:800}
+.st-goal{margin:8px 0 6px;font-size:14.5px}
+.st-rem{display:inline-block;font-weight:700;font-size:13.5px;color:var(--c);background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:10px;padding:4px 10px}
+.say{margin:8px 0;font-style:italic;background:#FFF6E5;border-left:4px solid #F4A300;border-radius:0 12px 12px 0;padding:8px 12px;font-size:14px;color:#4a3300}
+.say small{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:#9a6a00;margin-top:3px}
+.hand{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.hand span{font-size:12.5px;line-height:1.35;border-radius:10px;padding:6px 9px;background:#F4F6F9}
+.hand b{display:block;font-size:11px;letter-spacing:.03em;color:var(--muted)}
+.hand .out{background:color-mix(in srgb,var(--c) 10%,#fff)}
+.hand .out b{color:var(--c)}
+.st-t{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tchip{text-decoration:none;font-size:11.5px;font-weight:700;color:var(--c);border:1.5px dashed var(--c);border-radius:20px;padding:2px 8px}
+.st-a{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.st-a .btn{flex:1 1 auto;font-size:13.5px;padding:9px 10px}
+.loop{background:linear-gradient(120deg,#C8102E,#FF5A72);color:#fff;border-radius:16px;padding:12px 14px;font-size:14px;margin-left:22px}
+.loop b{display:block;font-size:16px}
+.loop a{color:#FFE3A3;font-weight:800;white-space:nowrap}
+/* kho */
+.ktool{display:flex;gap:6px;justify-content:flex-end;margin-bottom:8px}
+.ktool button{font:inherit;font-size:12.5px;font-weight:700;border:1px solid var(--line);background:#fff;border-radius:10px;padding:5px 10px;cursor:pointer;color:var(--navy)}
+.khos{display:flex;flex-direction:column;gap:8px}
+.kb{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;box-shadow:var(--shadow);scroll-margin-top:100px;overflow:hidden}
+.kb summary{list-style:none;display:flex;gap:10px;align-items:center;padding:10px 40px 10px 12px;cursor:pointer;position:relative}
+.kb summary::-webkit-details-marker{display:none}
+.kb summary:after{content:"+";position:absolute;right:12px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+.kb[open] summary:after{content:"–"}
+.kn{flex:none;width:32px;height:32px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font-weight:900;display:grid;place-items:center}
+.kt b{display:block;font-size:15px;color:var(--navy);line-height:1.25}
+.kt small{font-size:12px;color:var(--muted)}
+.kbb{padding:0 12px 12px}
+.kl{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--c);margin:10px 0 6px}
+.kl span{text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted);margin-left:4px}
+.kf{list-style:none;counter-reset:k;display:flex;flex-direction:column;gap:5px}
+.kf li{counter-increment:k;position:relative;padding:6px 10px 6px 34px;background:#F7F8FA;border-radius:10px;font-size:13.5px}
+.kf li:before{content:counter(k);position:absolute;left:8px;top:7px;width:19px;height:19px;border-radius:50%;background:var(--c);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+.kf b{display:block;font-size:13.5px;color:var(--navy)}
+.ks{position:relative;background:#FFF6E5;border-left:4px solid #F4A300;border-radius:0 12px 12px 0;padding:8px 12px 10px;margin-bottom:7px}
+.ks .lb{font-size:12px;font-weight:800;color:#9a6a00;padding-right:56px}
+.ks q{display:block;font-style:italic;font-size:14px;margin-top:3px;quotes:"“" "”"}
+.ks q:before{content:open-quote}.ks q:after{content:close-quote}
+.ks .nt{font-size:12.5px;color:var(--muted);margin-top:4px}
+.cp{position:absolute;right:8px;top:7px;font:inherit;font-size:11.5px;font-weight:800;border:0;border-radius:8px;padding:3px 9px;background:#F4A300;color:#fff;cursor:pointer}
+.th{border:1px solid var(--line);border-radius:10px;margin-bottom:5px;background:#fff}
+.th summary{cursor:pointer;font-weight:700;font-size:13.5px;padding:7px 10px;color:var(--navy)}
+.th p{font-size:13.5px;padding:0 10px 8px;color:var(--ink)}
+.kba{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13px;font-weight:700}
+.kba a{color:var(--c);text-decoration:none}
+/* builder */
+.c5{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-bottom:12px}
+.c5 span{border-radius:10px;padding:7px 6px;background:color-mix(in srgb,var(--c) 10%,#fff);border-top:4px solid var(--c);font-size:11.5px;line-height:1.3}
+.c5 b{display:block;color:var(--c);font-size:13px}
+.tv{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:700;font-size:14px;margin-bottom:8px}
+.tv input{width:110px;font:inherit;font-weight:800;font-size:16px;border:1.5px solid var(--line);border-radius:10px;padding:7px 10px;text-align:center}
+.bstd{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin-bottom:12px}
+.bstd span{text-align:center;background:#F7F8FA;border-radius:10px;padding:6px 2px;font-size:10.5px;font-weight:700;line-height:1.2}
+.bstd b{display:block;font-size:17px;color:var(--navy)}
+.bps{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bp{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:9px}
+.bp-h{font-size:14px;color:var(--c);margin-bottom:6px}
+.bp-h small{display:block;color:var(--muted);font-weight:600;font-size:11.5px}
+.bp label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-top:4px}
+.bp select{display:block;width:100%;font:inherit;font-size:13.5px;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;margin-top:2px;background:#fff;color:var(--ink)}
+.bout{margin-top:12px;border-radius:14px;background:#14213D;color:#fff;padding:12px}
+.bo-h{font-weight:800;font-size:15px;color:#FFD27A}
+.bout pre{white-space:pre-wrap;font:inherit;font-size:13.5px;line-height:1.55;margin:8px 0}
+.bo-a{display:flex;gap:6px;flex-wrap:wrap}
+.bout .btn{background:#FFB443;color:#14213D}.bout .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.bout .small{color:rgba(255,255,255,.7);margin-top:8px}
+/* download */
+.dl{display:flex;gap:12px;align-items:flex-start}
+.dl-i{font-size:40px;line-height:1}
+.dl b{font-size:16px;color:var(--navy)}
+.dl small{display:block;color:var(--muted);font-size:12.5px}
+.dl ol{margin:8px 0 10px 18px;font-size:13.5px}
+.tips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tips a{text-decoration:none;font-size:12.5px;font-weight:700;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 10px}
+.end{margin:30px 0 10px;text-align:center;font-weight:800;font-size:17px;color:var(--navy);font-style:italic}
+.end small{display:block;font-style:normal;font-weight:600;font-size:12px;color:var(--muted);margin-top:4px}
+.note{font-size:12px;color:var(--muted);background:#F2F4F7;border-radius:12px;padding:10px 12px;margin:10px 0 20px}
+footer{text-align:center;font-size:12.5px;color:var(--muted);padding:14px 16px 28px}
+/* gate */
+.gate{position:fixed;inset:0;z-index:60;background:radial-gradient(600px 400px at 100% 0,rgba(232,89,12,.6),transparent 60%),linear-gradient(150deg,#14213D,#1D3557 60%,#7A1023);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto}
+.gate-c{background:#fff;border-radius:22px;max-width:420px;width:100%;overflow:hidden;box-shadow:0 30px 80px -24px rgba(0,0,0,.6)}
+.gate-h{padding:22px 22px 16px;text-align:center;background:linear-gradient(135deg,#C8102E,#E8590C);color:#fff}
+.gate-h .k{font-size:11px;font-weight:800;letter-spacing:.14em;color:#FFE3A3}
+.gate-h h2{font-size:22px;font-weight:900;margin:6px 0 4px}
+.gate-h p{font-size:13.5px;opacity:.95}
+.gate-r{display:flex;justify-content:center;gap:4px;margin-top:10px}
+.gate-r i{width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.22);font-style:normal;font-size:10px;font-weight:800;display:grid;place-items:center}
+.gate form{padding:16px 22px 20px}
+.gate label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:10px}
+.gate input{display:block;width:100%;font:inherit;font-size:16px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:4px}
+.gate .err{color:var(--red);font-size:13px;min-height:18px}
+.gate .btn{width:100%;padding:12px;font-size:15.5px}
+.gate .pv{font-size:12px;color:var(--muted);text-align:center;margin-top:8px}
+@media (max-width:640px){
+  .hero h1{font-size:29px}
+  .thrs,.hand{grid-template-columns:1fr}
+  .bps{grid-template-columns:1fr}.bp{display:grid;grid-template-columns:1fr 1fr;gap:0 8px}.bp-h{grid-column:1/-1}.bp label{margin-top:0}
+  .fun{grid-template-columns:repeat(3,1fr)}
+  .c5{grid-template-columns:1fr;gap:4px}.c5 span{display:flex;gap:8px;align-items:baseline;border-top:0;border-left:4px solid var(--c);font-size:12.5px}.c5 b{flex:none;width:74px}
+  .bstd{grid-template-columns:repeat(3,1fr)}
+  .sh h2{font-size:20px}
+}
+@media print{.top,.gate,.cp,.ktool{display:none!important}}
+</style></head>
+<body data-page="sales-12-buoc/he-thong">
+<header class="top"><div class="wrap tb"><a class="brand" href="#top">Hệ thống Bán hàng <b>12 bước</b></a><span class="who" id="who"></span></div>
+<nav class="rail" id="rail" aria-label="12 bước"><a href="#b1" style="--c:#1D3557" data-n="1"><b>1</b><span>DS KHTN</span></a><a href="#b2" style="--c:#1D3557" data-n="2"><b>2</b><span>Xin hẹn</span></a><a href="#b3" style="--c:#1D3557" data-n="3"><b>3</b><span>Gặp đầu</span></a><a href="#b4" style="--c:#12807A" data-n="4"><b>4</b><span>Thu thập</span></a><a href="#b5" style="--c:#12807A" data-n="5"><b>5</b><span>Phân tích</span></a><a href="#b6" style="--c:#12807A" data-n="6"><b>6</b><span>Giải pháp</span></a><a href="#b7" style="--c:#E8590C" data-n="7"><b>7</b><span>Trình bày</span></a><a href="#b8" style="--c:#E8590C" data-n="8"><b>8</b><span>Chốt thử</span></a><a href="#b9" style="--c:#E8590C" data-n="9"><b>9</b><span>Từ chối</span></a><a href="#b10" style="--c:#C8102E" data-n="10"><b>10</b><span>Trao HĐ</span></a><a href="#b11" style="--c:#C8102E" data-n="11"><b>11</b><span>Đánh giá</span></a><a href="#b12" style="--c:#C8102E" data-n="12"><b>12</b><span>Chăm sóc</span></a></nav></header>
+<main id="top">
+<section class="hero"><div class="wrap">
+  <span class="k">Team SCD × GAD Executive+ · Trọn bộ Tip tuần&nbsp;1–4</span>
+  <h1>Hệ thống Bán hàng<br><em>12 bước</em> của GA</h1>
+  <p class="lead">Mười hai bước của Thầy Jim nối thành một vòng: bước trước trao “món hàng” cho bước sau, bước cuối mang khách mới về bước&nbsp;đầu.</p>
+  <div class="hp"><a href="#gd1" style="--c:#1D3557;--c2:#2E6BD8">🧲 Có nguồn · có hẹn</a><a href="#gd2" style="--c:#12807A;--c2:#1BC5B5">🩺 Khám sức khỏe tài chính</a><a href="#gd3" style="--c:#E8590C;--c2:#FFA53A">🎤 Trình bày để chốt</a><a href="#gd4" style="--c:#C8102E;--c2:#FF5A72">🤝 Giữ khách · nhân nguồn</a></div>
+  <div class="ha"><a class="btn big" href="#vong">Xem vòng 12 bước ↓</a><a class="btn big light" href="#tai" data-ev="hero tải">⬇ Trọn bộ kịch bản PDF</a></div>
+</div></section>
+
+<div class="wrap">
+<section class="sec" id="vong"><div class="sh"><span>01</span><div><h2>Một vòng khép kín</h2><p>Bấm vào số bước để đến thẻ của bước&nbsp;đó</p></div></div>
+  <div class="card wcard"><svg class="wheel" viewBox="0 0 480 480" role="img" aria-label="Vòng 12 bước"><defs><marker id="ah" markerWidth="8" markerHeight="8" refX="5" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#C8102E"/></marker></defs><path d="M211.4,92.8 A150,150 0 0 1 381.8,191.2" fill="none" stroke="#1D3557" stroke-width="16" stroke-linecap="round" opacity=".9"/><path d="M387.2,211.4 A150,150 0 0 1 288.8,381.8" fill="none" stroke="#12807A" stroke-width="16" stroke-linecap="round" opacity=".9"/><path d="M268.6,387.2 A150,150 0 0 1 98.2,288.8" fill="none" stroke="#E8590C" stroke-width="16" stroke-linecap="round" opacity=".9"/><path d="M92.8,268.6 A150,150 0 0 1 191.2,98.2" fill="none" stroke="#C8102E" stroke-width="16" stroke-linecap="round" opacity=".9"/><path d="M194.4,137.7 A112,112 0 0 1 230.2,128.4" fill="none" stroke="#C8102E" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#ah)"/><a href="#b1" class="wn" data-n="1"><title>Bước 1 · Xây dựng danh sách KHTN</title><circle cx="240.0" cy="90.0" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text x="240.0" y="96.5" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">1</text><text x="240.0" y="59.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2A3445">DS KHTN</text></a><a href="#b2" class="wn" data-n="2"><title>Bước 2 · Tiếp cận để có cuộc hẹn</title><circle cx="315.0" cy="110.1" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text x="315.0" y="116.6" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">2</text><text x="344.0" y="114.6" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Xin hẹn</text></a><a href="#b3" class="wn" data-n="3"><title>Bước 3 · Gặp gỡ khách hàng lần đầu</title><circle cx="369.9" cy="165.0" r="23" fill="#fff" stroke="#1D3557" stroke-width="5"/><text x="369.9" y="171.5" text-anchor="middle" font-size="18" font-weight="800" fill="#1D3557">3</text><text x="398.9" y="169.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Gặp đầu</text></a><a href="#b4" class="wn" data-n="4"><title>Bước 4 · Thu thập thông tin khách hàng</title><circle cx="390.0" cy="240.0" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text x="390.0" y="246.5" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">4</text><text x="419.0" y="244.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Thu thập</text></a><a href="#b5" class="wn" data-n="5"><title>Bước 5 · Phân tích nhu cầu</title><circle cx="369.9" cy="315.0" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text x="369.9" y="321.5" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">5</text><text x="398.9" y="319.5" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Phân tích</text></a><a href="#b6" class="wn" data-n="6"><title>Bước 6 · Xây dựng và đóng gói giải pháp</title><circle cx="315.0" cy="369.9" r="23" fill="#fff" stroke="#12807A" stroke-width="5"/><text x="315.0" y="376.4" text-anchor="middle" font-size="18" font-weight="800" fill="#12807A">6</text><text x="344.0" y="374.4" text-anchor="start" font-size="13" font-weight="700" fill="#2A3445">Giải pháp</text></a><a href="#b7" class="wn" data-n="7"><title>Bước 7 · Trình bày giải pháp</title><circle cx="240.0" cy="390.0" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text x="240.0" y="396.5" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">7</text><text x="240.0" y="432.0" text-anchor="middle" font-size="13" font-weight="700" fill="#2A3445">Trình bày</text></a><a href="#b8" class="wn" data-n="8"><title>Bước 8 · Chốt thử</title><circle cx="165.0" cy="369.9" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text x="165.0" y="376.4" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">8</text><text x="136.0" y="374.4" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Chốt thử</text></a><a href="#b9" class="wn" data-n="9"><title>Bước 9 · Xử lý từ chối</title><circle cx="110.1" cy="315.0" r="23" fill="#fff" stroke="#E8590C" stroke-width="5"/><text x="110.1" y="321.5" text-anchor="middle" font-size="18" font-weight="800" fill="#E8590C">9</text><text x="81.1" y="319.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Từ chối</text></a><a href="#b10" class="wn" data-n="10"><title>Bước 10 · Trao hợp đồng &amp; xin giới thiệu</title><circle cx="90.0" cy="240.0" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text x="90.0" y="246.5" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">10</text><text x="61.0" y="244.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Trao HĐ</text></a><a href="#b11" class="wn" data-n="11"><title>Bước 11 · Đánh giá định kỳ &amp; xin giới thiệu</title><circle cx="110.1" cy="165.0" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text x="110.1" y="171.5" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">11</text><text x="81.1" y="169.5" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Đánh giá</text></a><a href="#b12" class="wn" data-n="12"><title>Bước 12 · Chăm sóc khách hàng &amp; xin giới thiệu</title><circle cx="165.0" cy="110.1" r="23" fill="#fff" stroke="#C8102E" stroke-width="5"/><text x="165.0" y="116.6" text-anchor="middle" font-size="18" font-weight="800" fill="#C8102E">12</text><text x="136.0" y="114.6" text-anchor="end" font-size="13" font-weight="700" fill="#2A3445">Chăm sóc</text></a><text x="240" y="218" text-anchor="middle" font-size="13" font-weight="800" fill="#C8102E" letter-spacing="1.5">VÒNG KHÉP KÍN</text><text x="240" y="252" text-anchor="middle" font-size="34" font-weight="900" fill="#14213D">12 bước</text><text x="240" y="274" text-anchor="middle" font-size="13" font-weight="600" fill="#5b6576">một hệ thống bán hàng</text><text x="240" y="294" text-anchor="middle" font-size="11.5" font-weight="700" fill="#C8102E">↺ Bước 10–12 xin giới thiệu → Bước 1</text></svg></div>
+  <div class="fun"><div style="--c:#1D3557"><b>15</b><span>Danh sách<br><i>B1</i></span></div><div style="--c:#1D3557"><b>10</b><span>Hẹn gặp<br><i>B2</i></span></div><div style="--c:#12807A"><b>5</b><span>Cuộc gặp<br><i>B3–6</i></span></div><div style="--c:#E8590C"><b>3</b><span>Trình bày<br><i>B7–9</i></span></div><div style="--c:#C8102E"><b>1</b><span>Hợp đồng<br><i>B10</i></span></div><div class="pl" style="--c:#B8892A"><b>+3</b><span>Giới thiệu<br><i>B10–12</i></span></div></div>
+  <p class="fcap">Phễu chuẩn mỗi TVV / tuần. Số liệu để tham khảo, GA điều chỉnh theo thực&nbsp;tế.</p>
+</section>
+
+<section class="sec" id="soi"><div class="sh"><span>02</span><div><h2>🧵 Sợi chỉ đỏ</h2><p>4 thứ TVV mang theo xuyên nhiều bước — làm tốt bước trước, bước sau nhẹ&nbsp;hẳn</p></div></div>
+  <div class="thrs"><div class="thr" style="--c:#1D3557"><div class="thr-h">💬 <b>“Vì sao” của khách</b></div><div class="thr-s"><a href="#b3" style="--c:#1D3557">B3</a><i>→</i><a href="#b4" style="--c:#12807A">B4</a><i>→</i><a href="#b7" style="--c:#E8590C">B7</a><i>→</i><a href="#b10" style="--c:#C8102E">B10</a></div><p>Hỏi ở buổi gặp đầu, ghi khi khám, mở đầu buổi trình bày, nhắc lại khi trao hợp đồng.</p></div><div class="thr" style="--c:#12807A"><div class="thr-h">🔍 <b>Khoảng trống</b></div><div class="thr-s"><a href="#b5" style="--c:#12807A">B5</a><i>→</i><a href="#b6" style="--c:#12807A">B6</a><i>→</i><a href="#b7" style="--c:#E8590C">B7</a><i>→</i><a href="#b11" style="--c:#C8102E">B11</a></div><p>Khách tự chọn khoảng trống → đóng gói giải pháp → Kịch bản B → khoảng trống mới khi đánh giá.</p></div><div class="thr" style="--c:#E8590C"><div class="thr-h">⚖️ <b>2 phương án</b></div><div class="thr-s"><a href="#b6" style="--c:#12807A">B6</a><i>→</i><a href="#b7" style="--c:#E8590C">B7</a><i>→</i><a href="#b8" style="--c:#E8590C">B8</a><i>→</i><a href="#b9" style="--c:#E8590C">B9</a></div><p>Chuẩn bị 2 phương án → trình bày → chốt thử “chọn 1 hay 2” → phản đối về phí quay về PA 1.</p></div><div class="thr" style="--c:#C8102E"><div class="thr-h">🤝 <b>Xin giới thiệu</b></div><div class="thr-s"><a href="#b9" style="--c:#E8590C">B9</a><i>→</i><a href="#b10" style="--c:#C8102E">B10</a><i>→</i><a href="#b11" style="--c:#C8102E">B11</a><i>→</i><a href="#b12" style="--c:#C8102E">B12</a><i>→</i><a href="#b1" style="--c:#1D3557">B1</a><i>→</i><a href="#b2" style="--c:#1D3557">B2</a></div><p>Xin trước khi rời nhà khách → người được giới thiệu vào danh sách → lời mở nhắc tên người giới thiệu.</p></div></div>
+</section>
+
+<section class="sec" id="tram"><div class="sh"><span>03</span><div><h2>12 trạm của hệ thống</h2><p>Mỗi thẻ: đích của bước, câu cần nhớ, câu thoại mẫu và món trao cho bước&nbsp;sau</p></div></div>
+  <div class="line"><div class="phh" id="gd1" style="--c:#1D3557;--c2:#2E6BD8"><span class="phi">🧲</span><div><small>Chặng 1 · Bước 1–3 · từ Tip 2</small><h3>Có nguồn · có hẹn</h3><p>🎯 Có buổi gặp và được khách cho phép kiểm tra sức khỏe tài chính.</p></div></div><article class="st" id="b1" style="--c:#1D3557;--c2:#2E6BD8">
+  <div class="st-h"><span class="st-n">1</span><div><small>Bước 1/12 · Có nguồn · có hẹn</small><h3>Xây dựng danh sách KHTN</h3></div></div>
+  <p class="st-goal">Mỗi tuần, mỗi TVV có 15 khách hàng tiềm năng ưu tiên đã được chấm điểm và có lý do để gọi.</p>
+  <p class="st-rem">💡 Chọn đúng người trước, rồi mới nhấc máy</p>
+  <p class="say">“Khoa ơi, mình đang học quy trình tư vấn mới, cần luyện với người mình tin. Cho mình trình bày thử với vợ chồng ông 30 phút nhé? Không mua gì hết, chỉ cần góp ý thật lòng.”<small>Với người thân quen · xin trình bày thử</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 12</b>3 tên giới thiệu → quay về Bước 1</span><span class="out"><b>➜ Trao cho Bước 2</b>15 tên đã chấm 4C</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#C8102E">🤝 Xin giới thiệu</a></div>
+  <div class="st-a"><a class="btn" href="#k1" data-ev="kho 1">📘 Kịch bản Bước 1</a><a class="btn ghost" href="../buoc-01/" data-ev="chi tiết 1">Trang chi tiết →</a></div>
+</article><article class="st" id="b2" style="--c:#1D3557;--c2:#2E6BD8">
+  <div class="st-h"><span class="st-n">2</span><div><small>Bước 2/12 · Có nguồn · có hẹn</small><h3>Tiếp cận để có cuộc hẹn</h3></div></div>
+  <p class="st-goal">Biến danh sách thành lịch hẹn: mỗi cuộc gọi có chủ đích, xin 30 phút gặp, không bán qua điện thoại.</p>
+  <p class="st-rem">💡 Kết nối → Lý do → Giá trị → Xin hẹn 30 phút</p>
+  <p class="say">“Em chào anh Minh, em là Hùng, tư vấn viên Pru. Anh Tuấn đã hỏi ý kiến anh trước khi kết nối với em. Em xin phép trao đổi ngắn: nếu anh quan tâm, em muốn dành 30 phút cùng anh tìm hiểu cách xây dựng kế hoạch bảo vệ tài chính gia đình. Anh thấy mình có tiện gặp chiều thứ Tư hoặc sáng thứ Năm không ạ?”<small>Khách được khách hàng cũ giới thiệu</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 1</b>15 tên đã chấm 4C</span><span class="out"><b>➜ Trao cho Bước 3</b>Lịch hẹn 30 phút đã xác nhận</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#C8102E">🤝 Xin giới thiệu</a></div>
+  <div class="st-a"><a class="btn" href="#k2" data-ev="kho 2">📘 Kịch bản Bước 2</a><a class="btn ghost" href="../buoc-02/" data-ev="chi tiết 2">Trang chi tiết →</a></div>
+</article><article class="st" id="b3" style="--c:#1D3557;--c2:#2E6BD8">
+  <div class="st-h"><span class="st-n">3</span><div><small>Bước 3/12 · Có nguồn · có hẹn</small><h3>Gặp gỡ khách hàng lần đầu</h3></div></div>
+  <p class="st-goal">Buổi gặp đầu tạo được niềm tin, giúp khách hiểu cách mình làm việc, và khách tự nguyện đồng ý làm KT SKTC.</p>
+  <p class="st-rem">💡 Được tin → Được hiểu → Đồng ý tiếp</p>
+  <p class="say">“Trước khi bắt đầu, em xin phép giới thiệu đôi chút về bản thân… [Vì sao em làm nghề]. Em làm việc giống như bác sĩ: trước hết cần tìm hiểu, phân tích rồi mới đề xuất. Anh chị là người quyết định. Anh/chị thấy cách làm này thế nào ạ?”<small>Script nhớ nhanh · “Vì sao” → bác sĩ → xin phép</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 2</b>Lịch hẹn 30 phút đã xác nhận</span><span class="out"><b>➜ Trao cho Bước 4</b>Lời đồng ý KT SKTC + “Vì sao” của khách</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#1D3557">💬 “Vì sao” của khách</a></div>
+  <div class="st-a"><a class="btn" href="#k3" data-ev="kho 3">📘 Kịch bản Bước 3</a><a class="btn ghost" href="../buoc-03/" data-ev="chi tiết 3">Trang chi tiết →</a></div>
+</article><div class="phh" id="gd2" style="--c:#12807A;--c2:#1BC5B5"><span class="phi">🩺</span><div><small>Chặng 2 · Bước 4–6 · từ Tip 3</small><h3>Khám sức khỏe tài chính</h3><p>🎯 Khoảng trống khách tự xác nhận và lịch trình bày trong 3–5 ngày.</p></div></div><article class="st" id="b4" style="--c:#12807A;--c2:#1BC5B5">
+  <div class="st-h"><span class="st-n">4</span><div><small>Bước 4/12 · Khám sức khỏe tài chính</small><h3>Thu thập thông tin khách hàng</h3></div></div>
+  <p class="st-goal">Buổi KT SKTC mở đầu bằng niềm tin, rồi mới hỏi; mỗi phần hỏi đều có lý do vì khách.</p>
+  <p class="st-rem">💡 Niềm tin trước, dữ liệu sau</p>
+  <p class="say">“Trước khi bắt đầu, em xin hứa với anh/chị 3 điều: mọi thông tin được bảo mật, kể cả với người giới thiệu; anh/chị chia sẻ càng đúng thì em phân tích càng chính xác; và em chỉ đề xuất điều em sẽ chọn nếu ở vị trí anh/chị.”<small>3 lời hứa</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 3</b>Lời đồng ý KT SKTC + “Vì sao” của khách</span><span class="out"><b>➜ Trao cho Bước 5</b>Dữ liệu thật của gia đình</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#1D3557">💬 “Vì sao” của khách</a></div>
+  <div class="st-a"><a class="btn" href="#k4" data-ev="kho 4">📘 Kịch bản Bước 4</a><a class="btn ghost" href="../buoc-04/" data-ev="chi tiết 4">Trang chi tiết →</a></div>
+</article><article class="st" id="b5" style="--c:#12807A;--c2:#1BC5B5">
+  <div class="st-h"><span class="st-n">5</span><div><small>Bước 5/12 · Khám sức khỏe tài chính</small><h3>Phân tích nhu cầu</h3></div></div>
+  <p class="st-goal">Cùng khách nhìn thấy Hiện tại → Mục tiêu → Khoảng trống, và để khách tự chọn khoảng trống lo nhất.</p>
+  <p class="st-rem">💡 Khen trước, khoảng trống sau</p>
+  <p class="say">“Trước hết, nhà mình đang làm rất tốt việc tiết kiệm đều đặn. Không phải gia đình nào cũng làm được.”<small>Ghi nhận trước</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 4</b>Dữ liệu thật của gia đình</span><span class="out"><b>➜ Trao cho Bước 6</b>Khoảng trống khách tự chọn</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#12807A">🔍 Khoảng trống</a></div>
+  <div class="st-a"><a class="btn" href="#k5" data-ev="kho 5">📘 Kịch bản Bước 5</a><a class="btn ghost" href="../buoc-05/" data-ev="chi tiết 5">Trang chi tiết →</a></div>
+</article><article class="st" id="b6" style="--c:#12807A;--c2:#1BC5B5">
+  <div class="st-h"><span class="st-n">6</span><div><small>Bước 6/12 · Khám sức khỏe tài chính</small><h3>Xây dựng và đóng gói giải pháp</h3></div></div>
+  <p class="st-goal">Từ khoảng trống khách đã chọn, chuẩn bị 2 phương án theo thứ tự Bảo vệ → Tiết kiệm → Đầu tư, và chốt lịch trình bày.</p>
+  <p class="st-rem">💡 Bảo vệ luôn đi trước</p>
+  <p class="say">“Em xin 3 ngày để chuẩn bị 2 phương án: một theo ngân sách anh/chị đưa ra, một là phương án em sẽ chọn nếu ở vị trí anh/chị. Thứ … hay thứ … tiện cho anh/chị hơn ạ?”<small>Câu hẹn trình bày (cuối buổi KT SKTC)</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 5</b>Khoảng trống khách tự chọn</span><span class="out"><b>➜ Trao cho Bước 7</b>2 phương án + lịch trình bày 3–5 ngày</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#12807A">🔍 Khoảng trống</a><a href="#soi" class="tchip" style="--c:#E8590C">⚖️ 2 phương án</a></div>
+  <div class="st-a"><a class="btn" href="#k6" data-ev="kho 6">📘 Kịch bản Bước 6</a><a class="btn ghost" href="../buoc-06/" data-ev="chi tiết 6">Trang chi tiết →</a></div>
+</article><div class="phh" id="gd3" style="--c:#E8590C;--c2:#FFA53A"><span class="phi">🎤</span><div><small>Chặng 3 · Bước 7–9 · từ Tip 3 & 4</small><h3>Trình bày để chốt</h3><p>🎯 Hợp đồng ký trong buổi, hoặc lịch hẹn lại cụ thể trong 48 giờ.</p></div></div><article class="st" id="b7" style="--c:#E8590C;--c2:#FFA53A">
+  <div class="st-h"><span class="st-n">7</span><div><small>Bước 7/12 · Trình bày để chốt</small><h3>Trình bày giải pháp</h3></div></div>
+  <p class="st-goal">Buổi trình bày mở bằng mục tiêu của khách, đi theo 1 trong 3 kịch bản, bảo vệ đi trước và kết thúc bằng 2 phương án để khách chọn.</p>
+  <p class="st-rem">💡 Hỏi · Vẽ · Con số · Khách chọn</p>
+  <p class="say">“Hôm trước anh/chị chia sẻ mục tiêu là … và lo nhất là … Hôm nay em mang 2 phương án để anh/chị chọn.”<small>Nhịp 1 · Nhắc mục tiêu</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 6</b>2 phương án + lịch trình bày 3–5 ngày</span><span class="out"><b>➜ Trao cho Bước 8</b>Khách thấy giải pháp cho mục tiêu của mình</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#1D3557">💬 “Vì sao” của khách</a><a href="#soi" class="tchip" style="--c:#12807A">🔍 Khoảng trống</a><a href="#soi" class="tchip" style="--c:#E8590C">⚖️ 2 phương án</a></div>
+  <div class="st-a"><a class="btn" href="#k7" data-ev="kho 7">📘 Kịch bản Bước 7</a><a class="btn ghost" href="../buoc-07/" data-ev="chi tiết 7">Trang chi tiết →</a></div>
+</article><article class="st" id="b8" style="--c:#E8590C;--c2:#FFA53A">
+  <div class="st-h"><span class="st-n">8</span><div><small>Bước 8/12 · Trình bày để chốt</small><h3>Chốt thử</h3></div></div>
+  <p class="st-goal">Dẫn khách đi qua nhiều cái “Có” nhỏ để cái “Có” cuối đến tự nhiên, bằng câu hỏi lựa chọn giữa 2 phương án.</p>
+  <p class="st-rem">💡 Nhiều cái “Có” nhỏ → cái “Có” cuối</p>
+  <p class="say">“Phần bảo vệ này anh/chị thấy đã an tâm chưa ạ?”<small>Cái “Có” nhỏ · bảo vệ</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 7</b>Khách thấy giải pháp cho mục tiêu của mình</span><span class="out"><b>➜ Trao cho Bước 9</b>Câu chọn phương án · băn khoăn còn lại</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#E8590C">⚖️ 2 phương án</a></div>
+  <div class="st-a"><a class="btn" href="#k8" data-ev="kho 8">📘 Kịch bản Bước 8</a><a class="btn ghost" href="../buoc-08/" data-ev="chi tiết 8">Trang chi tiết →</a></div>
+</article><article class="st" id="b9" style="--c:#E8590C;--c2:#FFA53A">
+  <div class="st-h"><span class="st-n">9</span><div><small>Bước 9/12 · Trình bày để chốt</small><h3>Xử lý từ chối</h3></div></div>
+  <p class="st-goal">Xem phản đối là câu hỏi chưa được trả lời: đi đủ 4 bước, không tranh luận, và luôn kết thúc bằng một lựa chọn cụ thể.</p>
+  <p class="st-rem">💡 Đồng cảm → Hỏi lại → Giải đáp → Chốt lại</p>
+  <p class="say">“Cảm ơn anh/chị đã tin em. Mình hoàn tất hồ sơ luôn để quyền lợi bắt đầu sớm nhất nhé.”<small>Khách đồng ý · hoàn tất ngay</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 8</b>Câu chọn phương án · băn khoăn còn lại</span><span class="out"><b>➜ Trao cho Bước 10</b>Hồ sơ hoàn tất · 3 tên giới thiệu</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#E8590C">⚖️ 2 phương án</a><a href="#soi" class="tchip" style="--c:#C8102E">🤝 Xin giới thiệu</a></div>
+  <div class="st-a"><a class="btn" href="#k9" data-ev="kho 9">📘 Kịch bản Bước 9</a><a class="btn ghost" href="../buoc-09/" data-ev="chi tiết 9">Trang chi tiết →</a></div>
+</article><div class="phh" id="gd4" style="--c:#C8102E;--c2:#FF5A72"><span class="phi">🤝</span><div><small>Chặng 4 · Bước 10–12 · từ Tip 1</small><h3>Giữ khách · nhân nguồn</h3><p>🎯 Khách hài lòng, mua thêm và giới thiệu — tên mới quay về Bước 1.</p></div></div><article class="st" id="b10" style="--c:#C8102E;--c2:#FF5A72">
+  <div class="st-h"><span class="st-n">10</span><div><small>Bước 10/12 · Giữ khách · nhân nguồn</small><h3>Trao hợp đồng &amp; xin giới thiệu</h3></div></div>
+  <p class="st-goal">Trao tận tay mọi hợp đồng mới, kể cả khi khách đã nhận qua email, và kết thúc buổi trao bằng xin giới thiệu.</p>
+  <p class="st-rem">💡 Chúc mừng → Vì sao → Điểm chính → Xin giới thiệu</p>
+  <p class="say">“Chúc mừng anh/chị, hợp đồng của mình đã phát hành. Em muốn trao tận tay và dành khoảng 20 phút để mình cùng xem lại những điểm quan trọng nhất. Thứ … hay thứ … tiện cho anh/chị ạ?”<small>Hẹn buổi trao</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 9</b>Hồ sơ hoàn tất · 3 tên giới thiệu</span><span class="out"><b>➜ Trao cho Bước 11</b>Lịch đánh giá trước 12 tháng</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#1D3557">💬 “Vì sao” của khách</a><a href="#soi" class="tchip" style="--c:#C8102E">🤝 Xin giới thiệu</a></div>
+  <div class="st-a"><a class="btn" href="#k10" data-ev="kho 10">📘 Kịch bản Bước 10</a><a class="btn ghost" href="../buoc-10/" data-ev="chi tiết 10">Trang chi tiết →</a></div>
+</article><article class="st" id="b11" style="--c:#C8102E;--c2:#FF5A72">
+  <div class="st-h"><span class="st-n">11</span><div><small>Bước 11/12 · Giữ khách · nhân nguồn</small><h3>Đánh giá định kỳ &amp; xin giới thiệu</h3></div></div>
+  <p class="st-goal">Mỗi khách hàng được hẹn đánh giá trước 12 tháng, và khi hoàn cảnh thay đổi; mỗi buổi đánh giá là một buổi KT SKTC cho khách hàng hiện hữu.</p>
+  <p class="st-rem">💡 Gia đình đã lớn hơn hợp đồng</p>
+  <p class="say">“Chào chị Hoa, em là Lan, tư vấn viên phụ trách hợp đồng của chị. Cả năm qua chị và gia đình vẫn khỏe chứ ạ? … Cuối năm em đang gặp lại từng khách hàng để rà soát hợp đồng: quyền lợi đang có, thông tin người thụ hưởng, và kiểm tra sức khỏe tài chính của gia đình. Chị cho em 30 phút được không ạ?”<small>Gọi hẹn · chăm sóc trước, đề xuất sau</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 10</b>Lịch đánh giá trước 12 tháng</span><span class="out"><b>➜ Trao cho Bước 12</b>Nhu cầu mới · khách hài lòng</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#12807A">🔍 Khoảng trống</a><a href="#soi" class="tchip" style="--c:#C8102E">🤝 Xin giới thiệu</a></div>
+  <div class="st-a"><a class="btn" href="#k11" data-ev="kho 11">📘 Kịch bản Bước 11</a><a class="btn ghost" href="../buoc-11/" data-ev="chi tiết 11">Trang chi tiết →</a></div>
+</article><article class="st" id="b12" style="--c:#C8102E;--c2:#FF5A72">
+  <div class="st-h"><span class="st-n">12</span><div><small>Bước 12/12 · Giữ khách · nhân nguồn</small><h3>Chăm sóc khách hàng &amp; xin giới thiệu</h3></div></div>
+  <p class="st-goal">Phân loại khách hàng, quyết định cách chăm sóc cho từng nhóm và giữ chuẩn phản hồi, để khách hài lòng, mua thêm và giới thiệu.</p>
+  <p class="st-rem">💡 Khách hài lòng → mua thêm và giới thiệu</p>
+  <p class="say">“Chúc anh/chị và gia đình năm mới bình an, mạnh khỏe. Cảm ơn anh/chị đã tin tưởng em trong năm qua. Có việc gì cần về hợp đồng, anh/chị cứ nhắn em nhé.”<small>Lời chúc cuối năm</small></p>
+  <div class="hand"><span class="in"><b>🔗 Mang từ Bước 11</b>Nhu cầu mới · khách hài lòng</span><span class="out"><b>➜ Trao cho Bước 1</b>3 tên giới thiệu → quay về Bước 1</span></div>
+  <div class="st-t"><a href="#soi" class="tchip" style="--c:#C8102E">🤝 Xin giới thiệu</a></div>
+  <div class="st-a"><a class="btn" href="#k12" data-ev="kho 12">📘 Kịch bản Bước 12</a><a class="btn ghost" href="../buoc-12/" data-ev="chi tiết 12">Trang chi tiết →</a></div>
+</article></div>
+  <div class="loop"><b>↺ Quay về Bước 1</b> 3 tên giới thiệu từ Bước 10–12 thành danh sách KHTN tuần sau. <a href="#b1">Về Bước 1 ↑</a></div>
+</section>
+
+<section class="sec" id="kho"><div class="sh"><span>04</span><div><h2>📘 Kho kịch bản</h2><p>Đọc trực tiếp, chép gửi nhóm Zalo. Mỗi kịch bản đều có link về đúng&nbsp;bước</p></div></div>
+  <div class="ktool"><button type="button" id="kOpen">Mở tất cả</button><button type="button" id="kClose">Thu gọn</button></div>
+  <div class="khos"><details class="kb" id="k1" style="--c:#1D3557;--c2:#2E6BD8"><summary><span class="kn">1</span><span class="kt"><b>Xây dựng danh sách KHTN</b><small>2 kịch bản · 3 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Gom nguồn theo 3 tầng</b>Tầng 1: người được giới thiệu từ Bước 10–12. Tầng 2: khách hàng hiện hữu chưa gặp năm nay. Tầng 3: người thân quen.</li><li><b>Chia thời gian theo tầng</b>Khoảng 60% cho Tầng 1, 30% cho Tầng 2, 10% cho Tầng 3. Tầng 3 dùng để luyện và xin giới thiệu, không ép chốt.</li><li><b>Chấm Thẻ 4C từng tên</b>Mỗi tiêu chí 0 hoặc 1 điểm: có kết nối, có lý do gọi, có cơ hội gặp, có GAP tiềm năng.</li><li><b>Xếp loại và chốt 15 tên</b>A = 4 điểm gọi trước, B = 2–3 điểm, C = 0–1 điểm để sau. Chốt danh sách 15 cùng MOA đầu tuần.</li><li><b>Liên hệ đúng quy định</b>Chỉ liên hệ khi có cơ sở phù hợp và được phép; khách từ chối thì tôn trọng và dừng.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Với người thân quen · xin trình bày thử</div><q>Khoa ơi, mình đang học quy trình tư vấn mới, cần luyện với người mình tin. Cho mình trình bày thử với vợ chồng ông 30 phút nhé? Không mua gì hết, chỉ cần góp ý thật lòng.</q><p class="nt">Với người thân, giữ quan hệ quan trọng hơn hợp đồng. Sau buổi trình bày thử: mời làm thật nếu thấy hợp lý, nếu chưa thì xin giới thiệu.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Nhờ người giới thiệu “mở cửa” trước khi gọi</div><q>Anh Minh ơi, em chuẩn bị gọi anh Tuấn. Anh nhắn trước giúp em một câu để anh Tuấn biết em là ai nhé?</q><p class="nt">Gọi người được giới thiệu trong vòng 24 giờ sau khi người giới thiệu đã nhắn.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>Danh sách dài mà hẹn được ít</summary><p>Thường do chưa chọn đúng người. Chấm lại 4C, chỉ giữ tên loại A và B cho tuần này, chuyển tên loại C sang danh sách gieo cho tháng sau.</p></details><details class="th"><summary>TVV nói “hết người quen để gọi”</summary><p>Quay về Tầng 1 và Tầng 2: rà danh sách khách hàng hiện hữu chưa gặp năm nay, và xin giới thiệu sau mỗi buổi gặp (xem trang Xin giới thiệu VIPS).</p></details><details class="th"><summary>Lời giới thiệu để lâu không gọi</summary><p>Lời giới thiệu “nóng” nhất trong 7 ngày. MOA nhắc TVV gọi trong 24 giờ sau khi người giới thiệu đã nhắn trước.</p></details>
+    <div class="kba"><a href="#b1">↑ Về thẻ Bước 1</a><a href="../buoc-01/">Trang chi tiết Bước 1 →</a></div>
+  </div></details><details class="kb" id="k2" style="--c:#1D3557;--c2:#2E6BD8"><summary><span class="kn">2</span><span class="kt"><b>Tiếp cận để có cuộc hẹn</b><small>5 kịch bản · 8 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Kết nối</b>Khách biết mình qua ai? Nhắc đúng người giới thiệu hoặc lần trao đổi trước.</li><li><b>Lý do</b>Nêu điều khách từng quan tâm hoặc cần giải đáp, chỉ dùng thông tin khách đã chia sẻ.</li><li><b>Giá trị</b>30 phút gặp giúp khách hiểu rõ điều gì: kế hoạch bảo vệ, hợp đồng đang có, mục tiêu năm mới.</li><li><b>Xin hẹn với 2 lựa chọn</b>Đề xuất hai khung giờ cụ thể, không mặc định khách đồng ý.</li><li><b>Xác nhận ngay</b>Nhắc lại lịch bằng lời, nhắn Zalo xác nhận, ghi vào phiếu sau cuộc gọi.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Khách được khách hàng cũ giới thiệu</div><q>Em chào anh Minh, em là Hùng, tư vấn viên Pru. Anh Tuấn đã hỏi ý kiến anh trước khi kết nối với em. Em xin phép trao đổi ngắn: nếu anh quan tâm, em muốn dành 30 phút cùng anh tìm hiểu cách xây dựng kế hoạch bảo vệ tài chính gia đình. Anh thấy mình có tiện gặp chiều thứ Tư hoặc sáng thứ Năm không ạ?</q><p class="nt">Chỉ dùng khi khách đã đồng ý kết nối. Không tiết lộ thông tin riêng do người giới thiệu chia sẻ.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Khách đã có BHNT, muốn hiểu hợp đồng cũ</div><q>Em chào anh Minh, em là Hùng, tư vấn viên Pru. Theo trao đổi trước đây, anh muốn hiểu rõ hơn quyền lợi hợp đồng đang có. Em xin 30 phút cùng anh xem tài liệu chính thức, làm rõ những điểm anh băn khoăn. Nếu anh muốn, mình có thể rà soát nhu cầu bảo vệ sau. Anh tiện chiều thứ Tư hay sáng thứ Năm ạ?</q><p class="nt">Giải đáp trước, KT SKTC sau khi khách đồng ý. Không mặc định khách phải mua thêm.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Khách đã từng tiếp cận, chưa quyết định</div><q>Anh Minh ơi, em Hùng đây ạ. Lần trước anh chia sẻ mong muốn gia đình vẫn ổn định nếu thu nhập bị gián đoạn. Em xin 30 phút cùng anh xem lại kế hoạch bảo vệ hiện tại so với mong muốn đó, xem còn điều gì cần làm rõ. Anh thấy chiều thứ Tư hay sáng thứ Năm thuận tiện hơn ạ?</q><p class="nt">Chỉ nhắc đúng điều khách từng chia sẻ; không hỏi dồn “anh mua chưa?”.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Gọi người được giới thiệu · “ứng tuyển”</div><q>Chào anh Tuấn, em là Lan. Gần đây em có làm việc với anh Minh, chắc anh Minh có nhắn anh rồi ạ? … Em gọi để xin anh một buổi trao đổi. Em muốn được “ứng tuyển” vào vị trí Cố vấn Bảo hiểm Cá nhân của gia đình anh. Anh thấy thế nào ạ?</q><p class="nt">Ghi nhận một điều tốt người giới thiệu đã kể về khách trước khi xin hẹn.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Tin nhắn xác nhận lịch</div><q>Chào anh [Tên], em [TVV] xác nhận lịch mình gặp [thứ/ngày – giờ] tại [địa điểm]. Cảm ơn anh đã dành thời gian cho em ạ.</q><p class="nt">Gặp online: nói rõ qua Zoom hay Zalo và gửi đường dẫn trước giờ hẹn.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>“Anh bận lắm.” / “Cuối năm anh bận lắm.”</summary><p>Dạ em hiểu, ai cũng đang chạy việc. Chính vì vậy em chỉ xin 30 phút, để anh có kế hoạch rõ ràng. Trưa thứ Năm hay sáng thứ Bảy anh dễ sắp xếp hơn ạ? Nếu vẫn từ chối, xin một ngày cụ thể ở tuần sau.</p></details><details class="th"><summary>“Anh có bảo hiểm rồi.”</summary><p>Dạ vậy tốt quá, chứng tỏ anh rất lo cho gia đình. Buổi 30 phút này không phải để bán thêm, mà để xem những gì anh đang có đã đủ cho mục tiêu hiện tại chưa. Nhờ anh mang theo hợp đồng đang có.</p></details><details class="th"><summary>“Em nói qua điện thoại luôn đi.”</summary><p>Dạ, em mang đến một buổi kiểm tra sức khỏe tài chính, giống như khám bệnh thì khó khám qua điện thoại ạ. 30 phút gặp trực tiếp, hoặc gọi video cũng được. Anh chọn cách nào tiện hơn?</p></details><details class="th"><summary>“Gửi thông tin qua Zalo anh xem trước.”</summary><p>Dạ em gửi anh một trang giới thiệu cách em làm việc. Vì mỗi gia đình một khác, phần quan trọng nhất em xin nói trực tiếp 30 phút. Em nhắn kèm hai khung giờ để anh chọn nhé? (Không gửi bảng minh họa trước buổi gặp.)</p></details><details class="th"><summary>“Ai cho em số của anh?”</summary><p>Dạ anh Minh giới thiệu anh với em. Nếu anh không muốn nhận liên hệ, em dừng và ghi nhận ngay ạ. Lần sau nhờ người giới thiệu nhắn trước một câu.</p></details><details class="th"><summary>“Gặp rồi phải mua không?”</summary><p>Dạ không anh. Mình gặp để làm rõ điều anh quan tâm; chỉ khi có nhu cầu phù hợp mới xem xét giải pháp. Quyết định hoàn toàn ở anh.</p></details><details class="th"><summary>“Để anh hỏi vợ đã.”</summary><p>Dạ rất nên ạ, có cả hai anh chị cùng ngồi thì buổi trao đổi sẽ trọn vẹn hơn. Em gọi lại anh tối mai lúc 8 giờ để chốt giờ nhé?</p></details><details class="th"><summary>Khách không nghe máy, không trả lời</summary><p>Lần 1 gọi và nhắn tin hẹn. Lần 2 sau 2–3 ngày, gọi giờ khác. Lần 3 nhắn: “Em vẫn giữ 30 phút cho anh khi nào anh tiện ạ”, rồi chuyển sang danh sách tháng sau. Tối đa 3 lần liên hệ một người trong tháng.</p></details>
+    <div class="kba"><a href="#b2">↑ Về thẻ Bước 2</a><a href="../buoc-02/">Trang chi tiết Bước 2 →</a></div>
+  </div></details><details class="kb" id="k3" style="--c:#1D3557;--c2:#2E6BD8"><summary><span class="kn">3</span><span class="kt"><b>Gặp gỡ khách hàng lần đầu</b><small>4 kịch bản · 3 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Được tin</b>Xin phép tự giới thiệu, kể chân thành “Vì sao” mình làm nghề, lắng nghe và tạo quan hệ.</li><li><b>Được hiểu</b>Giới thiệu KT SKTC bằng hình ảnh đi khám bác sĩ: tìm hiểu, phân tích rồi mới đề xuất.</li><li><b>Hứa 3 điều</b>Bảo mật tuyệt đối, kể cả với người giới thiệu; dữ liệu đúng thì phân tích đúng; chỉ đề xuất như cho chính mình.</li><li><b>Đồng ý tiếp</b>Hỏi “Anh/chị thấy cách làm này thế nào ạ?”, xin phép bắt đầu KT SKTC hoặc chốt ngày giờ buổi tiếp theo.</li><li><b>Khách đã có BHNT</b>Dùng 3 câu hỏi rà soát hợp đồng: Hợp đồng → Mục tiêu → Khoảng cách → xin hẹn KT SKTC.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Script nhớ nhanh · “Vì sao” → bác sĩ → xin phép</div><q>Trước khi bắt đầu, em xin phép giới thiệu đôi chút về bản thân… [Vì sao em làm nghề]. Em làm việc giống như bác sĩ: trước hết cần tìm hiểu, phân tích rồi mới đề xuất. Anh chị là người quyết định. Anh/chị thấy cách làm này thế nào ạ?</q><p class="nt">Câu chuyện “Vì sao” dài 1–2 phút, nói bằng lời của mình.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Rà soát hợp đồng · hỏi về mục tiêu</div><q>Anh còn nhớ lúc làm hợp đồng này, điều anh mong muốn nó làm được cho gia đình mình là gì không ạ?</q><p class="nt">Để khách nói trọn vẹn, nhắc lại đúng từ của khách rồi ghi nhận.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Rà soát hợp đồng · hỏi về hiện trạng</div><q>Theo anh hiểu, hợp đồng này đang bảo vệ mình và gia đình trong những trường hợp nào? Có phần nào anh còn chưa rõ không ạ?</q><p class="nt">Giải thích đúng tài liệu và đúng thẩm quyền; chỗ chưa chắc thì kiểm tra lại rồi trả lời sau.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Rà soát hợp đồng · hỏi về tương lai và xin hẹn khám</div><q>So với lúc làm hợp đồng, cuộc sống gia đình mình giờ có gì thay đổi không ạ? Và trong 5–10 năm tới, anh mong muốn điều gì nhất cho gia đình? … Nếu anh thấy hữu ích, mình dành 30 phút làm kiểm tra sức khỏe tài chính để xem kế hoạch hiện tại đang đi tới mục tiêu đó ra sao. Anh tiện chiều thứ Tư hay sáng thứ Năm ạ?</q><p class="nt">Hỏi để hiểu, không hỏi để bán.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>Khách chỉ muốn hỏi về hợp đồng cũ</summary><p>Lắng nghe và giải đáp trước bằng tài liệu chính thức. Khi khách thấy được giải đáp thật sự, xin phép rà soát mức bảo vệ. Không mặc định khách cần mua thêm.</p></details><details class="th"><summary>Chưa đủ dữ liệu mà đã muốn nói về sản phẩm</summary><p>Chưa kết luận khoảng trống, chưa chào sản phẩm ở buổi đầu. Đích đến của buổi này là lịch KT SKTC.</p></details><details class="th"><summary>Khách chưa sẵn sàng khám</summary><p>Ghi nhận lý do, cảm ơn, và chỉ hẹn lại khi khách đồng ý. Trước khi về vẫn có thể xin giới thiệu nếu buổi gặp có ích cho khách.</p></details>
+    <div class="kba"><a href="#b3">↑ Về thẻ Bước 3</a><a href="../buoc-03/">Trang chi tiết Bước 3 →</a></div>
+  </div></details><details class="kb" id="k4" style="--c:#12807A;--c2:#1BC5B5"><summary><span class="kn">4</span><span class="kt"><b>Thu thập thông tin khách hàng</b><small>5 kịch bản · 2 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Hứa 3 điều trước khi mở sổ</b>Bảo mật tuyệt đối, kể cả với người giới thiệu; dữ liệu đúng; chỉ đề xuất như cho chính mình.</li><li><b>Nói “vì sao” trước mỗi phần hỏi</b>Bảo vệ, Tiết kiệm, Đầu tư: mỗi phần một câu chuyển ý.</li><li><b>Hỏi → nghe → ghi</b>Để khách nói, ghi lại đúng lời khách, không ngắt lời.</li><li><b>Hỏi ngân sách không ép</b>Hỏi mức khách dành được mà vẫn thoải mái chi tiêu, theo cách Thầy Jim hướng dẫn.</li><li><b>Ghi vào FNA của Công ty</b>Thẻ chỉ là gợi ý câu nói; dữ liệu chính thức nằm trong FNA.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">3 lời hứa</div><q>Trước khi bắt đầu, em xin hứa với anh/chị 3 điều: mọi thông tin được bảo mật, kể cả với người giới thiệu; anh/chị chia sẻ càng đúng thì em phân tích càng chính xác; và em chỉ đề xuất điều em sẽ chọn nếu ở vị trí anh/chị.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Chuyển ý · Bảo vệ</div><q>Phần này để mình chắc rằng kế hoạch của gia đình vẫn đi tiếp, dù có chuyện gì xảy ra.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Chuyển ý · Tiết kiệm</div><q>Phần này để mục tiêu cho con, cho tuổi nghỉ hưu có con số rõ ràng.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Chuyển ý · Đầu tư</div><q>Phần này để tiền nhàn rỗi của anh/chị làm việc hiệu quả hơn.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Câu hỏi mẫu · gia đình có em bé</div><q>Có bé rồi, điều anh chị mong nhất cho con trong 15–20 năm tới là gì ạ? … Nếu chẳng may thu nhập của anh bị gián đoạn, nhà mình đang có gì để giữ được điều đó cho bé ạ? … Mỗi tháng nhà mình dành được khoảng bao nhiêu để lo cho mục tiêu đó mà vẫn thoải mái chi tiêu ạ?</q><p class="nt">Cuối buổi: xin 3–4 ngày để phân tích và chốt lịch quay lại.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>Khách ngại nói về thu nhập, tài sản</summary><p>Nhắc lại lời hứa bảo mật và lý do hỏi: “Anh/chị chia sẻ càng đúng thì em phân tích càng chính xác.” Phần nào khách chưa muốn nói thì ghi nhận và đi tiếp.</p></details><details class="th"><summary>Khách hỏi giá ngay giữa buổi</summary><p>Phí phụ thuộc nhu cầu và quyền lợi cụ thể. Em xin tìm hiểu đủ trước, buổi sau em mang 2 phương án để anh/chị chọn.</p></details>
+    <div class="kba"><a href="#b4">↑ Về thẻ Bước 4</a><a href="../buoc-04/">Trang chi tiết Bước 4 →</a></div>
+  </div></details><details class="kb" id="k5" style="--c:#12807A;--c2:#1BC5B5"><summary><span class="kn">5</span><span class="kt"><b>Phân tích nhu cầu</b><small>2 kịch bản · 3 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Nói điều khách đang làm tốt</b>Ghi nhận cụ thể trước khi nói khoảng trống.</li><li><b>Điền Hiện tại → Mục tiêu</b>Theo từng mục: bảo vệ thu nhập và sức khỏe của trụ cột, học vấn cho con, tuổi nghỉ hưu, tiền nhàn rỗi.</li><li><b>Chỉ ra khoảng trống bằng con số</b>Khoảng trống = Mục tiêu − Hiện tại, viết ngay trên bảng.</li><li><b>Để khách chọn ưu tiên</b>Hỏi khách khoảng trống nào làm mình lo nhất nếu chưa có giải pháp.</li><li><b>Chốt lại bằng lời khách</b>Nhắc lại ưu tiên khách vừa chọn; đây là điều sẽ mở đầu buổi trình bày.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Ghi nhận trước</div><q>Trước hết, nhà mình đang làm rất tốt việc tiết kiệm đều đặn. Không phải gia đình nào cũng làm được.</q><p class="nt">Khen đúng điều cụ thể khách đã làm, không khen chung chung.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Để khách tự chọn ưu tiên</div><q>Trong các khoảng trống này, điều gì làm anh/chị lo nhất nếu chưa có giải pháp?</q><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>Khách thấy mình “đủ rồi”</summary><p>Không tranh luận. Cùng khách đặt từng quyền lợi đang có vào bảng, để con số tự nói. Ở buổi trình bày có thể dùng Kịch bản B · Vòng tròn bảo vệ.</p></details><details class="th"><summary>Khách có nhiều khoảng trống cùng lúc</summary><p>Để khách chọn 1–2 khoảng trống lo nhất. Bảo vệ luôn đi trước.</p></details><details class="th"><summary>TVV vội chào sản phẩm</summary><p>Bước này chưa nói tên sản phẩm. Đích đến là bảng khoảng trống khách xác nhận và lịch hẹn trình bày.</p></details>
+    <div class="kba"><a href="#b5">↑ Về thẻ Bước 5</a><a href="../buoc-05/">Trang chi tiết Bước 5 →</a></div>
+  </div></details><details class="kb" id="k6" style="--c:#12807A;--c2:#1BC5B5"><summary><span class="kn">6</span><span class="kt"><b>Xây dựng và đóng gói giải pháp</b><small>2 kịch bản · 2 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Xếp thứ tự giải pháp</b>1 Bảo vệ: giữ kế hoạch của gia đình. 2 Tiết kiệm: học vấn cho con, tuổi nghỉ hưu. 3 Đầu tư: khi nền đã vững.</li><li><b>Chuẩn bị Phương án 1</b>Theo ngân sách khách đưa ra, lấp ngay khoảng trống lớn nhất.</li><li><b>Chuẩn bị Phương án 2</b>Đủ mức bảo vệ theo nhu cầu: phương án mình sẽ chọn nếu ở vị trí khách.</li><li><b>Chọn kịch bản trình bày</b>A Tài khoản Đảm bảo, B Vòng tròn bảo vệ, hoặc C Di sản cho con (xem Bước 7).</li><li><b>Chốt và xác nhận lịch</b>Hẹn trong 3–5 ngày; nhắn xác nhận trước 1 ngày, mời người cùng quyết định.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Câu hẹn trình bày (cuối buổi KT SKTC)</div><q>Em xin 3 ngày để chuẩn bị 2 phương án: một theo ngân sách anh/chị đưa ra, một là phương án em sẽ chọn nếu ở vị trí anh/chị. Thứ … hay thứ … tiện cho anh/chị hơn ạ?</q><p class="nt">Ngày giờ cụ thể, không “để em gọi lại”.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Tin nhắn xác nhận (trước 1 ngày)</div><q>Mai em gặp anh/chị lúc … để trình bày 2 phương án như mình đã trao đổi. Nếu tiện, anh/chị mời cả chị/anh nhà cùng nghe nhé.</q><p class="nt">Tránh tình huống “để anh hỏi vợ đã”.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>Khách đưa ngân sách quá thấp</summary><p>Phương án 1 vẫn theo đúng ngân sách đó và giữ phần bảo vệ chính. Phương án 2 cho khách thấy mức đủ, để khách tự cân nhắc.</p></details><details class="th"><summary>Người cùng quyết định không có mặt</summary><p>Mời ngay trong tin nhắn xác nhận. Nếu vẫn vắng, ở buổi trình bày hỏi điều người đó quan tâm nhất và hẹn buổi ngắn cho cả hai.</p></details>
+    <div class="kba"><a href="#b6">↑ Về thẻ Bước 6</a><a href="../buoc-06/">Trang chi tiết Bước 6 →</a></div>
+  </div></details><details class="kb" id="k7" style="--c:#E8590C;--c2:#FFA53A"><summary><span class="kn">7</span><span class="kt"><b>Trình bày giải pháp</b><small>6 kịch bản · 2 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Nhắc mục tiêu</b>Mở bằng mục tiêu và điều khách lo nhất từ buổi khám.</li><li><b>Trình bày giải pháp</b>Chọn Kịch bản A, B hoặc C. Bảo vệ luôn đi trước.</li><li><b>Hai phương án</b>Phương án 1 theo ngân sách, Phương án 2 là phương án mình chọn nếu ở vị trí khách.</li><li><b>Những cái “Có” nhỏ</b>Hỏi khách đã an tâm với từng phần chưa (Bước 8).</li><li><b>Chốt thử</b>Mời khách chọn giữa 2 phương án (Bước 8).</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Nhịp 1 · Nhắc mục tiêu</div><q>Hôm trước anh/chị chia sẻ mục tiêu là … và lo nhất là … Hôm nay em mang 2 phương án để anh/chị chọn.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Nhịp 2 · Vào giải pháp</div><q>Trước khi nói về con số, em xin cùng anh/chị nhìn lại bức tranh tài chính của gia đình mình.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Nhịp 3 · Hai phương án</div><q>Phương án 1 theo đúng ngân sách anh/chị đưa ra. Phương án 2 là phương án em sẽ chọn nếu ở vị trí anh/chị.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Kịch bản A · Tài khoản Đảm bảo</div><q>Thường mình có 3 tài khoản: Tiết kiệm cho nhu cầu ngắn hạn, khẩn cấp. Đầu tư để tiền sinh sôi, nhưng có rủi ro. Và Đảm bảo, quan trọng nhất nhưng hay bị quên nhất. Tài khoản này không để kiếm tiền, mà để bảo vệ tất cả những gì anh/chị đã gầy dựng.</q><p class="nt">Vừa nói vừa vẽ 3 tài khoản. Tiếp theo: tảng băng chìm (viện phí chỉ là phần nổi) và quy tắc mức bảo vệ bệnh hiểm nghèo ít nhất 5 lần thu nhập năm. Câu chốt: “Anh/chị muốn chuẩn bị khoảng 3,2 tỷ, hay tròn 5 tỷ để gia đình mình vẫn đi tiếp đúng kế hoạch ạ?”</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Kịch bản B · Vòng tròn bảo vệ 4 mảnh ghép</div><q>Nếu nhà mình có một cỗ máy mỗi năm tạo ra 600 triệu, anh/chị sẽ bảo vệ cỗ máy, hay chỉ bảo vệ số tiền nó tạo ra? … Thật ra anh/chị chính là cỗ máy đó.</q><p class="nt">4 mảnh ghép: Sinh mệnh (10 lần thu nhập năm), Bệnh hiểm nghèo (5 lần), Tai nạn (bằng hoặc cao hơn sinh mệnh), Y tế/Nằm viện. Ghi từng mảnh: Nhu cầu − Quyền lợi hiện có = Phần thiếu. Câu chốt: “Phương án 1 lấp ngay phần thiếu lớn nhất, phương án 2 lấp đủ cả 4 mảnh. Anh/chị chọn phương án nào ạ?”</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Kịch bản C · Di sản cho con</div><q>Phần lớn tiền của mình đang làm việc cho hôm nay. Anh/chị đã có phần tiền nào làm việc cho các con, kể cả khi mình không còn bên cạnh chưa ạ? … Anh/chị muốn để lại cho con điều gì? Vào lúc nào? Và điều gì đảm bảo nó chắc chắn đến tay con?</q><p class="nt">Hai lớp trong một: lớp bảo vệ có hiệu lực ngay, lớp tích lũy dài hạn. Nói rõ rủi ro: phần đầu tư thay đổi theo thị trường, không cam kết lợi nhuận; chỉ dùng số trên bảng minh họa chính thức.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>Khách hỏi lãi suất, lợi nhuận đầu tư</summary><p>Bảo vệ đi trước, tích lũy đi sau. Phần đầu tư thay đổi theo thị trường, không cam kết lợi nhuận; chỉ dùng số trên bảng minh họa chính thức.</p></details><details class="th"><summary>TVV đọc thuộc lòng, khách nghe thụ động</summary><p>Không đọc thuộc lòng. Nắm ý từng nhịp, nói bằng lời của mình, dừng lại để khách trả lời.</p></details>
+    <div class="kba"><a href="#b7">↑ Về thẻ Bước 7</a><a href="../buoc-07/">Trang chi tiết Bước 7 →</a></div>
+  </div></details><details class="kb" id="k8" style="--c:#E8590C;--c2:#FFA53A"><summary><span class="kn">8</span><span class="kt"><b>Chốt thử</b><small>4 kịch bản · 2 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Hỏi về phần bảo vệ</b>Khách đã thấy an tâm với phần bảo vệ chưa?</li><li><b>Hỏi về mức phí</b>Mức phí có hợp với kế hoạch của gia đình không?</li><li><b>Mời khách chọn phương án</b>Giữa Phương án 1 và Phương án 2, khách thích phương án nào hơn?</li><li><b>Khách còn băn khoăn</b>Đi đủ 4 bước Đồng cảm → Hỏi lại → Giải đáp → Chốt lại (Bước 9).</li><li><b>Khách đã chọn</b>Hoàn tất hồ sơ ngay trong buổi (xem phần Sau ở Bước 9).</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Cái “Có” nhỏ · bảo vệ</div><q>Phần bảo vệ này anh/chị thấy đã an tâm chưa ạ?</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Cái “Có” nhỏ · mức phí</div><q>Mức phí này hợp với kế hoạch của mình chứ ạ?</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Chốt thử · chọn phương án</div><q>Giữa phương án 1 và phương án 2, anh/chị thích phương án nào hơn ạ?</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Khi khách chọn</div><q>Dạ, phương án 1 đã giữ được phần quan trọng nhất cho gia đình. Mình hoàn tất hồ sơ luôn hôm nay để quyền lợi bắt đầu sớm nhất nhé?</q><p class="nt">Chốt để khách được bảo vệ sớm, không tạo áp lực “hết hạn”.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>Khách im lặng, không trả lời câu chọn phương án</summary><p>Dừng lại, hỏi mở: “Anh/chị đang cân nhắc nhất phần nào ạ?” rồi chuyển sang 4 bước xử lý ở Bước 9.</p></details><details class="th"><summary>Khách chọn phương án thấp hơn mình mong</summary><p>Ghi nhận lựa chọn của khách. Phương án 1 vẫn giữ phần bảo vệ chính; có thể nâng dần sau.</p></details>
+    <div class="kba"><a href="#b8">↑ Về thẻ Bước 8</a><a href="../buoc-08/">Trang chi tiết Bước 8 →</a></div>
+  </div></details><details class="kb" id="k9" style="--c:#E8590C;--c2:#FFA53A"><summary><span class="kn">9</span><span class="kt"><b>Xử lý từ chối</b><small>3 kịch bản · 6 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Đồng cảm</b>Ghi nhận cảm xúc của khách.</li><li><b>Hỏi lại</b>Tìm lo lắng thật: quyền lợi, mức phí hay thời điểm.</li><li><b>Giải đáp</b>Trả lời đúng điểm khách lo, nhắc lại mục tiêu khách đã nói.</li><li><b>Chốt lại</b>Mời khách chọn phương án hoặc bước tiếp theo.</li><li><b>Sau buổi</b>Đồng ý: hoàn tất hồ sơ, hẹn trao hợp đồng. Chưa quyết: hẹn lại trong 48 giờ. Dù thế nào cũng xin giới thiệu.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Khách đồng ý · hoàn tất ngay</div><q>Cảm ơn anh/chị đã tin em. Mình hoàn tất hồ sơ luôn để quyền lợi bắt đầu sớm nhất nhé.</q><p class="nt">Hồ sơ đúng quy định, đủ chữ ký; nhắn cảm ơn trong ngày; hẹn ngày trao hợp đồng tận tay (Bước 10).</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Khách chưa quyết · hẹn lại</div><q>Anh/chị cần thêm thông tin gì để quyết định ạ? Em gọi lại anh/chị lúc … nhé.</q><p class="nt">Hẹn giờ cụ thể trong 48 giờ, ghi lại điều khách còn lo.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Xin giới thiệu trước khi về</div><q>Anh/chị thấy buổi hôm nay có ích cho gia đình mình không ạ? Trong người thân, bạn bè, ai cũng đang lo cho gia đình như anh/chị? Anh/chị giới thiệu giúp em 3 người nhé.</q><p class="nt">Xin cả khi khách chưa ký. Xem trang Xin giới thiệu VIPS.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>“Để anh/chị suy nghĩ thêm”</summary><p>Đồng cảm: “Dạ, việc quan trọng thì nên cân nhắc ạ.” Hỏi lại: “Anh/chị đang cân nhắc nhất phần nào: quyền lợi, mức phí hay thời điểm?” Giải đáp đúng phần đó, nhắc lại mục tiêu khách đã nói. Chốt lại: “Phần đó ổn rồi thì mình bắt đầu với phương án … nhé?”</p></details><details class="th"><summary>“Phí cao quá / chưa có tiền”</summary><p>Đồng cảm: “Dạ, phí phải thoải mái thì mới duy trì lâu dài.” Hỏi lại: “Mỗi tháng mức nào anh/chị thấy nhẹ nhàng ạ?” Giải đáp: quay về Phương án 1, giữ phần bảo vệ chính. Chốt lại: “Mình bắt đầu ở mức … trước, sau nâng dần nhé?”</p></details><details class="th"><summary>“Công ty đã mua bảo hiểm rồi”</summary><p>Đồng cảm: “Tốt quá ạ, công ty mình quan tâm nhân viên.” Hỏi lại: “Quyền lợi đó chi trả tối đa bao nhiêu? Nghỉ việc hay chuyển việc thì còn không ạ?” Giải đáp: đặt quyền lợi vào 4 mảnh ghép (Kịch bản B). Chốt lại: “Mình chỉ lấp phần còn thiếu thôi, anh/chị thấy hợp lý chứ ạ?”</p></details><details class="th"><summary>“Phải hỏi ý vợ/chồng đã”</summary><p>Đồng cảm: “Dạ đúng ạ, chuyện gia đình nên cùng quyết.” Hỏi lại: “Theo anh/chị, chị/anh nhà sẽ quan tâm nhất điều gì?” Giải đáp: chuẩn bị đúng điểm đó. Chốt lại: “Tối mai em trình bày ngắn cho cả hai, lúc 8 giờ tiện không ạ?”</p></details><details class="th"><summary>“Sợ khi cần lại khó bồi thường”</summary><p>Đồng cảm: “Em hiểu, nhiều người cũng lo như vậy.” Hỏi lại: “Anh/chị từng nghe trường hợp nào khiến mình lo ạ?” Giải đáp: kê khai trung thực từ đầu là chìa khóa; em đồng hành khi làm hồ sơ quyền lợi. Chốt lại: “Hôm nay mình kê khai thật kỹ để sau này yên tâm nhé?”</p></details><details class="th"><summary>“Đã có hợp đồng khác rồi”</summary><p>Đồng cảm: “Vậy anh/chị rất có ý thức bảo vệ gia đình.” Hỏi lại: “Anh/chị cho em xem cùng hợp đồng đó được không ạ?” Giải đáp: đặt vào 4 mảnh ghép, chỉ bổ sung phần thiếu, không trùng lặp. Chốt lại: “Phần thiếu này mình bổ sung theo phương án … nhé?”</p></details>
+    <div class="kba"><a href="#b9">↑ Về thẻ Bước 9</a><a href="../buoc-09/">Trang chi tiết Bước 9 →</a></div>
+  </div></details><details class="kb" id="k10" style="--c:#C8102E;--c2:#FF5A72"><summary><span class="kn">10</span><span class="kt"><b>Trao hợp đồng &amp; xin giới thiệu</b><small>3 kịch bản · 2 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Chúc mừng</b>Ghi nhận khách đã hoàn thành một việc quan trọng cho gia đình.</li><li><b>Nhắc lại “Vì sao”</b>Nhắc đúng mục tiêu và điều khách lo nhất đã nói ở buổi khám.</li><li><b>Nhấn mạnh điểm chính</b>Quyền lợi chính của hợp đồng và cách liên hệ khi cần, theo tài liệu chính thức của Công ty.</li><li><b>Xin giới thiệu</b>Dùng 4 bước VIPS (xem trang Xin giới thiệu VIPS).</li><li><b>Hẹn lịch đánh giá</b>Đặt luôn lịch đánh giá định kỳ trước 12 tháng (Bước 11).</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Hẹn buổi trao</div><q>Chúc mừng anh/chị, hợp đồng của mình đã phát hành. Em muốn trao tận tay và dành khoảng 20 phút để mình cùng xem lại những điểm quan trọng nhất. Thứ … hay thứ … tiện cho anh/chị ạ?</q><p class="nt">Bản đầu do Team SCD soạn từ ý của Tip tuần 1.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Mở đầu buổi trao</div><q>Chúc mừng anh/chị đã hoàn thành một việc rất quan trọng cho gia đình. Hôm trước anh/chị chia sẻ điều lo nhất là …, và hợp đồng này là để giữ đúng điều đó.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Khi khách đã nhận qua email</div><q>Dạ, em vẫn xin 15 phút, trực tiếp hoặc online, để mình cùng xem lại vài điểm quan trọng, khi cần anh/chị biết ngay phải làm gì ạ.</q><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>“Nhận qua email rồi, khỏi gặp em ạ”</summary><p>Đề nghị 15 phút online; nhấn mạnh giá trị: biết ngay phải làm gì khi cần dùng quyền lợi.</p></details><details class="th"><summary>Khách ngại giới thiệu</summary><p>Không ép. Gợi ý một nhóm cụ thể khách từng nhắc tới (đồng nghiệp, bạn cùng nhóm), và xin phép hỏi lại lần sau.</p></details>
+    <div class="kba"><a href="#b10">↑ Về thẻ Bước 10</a><a href="../buoc-10/">Trang chi tiết Bước 10 →</a></div>
+  </div></details><details class="kb" id="k11" style="--c:#C8102E;--c2:#FF5A72"><summary><span class="kn">11</span><span class="kt"><b>Đánh giá định kỳ &amp; xin giới thiệu</b><small>4 kịch bản · 2 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Chọn khách hiện hữu</b>Khách đủ 1 năm, hoặc có thay đổi: đổi việc, thêm thành viên, lên vị trí mới.</li><li><b>Hẹn và nhắc lịch</b>Hẹn trước 12 tháng ngay từ buổi trao; nhắc lịch 2 tuần trước ngày hẹn.</li><li><b>Rà soát hợp đồng</b>Quyền lợi đang có, người thụ hưởng, những gì đã thay đổi.</li><li><b>KT SKTC tìm khoảng trống mới</b>Thay đổi → Mục tiêu mới → Khoảng trống mới.</li><li><b>Chốt bước tiếp</b>Giải pháp bổ sung nếu có khoảng trống, và xin giới thiệu.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Gọi hẹn · chăm sóc trước, đề xuất sau</div><q>Chào chị Hoa, em là Lan, tư vấn viên phụ trách hợp đồng của chị. Cả năm qua chị và gia đình vẫn khỏe chứ ạ? … Cuối năm em đang gặp lại từng khách hàng để rà soát hợp đồng: quyền lợi đang có, thông tin người thụ hưởng, và kiểm tra sức khỏe tài chính của gia đình. Chị cho em 30 phút được không ạ?</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Khi khách nói “chị vẫn đóng đều mà”</div><q>Dạ, chính vì chị đóng đều nên em muốn chắc chắn hợp đồng vẫn theo kịp gia đình mình. Mấy năm qua nhà mình có thay đổi gì không chị, thu nhập, con cái, nhà cửa?</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Trong buổi đánh giá · chỉ ra khoảng trống mới</div><q>Khi chị mua, thu nhập của chị là […]. Giờ chị lên vị trí mới, nếu chẳng may có chuyện, số tiền bảo vệ hiện tại giữ được cuộc sống cho bé trong bao lâu ạ? … Hợp đồng cũ không sai, chỉ là gia đình mình đã lớn hơn nó.</q><p class="nt">Không chê hợp đồng cũ. Đưa 2 cách bổ sung để khách chọn.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Xin giới thiệu sau buổi đánh giá</div><q>Chị có đồng nghiệp nào cũng vừa lên vị trí mới không ạ?</q><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>“Hợp đồng chị vẫn đóng đều mà, có gì đâu em”</summary><p>Dùng câu: chính vì chị đóng đều nên em muốn chắc hợp đồng vẫn theo kịp gia đình; hỏi về thay đổi thu nhập, con cái, nhà cửa.</p></details><details class="th"><summary>“Hủy hợp đồng cũ mua mới nhé?”</summary><p>Cần xem kỹ quyền lợi, chi phí, điều kiện và rủi ro khi thay đổi hợp đồng. Không khuyên hủy khi chưa đánh giá đầy đủ.</p></details>
+    <div class="kba"><a href="#b11">↑ Về thẻ Bước 11</a><a href="../buoc-11/">Trang chi tiết Bước 11 →</a></div>
+  </div></details><details class="kb" id="k12" style="--c:#C8102E;--c2:#FF5A72"><summary><span class="kn">12</span><span class="kt"><b>Chăm sóc khách hàng &amp; xin giới thiệu</b><small>2 kịch bản · 2 tình huống khó</small></span></summary>
+  <div class="kbb">
+    <div class="kl">Cách làm</div><ol class="kf"><li><b>Phân loại A/B/C</b>Chia danh sách khách hàng hiện hữu thành 3 nhóm.</li><li><b>Quyết định dịch vụ cho từng nhóm</b>Nhóm A được gặp trực tiếp; các nhóm khác gọi hoặc nhắn theo dịp.</li><li><b>Giữ chuẩn phản hồi</b>Phản hồi khách theo chuẩn 2 giờ – 24 giờ – 48 giờ.</li><li><b>Chăm sóc theo dịp</b>Lễ, Năm mới, cuối năm là lý do tự nhiên để gặp lại và chúc mừng.</li><li><b>Xin giới thiệu khi khách hài lòng</b>Dùng 4 bước VIPS.</li></ol>
+    <div class="kl">Kịch bản mẫu <span>Nắm ý, nói bằng lời của mình</span></div><div class="ks"><div class="lb">Lời chúc cuối năm</div><q>Chúc anh/chị và gia đình năm mới bình an, mạnh khỏe. Cảm ơn anh/chị đã tin tưởng em trong năm qua. Có việc gì cần về hợp đồng, anh/chị cứ nhắn em nhé.</q><p class="nt">Bản đầu do Team SCD soạn; nói bằng lời của mình.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Hẹn gặp khách nhóm A</div><q>Cuối năm em muốn ghé gửi lời cảm ơn anh/chị đã đồng hành cùng em, và hỏi thăm gia đình mình. Anh/chị tiện trưa thứ … hay sáng thứ … ạ?</q><p class="nt">Quà tri ân theo quy định của Công ty.</p><button type="button" class="cp">Chép</button></div>
+    <div class="kl">Tình huống khó</div><details class="th"><summary>Khách phàn nàn hoặc cần hỗ trợ gấp</summary><p>Phản hồi theo chuẩn 2 giờ – 24 giờ – 48 giờ; chuyển đúng bộ phận có thẩm quyền, không tự cam kết kết quả.</p></details><details class="th"><summary>Không có thời gian chăm sóc tất cả</summary><p>Ưu tiên nhóm A gặp trực tiếp; nhóm B, C chăm sóc theo dịp bằng gọi và nhắn.</p></details>
+    <div class="kba"><a href="#b12">↑ Về thẻ Bước 12</a><a href="../buoc-12/">Trang chi tiết Bước 12 →</a></div>
+  </div></details><details class="kb" id="kvips" style="--c:#B8892A;--c2:#F4C04D"><summary><span class="kn">🤝</span><span class="kt"><b>Xin giới thiệu VIPS</b><small>Dùng chung Bước 9–12 → về Bước&nbsp;1</small></span></summary>
+  <div class="kbb"><div class="kl">4 bước VIPS</div><ol class="kf"><li><b>V · Trao đổi về giá trị</b>Hỏi khách cảm thấy thế nào về dịch vụ vừa nhận, và điều gì họ đặc biệt thích.</li><li><b>I · Câu hỏi quan trọng</b>Xin phép hỏi một câu “rất quan trọng”, để khách tập trung.</li><li><b>P · Xin phép</b>Được cùng khách nghĩ tên những người họ quan tâm, những người cũng có lợi từ dịch vụ này.</li><li><b>S · Gợi ý tên hoặc nhóm</b>Gợi ý một nhóm cụ thể khách đã nhắc tới: bạn chơi thể thao cuối tuần, đồng nghiệp cũ, người vừa có em bé…</li></ol><div class="kl">Kịch bản mẫu</div><div class="ks"><div class="lb">Xin giới thiệu trước khi rời nhà khách</div><q>Anh/chị thấy buổi hôm nay có ích cho gia đình mình không ạ? Trong người thân, bạn bè, ai cũng đang lo cho gia đình như anh/chị? Anh/chị giới thiệu giúp em 3 người nhé.</q><p class="nt">Xin cả khi khách chưa ký.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Xin số và xin phép nhắc tên người giới thiệu</div><q>Anh/chị cho em xin số Zalo của … và cho phép em nói là anh/chị giới thiệu nhé. Em sẽ báo lại anh/chị sau khi liên hệ.</q><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Nhờ người giới thiệu “mở cửa”</div><q>Tuấn ơi, Lan là bạn tư vấn của anh, vừa giúp nhà anh xem lại kế hoạch tài chính, anh thấy rất đáng. Em có em bé rồi, nói chuyện với Lan 30 phút nhé.</q><p class="nt">Tin nhắn mẫu để người giới thiệu gửi trước. Gọi trong 24 giờ sau đó.</p><button type="button" class="cp">Chép</button></div><div class="ks"><div class="lb">Sau buổi trình bày thử với người thân</div><q>Mình nhờ ông một việc: ông có biết 2–3 người bạn vừa có em bé, mới mua nhà hay lên chức không? Ông nhắn giúp một câu để mình gọi nhé.</q><button type="button" class="cp">Chép</button></div>
+  <div class="kba"><a href="#b10">↑ Về Bước 10</a><a href="../vips/">Trang VIPS →</a></div></div></details></div>
+</section>
+
+<section class="sec" id="xay"><div class="sh"><span>05</span><div><h2>🛠 GA tự xây hệ thống</h2><p>Hệ thống đủ 5 thành phần: Tên · Quy trình · Công cụ · Kịch bản · Tiêu&nbsp;chuẩn</p></div></div>
+  <div class="card bcard">
+    <div class="c5"><span style="--c:#1D3557"><b>Tên</b>Hệ thống Bán hàng 12&nbsp;bước</span><span style="--c:#12807A"><b>Quy trình</b>12 bước · 4&nbsp;chặng</span><span style="--c:#E8590C"><b>Công cụ</b>Thẻ, bảng, báo&nbsp;số</span><span style="--c:#C8102E"><b>Kịch bản</b>Kho kịch bản ở mục&nbsp;04</span><span style="--c:#B8892A"><b>Tiêu chuẩn</b>Phễu 15·10·5·3·1</span></div>
+    <label class="tv">Số TVV hoạt động của GA<input id="bTvv" type="number" inputmode="numeric" min="0" max="999" placeholder="Ví dụ 20"></label>
+    <div class="bstd" id="bStd"></div>
+    <div class="bps"><div class="bp" style="--c:#1D3557"><div class="bp-h">🧲 <b>Có nguồn · có hẹn</b><small>Bước 1–3</small></div>
+  <label>Ai phụ trách<select data-k="own1"><option>MOA</option><option>GAD</option><option>ExCo bán hàng</option><option>ExCo đào tạo</option><option>TVV</option></select></label>
+  <label>Theo dõi ở<select data-k="rit1"><option>Họp MOA</option><option>Họp SB đầu tuần</option><option>15 phút cuối ngày</option><option>Cuối tuần</option></select></label></div><div class="bp" style="--c:#12807A"><div class="bp-h">🩺 <b>Khám sức khỏe tài chính</b><small>Bước 4–6</small></div>
+  <label>Ai phụ trách<select data-k="own2"><option>MOA</option><option>GAD</option><option>ExCo bán hàng</option><option>ExCo đào tạo</option><option>TVV</option></select></label>
+  <label>Theo dõi ở<select data-k="rit2"><option>Họp MOA</option><option>Họp SB đầu tuần</option><option>15 phút cuối ngày</option><option>Cuối tuần</option></select></label></div><div class="bp" style="--c:#E8590C"><div class="bp-h">🎤 <b>Trình bày để chốt</b><small>Bước 7–9</small></div>
+  <label>Ai phụ trách<select data-k="own3"><option>MOA</option><option>GAD</option><option>ExCo bán hàng</option><option>ExCo đào tạo</option><option>TVV</option></select></label>
+  <label>Theo dõi ở<select data-k="rit3"><option>Họp MOA</option><option>Họp SB đầu tuần</option><option>15 phút cuối ngày</option><option>Cuối tuần</option></select></label></div><div class="bp" style="--c:#C8102E"><div class="bp-h">🤝 <b>Giữ khách · nhân nguồn</b><small>Bước 10–12</small></div>
+  <label>Ai phụ trách<select data-k="own4"><option>MOA</option><option>GAD</option><option>ExCo bán hàng</option><option>ExCo đào tạo</option><option>TVV</option></select></label>
+  <label>Theo dõi ở<select data-k="rit4"><option>Họp MOA</option><option>Họp SB đầu tuần</option><option>15 phút cuối ngày</option><option>Cuối tuần</option></select></label></div></div>
+    <div class="bout"><div class="bo-h">📋 Hệ thống Bán hàng 12 bước – <span id="bGa">GA của tôi</span></div><pre id="bOut"></pre>
+      <div class="bo-a"><button type="button" class="btn" id="bCopy">Chép gửi Zalo</button><button type="button" class="btn ghost" id="bSend">Gửi Team SCD</button></div>
+      <p class="small">Lựa chọn được lưu trên máy này. “Gửi Team SCD” giúp Team SCD biết GA đã xây xong và hỗ trợ khi triển&nbsp;khai.</p></div>
+  </div>
+</section>
+
+<section class="sec" id="tai"><div class="sh"><span>06</span><div><h2>⬇ Tải trọn bộ kịch bản</h2><p>Một file PDF gom kịch bản 12 bước và các bộ công cụ Tip tuần&nbsp;1–4</p></div></div>
+  <div class="card dl"><div class="dl-i">📕</div><div><b>Bộ kịch bản Hệ thống Bán hàng 12&nbsp;bước</b><small>PDF · in A4 hoặc đọc trên điện thoại</small>
+    <ol><li>Bản đồ 12 bước & sợi chỉ đỏ</li><li>12 bước: cách làm, kịch bản, tình huống&nbsp;khó</li><li>Xin giới thiệu VIPS</li><li>Phụ lục: bộ công cụ & kịch bản Tip 2, Tip 3, Tip 3 & 4</li></ol>
+    <a class="btn" id="dlPdf" href="Bo_kich_ban_He_thong_Ban_hang_12_buoc.pdf" download>⬇ Tải PDF</a></div></div>
+  <div class="tips"><a href="../tuan-1-v2/">Tip tuần 1 · Bước 10–12</a><a href="../tuan-2/">Tip tuần 2 · Bước 1–3</a><a href="../tuan-3/">Tip tuần 3 · Bước 4–6</a><a href="../tuan-3-final/">Tip tuần 3 &amp; 4 · Bước 6–9</a><a href="../bao-so/">📈 Báo số cuối ngày</a></div>
+</section>
+<p class="end">“12 bước — một quy trình — khách hàng hài lòng giới thiệu khách hàng&nbsp;mới.”<small>Thầy Jim · GAD Executive+ · 26/11/2026</small></p>
+<div class="note">Nguồn định hướng: Thầy Jim, GAD Executive+ Sales Process (26/11/2026). Kịch bản và công cụ là tài liệu triển khai của Team SCD, tổng hợp từ các Tip tuần 1–4 và các chuyên đề PE Bootcamp 2026, bổ trợ FNA của Công ty, không thay thế tài liệu huấn luyện chính thức. TVV vận dụng linh hoạt theo từng khách&nbsp;hàng.</div>
+</div></main>
+<footer>Hệ thống Bán hàng 12 bước · Team SCD · Cần hỗ&nbsp;trợ: Zalo 0945&nbsp;789&nbsp;292</footer>
+
+<script>(function(){
+  var ENDPOINT="https://script.google.com/macros/s/AKfycbyvc6QmVYdeyCPVMOUilf4wh0aJxMtR3BcmI2x-HdzaPuuM1_TWFEyCy7kzSNkWtNTeAw/exec";
+  var PAGE=document.body.getAttribute("data-page"), KU="s12_user", KB="s12_ht_build";
+  function ld(k){try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}}
+  function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+  try{ if(/[?&](reset|login)\b/.test(location.search)) localStorage.removeItem(KU); }catch(e){}
+  var user=ld(KU);
+  function send(ev,ex){ if(!user) return; try{ var b=new URLSearchParams(Object.assign({event:ev,gad:user.gad,ga:user.ga,page:PAGE,ua:navigator.userAgent.slice(0,150)},ex||{})); fetch(ENDPOINT,{method:"POST",mode:"no-cors",body:b,keepalive:true}).catch(function(){}); }catch(e){} }
+  function who(){ var w=document.getElementById("who"); if(!w||!user) return; w.innerHTML=""; var s=document.createElement("span"); s.textContent=user.gad+" · "+user.ga; w.appendChild(s); w.appendChild(document.createElement("br")); var a=document.createElement("a"); a.href="#"; a.textContent="Đổi người xem"; a.onclick=function(e){e.preventDefault(); try{localStorage.removeItem(KU);}catch(x){} location.reload();}; w.appendChild(a); var g=document.getElementById("bGa"); if(g) g.textContent=user.ga; if(window.__b) window.__b(); }
+  function gate(){
+    var g=document.createElement("div"); g.className="gate"; g.id="gate";
+    var dots=""; for(var i=1;i<=12;i++) dots+="<i>"+i+"</i>";
+    g.innerHTML='<div class="gate-c" role="dialog" aria-modal="true"><div class="gate-h"><div class="k">TEAM SCD · GAD EXECUTIVE+</div><h2>Hệ thống Bán hàng 12 bước</h2><p>Trọn bộ Tip tuần 1–4 nối thành một hệ thống cho GA.</p><div class="gate-r">'+dots+'</div></div>'
+      +'<form id="gF" novalidate><label>Tên GAD/AD/EXCO<input id="inGad" autocomplete="name" placeholder="Ví dụ: Nguyễn Văn A"></label><label>Tên GA<input id="inGa" placeholder="Ví dụ: GA Sài Gòn 1"></label><div class="err" id="gE"></div><button class="btn" type="submit">Vào xem hệ thống →</button><p class="pv">🔒 Tên và GA được ghi nhận để Team SCD đồng hành, hỗ trợ GA kịp&nbsp;thời.</p></form></div>';
+    document.body.appendChild(g); document.body.style.overflow="hidden";
+    document.getElementById("gF").addEventListener("submit",function(e){ e.preventDefault(); var a=document.getElementById("inGad").value.trim(), b=document.getElementById("inGa").value.trim();
+      if(a.length<2||b.length<2){ document.getElementById("gE").textContent="Vui lòng nhập đầy đủ Tên và Tên GA."; return; }
+      user={gad:a,ga:b}; sv(KU,user); g.remove(); document.body.style.overflow=""; who(); send("view",{note:"lần đầu"}); });
+  }
+  if(user&&user.gad&&user.ga){ who(); send("view",{note:"quay lại"}); } else gate();
+
+  /* rail scroll-spy */
+  var rail=document.getElementById("rail"), links=[].slice.call(rail.querySelectorAll("a")), cards=links.map(function(a){return document.getElementById("b"+a.dataset.n);});
+  var cur=0;
+  function spy(){ var y=window.innerHeight*0.35, on=0; cards.forEach(function(c,i){ if(c && c.getBoundingClientRect().top<y) on=i+1; });
+    if(on!==cur){ cur=on; links.forEach(function(a,i){ a.classList.toggle("on",i+1===on); }); if(on){ var a=links[on-1]; try{ rail.scrollTo({left:a.offsetLeft-rail.clientWidth/2+a.clientWidth/2,behavior:"smooth"}); }catch(e){ rail.scrollLeft=a.offsetLeft-40; } } } }
+  window.addEventListener("scroll",spy,{passive:true}); spy();
+  /* highlight card on jump */
+  function hl(id){ var el=document.getElementById(id); if(!el) return; if(el.tagName==="DETAILS") el.open=true; if(el.classList.contains("st")){ el.classList.remove("hl"); void el.offsetWidth; el.classList.add("hl"); } }
+  document.addEventListener("click",function(e){ var a=e.target.closest("a[href^='#']"); if(!a) return; var id=a.getAttribute("href").slice(1); if(!id) return; setTimeout(function(){hl(id);},60); if(a.dataset.ev) send("click",{note:a.dataset.ev}); });
+  if(location.hash) setTimeout(function(){ hl(location.hash.slice(1)); var el=document.getElementById(location.hash.slice(1)); if(el) el.scrollIntoView(); },300);
+  document.querySelectorAll("a[data-ev]:not([href^='#'])").forEach(function(a){ a.addEventListener("click",function(){ send("click",{note:a.dataset.ev}); }); });
+  /* kho */
+  document.querySelectorAll("details.kb").forEach(function(d){ d.addEventListener("toggle",function(){ if(d.open) send("click",{note:"kho: "+d.querySelector(".kt b").textContent}); }); });
+  document.getElementById("kOpen").onclick=function(){ document.querySelectorAll("details.kb").forEach(function(d){d.open=true;}); };
+  document.getElementById("kClose").onclick=function(){ document.querySelectorAll("details.kb,details.th").forEach(function(d){d.open=false;}); };
+  function copy(t){ try{ var ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly",""); ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }catch(e){} try{ if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText(t).catch(function(){}); }catch(e){} }
+  document.querySelectorAll(".ks .cp").forEach(function(b){ b.onclick=function(){ var k=b.parentNode; copy(k.querySelector("q").textContent.replace(/\u00a0/g," ").trim()); b.textContent="✓ Đã chép"; setTimeout(function(){b.textContent="Chép";},1500); send("click",{note:"chép: "+k.querySelector(".lb").textContent}); }; });
+  /* builder */
+  var B=ld(KB)||{}, tv=document.getElementById("bTvv"), sels=[].slice.call(document.querySelectorAll(".bp select"));
+  if(B.tvv) tv.value=B.tvv; sels.forEach(function(s){ if(B[s.dataset.k]) s.value=B[s.dataset.k]; s.onchange=function(){ B[s.dataset.k]=s.value; sv(KB,B); build(); }; });
+  tv.oninput=function(){ B.tvv=tv.value; sv(KB,B); build(); };
+  var PH=["Có nguồn · có hẹn (B1–3)","Khám sức khỏe tài chính (B4–6)","Trình bày để chốt (B7–9)","Giữ khách · nhân nguồn (B10–12)"];
+  function fmt(x){ return x.toLocaleString("vi-VN"); }
+  function build(){
+    var n=Math.max(0,parseInt(tv.value,10)||0), base=[15,10,5,3,1,3], lb=["Danh sách","Hẹn gặp","Cuộc gặp","Trình bày","Hợp đồng","Giới thiệu"];
+    document.getElementById("bStd").innerHTML=base.map(function(v,i){ return "<span><b>"+fmt(n?v*n:v)+"</b>"+lb[i]+"</span>"; }).join("");
+    var ga=user?user.ga:"GA của tôi", lines=[];
+    lines.push("1. Tên: Hệ thống Bán hàng 12 bước – "+ga);
+    lines.push("2. Quy trình: 12 bước, 4 chặng – bước 10–12 xin giới thiệu, quay về bước 1");
+    PH.forEach(function(p,i){ var o=document.querySelector('[data-k="own'+(i+1)+'"]').value, r=document.querySelector('[data-k="rit'+(i+1)+'"]').value; lines.push("   • "+p+": "+o+" phụ trách, theo dõi ở "+r); });
+    lines.push("3. Công cụ: Thẻ 4C · Thẻ 3Đ · Bảng khoảng trống · 2 phương án · VIPS · Báo số cuối ngày");
+    lines.push("4. Kịch bản: Kho kịch bản 12 bước + 3 kịch bản trình bày A/B/C + 6 tình huống phản đối");
+    lines.push("5. Tiêu chuẩn tuần"+(n?" ("+n+" TVV)":" mỗi TVV")+": "+base.slice(0,5).map(function(v,i){return fmt(n?v*n:v)+" "+lb[i].toLowerCase();}).join(" → ")+" · +"+fmt(n?3*n:3)+" tên giới thiệu");
+    document.getElementById("bOut").textContent=lines.join("\n");
+  }
+  build(); window.__b=build;
+  document.getElementById("bCopy").onclick=function(){ copy(document.getElementById("bOut").textContent); this.textContent="✓ Đã chép"; var t=this; setTimeout(function(){t.textContent="Chép gửi Zalo";},1500); send("click",{note:"chép hệ thống GA"}); };
+  document.getElementById("bSend").onclick=function(){ send("system",{note:document.getElementById("bOut").textContent.replace(/\n/g," | ").slice(0,900)}); this.textContent="✓ Đã gửi Team SCD"; this.disabled=true; };
+  document.getElementById("dlPdf").addEventListener("click",function(){ send("download",{note:"bộ kịch bản 12 bước PDF"}); });
+})();
+</script></body></html>
